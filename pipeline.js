@@ -3,6 +3,8 @@
   const cv = document.getElementById("sky");
   if (!cv) return;
   const cx = cv.getContext("2d");
+  const OPACITY = 0.45;
+  cv.style.opacity = OPACITY;
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const STAGES = ["Source", "Bronze", "Silver", "Gold", "Dashboard"];
