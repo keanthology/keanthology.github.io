@@ -55,6 +55,7 @@
   }
 
   function resize() {
+    if (document.body.dataset.bg) return;
     if (W && W === innerWidth && Math.abs(H - innerHeight) < 120) return;
     const dpr = Math.min(devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
@@ -115,14 +116,13 @@
     requestAnimationFrame(frame);
   }
 
-  function onTheme() { makeNebula(); if (reduce) draw(0); }
+  function onTheme() { if (document.body.dataset.bg) return; makeNebula(); if (reduce) draw(0); }
 
   addEventListener("resize", resize);
   addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; });
   addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") mx = my = -9999; });
   document.addEventListener("pointerleave", () => { mx = my = -9999; });
-  resize();
-  if (!reduce) requestAnimationFrame(frame);
+  if (!document.body.dataset.bg) { resize(); if (!reduce) requestAnimationFrame(frame); }
 
   /* Page transitions. TRANSITION: "hole" (black hole) or "warp" (hyperspace streaks) */
   const TRANSITION = "hole";
