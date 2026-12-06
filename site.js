@@ -124,4 +124,78 @@
   resize();
   if (!reduce) requestAnimationFrame(frame);
 
+  /* Space-travel page transition: stars streak out, then pull back in on the next page */
+  let leaving = false;
+  function overlay() {
+    let c = document.getElementById("warp");
+    if (!c) { c = document.createElement("canvas"); c.id = "warp"; c.setAttribute("aria-hidden", "true"); document.body.appendChild(c); }
+    return c;
+  }
+  function clearOverlay() {
+    const c = document.getElementById("warp");
+    if (c) c.getContext("2d").clearRect(0, 0, c.width, c.height);
+  }
+  function run(dur, reverse, glow, done) {
+    const c = overlay(), g = c.getContext("2d");
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
+    c.width = w * dpr; c.height = h * dpr;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const ox = w / 2, oy = h / 2, maxR = Math.hypot(w, h) / 2;
+    const base = isLight() ? "#4338ca" : "#ffffff";
+    const bg = getComputedStyle(root).getPropertyValue("--bg").trim() || (isLight() ? "#f6f6f3" : "#05060f");
+    const ps = Array.from({ length: 260 }, () => ({
+      cos: 0, sin: 0, a: Math.random() * 6.283, v: 0.5 + Math.random(), r0: Math.random() * 40,
+      w: 0.8 + Math.random() * 1.6, c: glow && Math.random() < 0.35 ? glow : base,
+    }));
+    ps.forEach((s) => { s.cos = Math.cos(s.a); s.sin = Math.sin(s.a); });
+    const R = (p, s) => s.r0 + s.v * maxR * 1.6 * Math.pow(Math.max(p, 0), 2);
+    const t0 = performance.now();
+    (function f(now) {
+      const q = Math.min((now - t0) / dur, 1);
+      const p = reverse ? 1 - q : q;
+      const cover = reverse ? 1 - q : Math.max(0, (q - 0.55) / 0.45);
+      g.clearRect(0, 0, w, h);
+      g.globalAlpha = cover; g.fillStyle = bg; g.fillRect(0, 0, w, h);
+      g.lineCap = "round";
+      g.globalAlpha = reverse ? 1 - q : 0.95;
+      for (const s of ps) {
+        const head = R(p, s), tail = R(p - 0.09, s);
+        g.strokeStyle = s.c; g.lineWidth = s.w;
+        g.beginPath();
+        g.moveTo(ox + s.cos * tail, oy + s.sin * tail);
+        g.lineTo(ox + s.cos * head, oy + s.sin * head);
+        g.stroke();
+      }
+      g.globalAlpha = 1;
+      if (q < 1) requestAnimationFrame(f); else if (done) done();
+    })(t0);
+  }
+
+  document.addEventListener("click", (e) => {
+    if (reduce || leaving) return;
+    const a = e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target === "_blank" || a.hasAttribute("download")) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search)) return;
+    e.preventDefault();
+    leaving = true;
+    const glow = getComputedStyle(a).getPropertyValue("--glow").trim();
+    try { sessionStorage.setItem("warp", glow || "1"); } catch (err) {}
+    run(800, false, glow, () => { location.href = u.href; });
+    setTimeout(() => { leaving = false; clearOverlay(); }, 3500);
+  });
+
+  addEventListener("pageshow", (e) => {
+    if (e.persisted) { leaving = false; clearOverlay(); root.classList.remove("arriving"); }
+  });
+
+  try {
+    const w = sessionStorage.getItem("warp");
+    if (w) {
+      sessionStorage.removeItem("warp");
+      if (!reduce) run(700, true, w === "1" ? "" : w);
+      root.classList.remove("arriving");
+    }
+  } catch (err) { root.classList.remove("arriving"); }
 })();
