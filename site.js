@@ -124,8 +124,10 @@
   resize();
   if (!reduce) requestAnimationFrame(frame);
 
-  /* Space-travel page transition: stars streak out, then pull back in on the next page */
+  /* Page transitions. TRANSITION: "hole" (black hole) or "warp" (hyperspace streaks) */
+  const TRANSITION = "hole";
   let leaving = false;
+
   function overlay() {
     let c = document.getElementById("warp");
     if (!c) { c = document.createElement("canvas"); c.id = "warp"; c.setAttribute("aria-hidden", "true"); document.body.appendChild(c); }
@@ -135,41 +137,95 @@
     const c = document.getElementById("warp");
     if (c) c.getContext("2d").clearRect(0, 0, c.width, c.height);
   }
-  function run(dur, reverse, glow, done) {
+  const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+
+  /* Black hole: the page itself spirals into the center (p = 0 normal, 1 fully pulled in) */
+  function suck(p) {
+    const m = document.querySelector("main"), n = document.querySelector(".nav"), f = document.querySelector("footer");
+    if (m) {
+      const e = p * p;
+      m.style.transformOrigin = `50% ${scrollY + innerHeight / 2 - m.offsetTop}px`;
+      m.style.transform = p ? `scale(${1 - 0.92 * e}) rotate(${e * 160}deg)` : "";
+      m.style.opacity = p ? 1 - Math.min(1, p * 1.15) : "";
+    }
+    if (n) n.style.opacity = p ? 1 - Math.min(1, p * 1.6) : "";
+    if (f) f.style.opacity = p ? 1 - Math.min(1, p * 1.6) : "";
+  }
+
+  function run(mode, dur, reverse, glow, done) {
     const c = overlay(), g = c.getContext("2d");
     const dpr = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
     c.width = w * dpr; c.height = h * dpr;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     const ox = w / 2, oy = h / 2, maxR = Math.hypot(w, h) / 2;
+    const hole = mode === "hole";
     const base = isLight() ? "#4338ca" : "#ffffff";
+    const tint = /^#[0-9a-f]{6}$/i.test(glow || "") ? glow : "";
     const bg = getComputedStyle(root).getPropertyValue("--bg").trim() || (isLight() ? "#f6f6f3" : "#05060f");
-    const ps = Array.from({ length: 260 }, () => ({
-      cos: 0, sin: 0, a: Math.random() * 6.283, v: 0.5 + Math.random(), r0: Math.random() * 40,
-      w: 0.8 + Math.random() * 1.6, c: glow && Math.random() < 0.35 ? glow : base,
-    }));
-    ps.forEach((s) => { s.cos = Math.cos(s.a); s.sin = Math.sin(s.a); });
+    const ps = Array.from({ length: hole ? 320 : 260 }, () => {
+      const a = Math.random() * 6.283;
+      return {
+        a, cos: Math.cos(a), sin: Math.sin(a), v: 0.5 + Math.random(),
+        r0: hole ? Math.sqrt(Math.random()) * maxR : Math.random() * 40,
+        w: 0.8 + Math.random() * 1.6, c: tint && Math.random() < 0.35 ? tint : base,
+      };
+    });
     const R = (p, s) => s.r0 + s.v * maxR * 1.6 * Math.pow(Math.max(p, 0), 2);
+    /* position of a star falling into the hole at progress pp */
+    const fall = (pp, s) => {
+      const q = Math.max(pp, 0);
+      const r = s.r0 * (1 - Math.min(1, Math.pow(q, 1.5) * (0.6 + 0.6 * s.v)));
+      const th = s.a + 5.5 * Math.pow(q, 1.3) + 3 * (1 - r / maxR);
+      return [ox + Math.cos(th) * r, oy + Math.sin(th) * r, r];
+    };
     const t0 = performance.now();
     (function f(now) {
       const q = Math.min((now - t0) / dur, 1);
       const p = reverse ? 1 - q : q;
-      const cover = reverse ? 1 - q : Math.max(0, (q - 0.55) / 0.45);
       g.clearRect(0, 0, w, h);
-      g.globalAlpha = cover; g.fillStyle = bg; g.fillRect(0, 0, w, h);
       g.lineCap = "round";
-      g.globalAlpha = reverse ? 1 - q : 0.95;
-      for (const s of ps) {
-        const head = R(p, s), tail = R(p - 0.09, s);
-        g.strokeStyle = s.c; g.lineWidth = s.w;
-        g.beginPath();
-        g.moveTo(ox + s.cos * tail, oy + s.sin * tail);
-        g.lineTo(ox + s.cos * head, oy + s.sin * head);
-        g.stroke();
+      if (hole) {
+        suck(p);
+        g.fillStyle = `rgba(0,0,0,${0.55 * p})`; g.fillRect(0, 0, w, h);
+        for (const s of ps) {
+          const [x1, y1, r1] = fall(p, s), [x0, y0] = fall(p - 0.05, s);
+          if (r1 < 2) continue;
+          g.globalAlpha = Math.min(1, 0.35 + (1 - r1 / maxR));
+          g.strokeStyle = s.c; g.lineWidth = s.w * (1 + (1 - r1 / maxR));
+          g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+        }
+        g.globalAlpha = 1;
+        const core = Math.min(1, p * 8) * (14 + (maxR * 1.25 - 14) * Math.pow(p, 3.2));
+        if (core > 0.5) {
+          const gc = tint || "#8b5cf6";
+          const ring = g.createRadialGradient(ox, oy, core * 0.97, ox, oy, core * 1.9);
+          ring.addColorStop(0, "rgba(255,214,150,0.95)");
+          ring.addColorStop(0.2, "rgba(255,140,60,0.6)");
+          ring.addColorStop(0.55, rgba(gc, 0.3));
+          ring.addColorStop(1, rgba(gc, 0));
+          g.globalAlpha = Math.min(1, p * 4);
+          g.fillStyle = ring; g.beginPath(); g.arc(ox, oy, core * 1.9, 0, 7); g.fill();
+          g.globalAlpha = 1;
+          g.fillStyle = "#000"; g.beginPath(); g.arc(ox, oy, core, 0, 7); g.fill();
+        }
+      } else {
+        const cover = reverse ? 1 - q : Math.max(0, (q - 0.55) / 0.45);
+        g.globalAlpha = cover; g.fillStyle = bg; g.fillRect(0, 0, w, h);
+        g.globalAlpha = reverse ? 1 - q : 0.95;
+        for (const s of ps) {
+          const head = R(p, s), tail = R(p - 0.09, s);
+          g.strokeStyle = s.c; g.lineWidth = s.w;
+          g.beginPath();
+          g.moveTo(ox + s.cos * tail, oy + s.sin * tail);
+          g.lineTo(ox + s.cos * head, oy + s.sin * head);
+          g.stroke();
+        }
+        g.globalAlpha = 1;
       }
-      g.globalAlpha = 1;
       if (q < 1) requestAnimationFrame(f); else if (done) done();
     })(t0);
   }
+  const lengths = { hole: [1100, 900], warp: [800, 700] };
 
   document.addEventListener("click", (e) => {
     if (reduce || leaving) return;
@@ -181,20 +237,21 @@
     e.preventDefault();
     leaving = true;
     const glow = getComputedStyle(a).getPropertyValue("--glow").trim();
-    try { sessionStorage.setItem("warp", glow || "1"); } catch (err) {}
-    run(800, false, glow, () => { location.href = u.href; });
-    setTimeout(() => { leaving = false; clearOverlay(); }, 3500);
+    try { sessionStorage.setItem("warp", TRANSITION + "|" + glow); } catch (err) {}
+    run(TRANSITION, (lengths[TRANSITION] || lengths.warp)[0], false, glow, () => { location.href = u.href; });
+    setTimeout(() => { leaving = false; clearOverlay(); suck(0); }, 3500);
   });
 
   addEventListener("pageshow", (e) => {
-    if (e.persisted) { leaving = false; clearOverlay(); root.classList.remove("arriving"); }
+    if (e.persisted) { leaving = false; clearOverlay(); suck(0); root.classList.remove("arriving"); }
   });
 
   try {
     const w = sessionStorage.getItem("warp");
     if (w) {
       sessionStorage.removeItem("warp");
-      if (!reduce) run(700, true, w === "1" ? "" : w);
+      const [mode, glow] = w.split("|");
+      if (!reduce) run(mode, (lengths[mode] || lengths.warp)[1], true, glow);
       root.classList.remove("arriving");
     }
   } catch (err) { root.classList.remove("arriving"); }
