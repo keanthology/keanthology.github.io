@@ -1,0 +1,127 @@
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Theme toggle */
+  try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (e) {}
+  document.getElementById("theme").addEventListener("click", () => {
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    onTheme();
+  });
+
+  /* Galaxy background: soft nebula, a few stars, gentle parallax */
+  const cv = document.getElementById("sky");
+  const cx = cv.getContext("2d");
+  const isLight = () => root.dataset.theme === "light";
+  let W, H, stars = [], neb, nx = 0, ny = 0, mx = -9999, my = -9999, shoot = null, nextShoot = 6000;
+
+  function makeNebula() {
+    const w = Math.ceil(W * 1.25), h = Math.ceil(H * 1.25), R = Math.max(w, h);
+    const k = isLight() ? 0.5 : 1;
+    neb = document.createElement("canvas");
+    neb.width = w; neb.height = h;
+    const g = neb.getContext("2d");
+    const blob = (x, y, r, c, a, sx = 1, rot = 0) => {
+      g.save();
+      g.translate(x * w, y * h); g.rotate(rot); g.scale(sx, 1);
+      const gr = g.createRadialGradient(0, 0, 0, 0, 0, r);
+      gr.addColorStop(0, `rgba(${c},${a * k})`);
+      gr.addColorStop(1, `rgba(${c},0)`);
+      g.fillStyle = gr;
+      g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
+      g.restore();
+    };
+    blob(0.2, 0.25, R * 0.3, "124,58,237", 0.2);
+    blob(0.85, 0.75, R * 0.32, "14,165,233", 0.15);
+    blob(0.5, 0.95, R * 0.25, "219,39,119", 0.09);
+    /* the galaxy band, tilted and stretched */
+    blob(0.76, 0.34, R * 0.2, "99,102,241", 0.24, 3, -0.45);
+    blob(0.76, 0.34, R * 0.07, "233,213,255", 0.14, 2.4, -0.45);
+  }
+
+  function makeStars() {
+    const n = Math.round((W * H) / 10500);
+    stars = Array.from({ length: n }, (_, i) => {
+      const q = Math.random();
+      const z = i < 5 ? 3 : q < 0.6 ? 1 : q < 0.9 ? 2 : 3;
+      return {
+        x: Math.random() * W, y: Math.random() * H, z,
+        r: i < 5 ? 1.7 : [0, 0.6, 0.9, 1.3][z],
+        p: Math.random() * 6.28, s: 0.5 + Math.random() * 1.5, glow: i < 5,
+      };
+    });
+  }
+
+  function resize() {
+    if (W && W === innerWidth && Math.abs(H - innerHeight) < 120) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    makeNebula(); makeStars();
+    if (reduce) draw(0);
+  }
+
+  function drawShoot(t, col) {
+    if (!shoot && t > nextShoot) {
+      shoot = { x: W * (0.3 + Math.random() * 0.7), y: Math.random() * H * 0.4, t0: t };
+      nextShoot = t + 9000 + Math.random() * 9000;
+    }
+    if (!shoot) return;
+    const p = (t - shoot.t0) / 900;
+    if (p > 1) { shoot = null; return; }
+    const hx = shoot.x - p * 460, hy = shoot.y + p * 230;
+    const ex = hx + 0.894 * 150, ey = hy - 0.447 * 150;
+    const gr = cx.createLinearGradient(hx, hy, ex, ey);
+    gr.addColorStop(0, `rgba(${col},${(0.9 * (1 - p)).toFixed(3)})`);
+    gr.addColorStop(1, `rgba(${col},0)`);
+    cx.strokeStyle = gr; cx.lineWidth = 1.5;
+    cx.beginPath(); cx.moveTo(hx, hy); cx.lineTo(ex, ey); cx.stroke();
+  }
+
+  function draw(t) {
+    cx.clearRect(0, 0, W, H);
+    cx.drawImage(neb, -(neb.width - W) / 2 - nx * 16, -(neb.height - H) / 2 - ny * 16);
+    const col = isLight() ? "67,56,202" : "255,255,255";
+    const base = [0, 0.45, 0.7, 0.95];
+    for (const s of stars) {
+      const x = (((s.x - nx * s.z * 8) % W) + W) % W;
+      const y = (((s.y - ny * s.z * 8) % H) + H) % H;
+      let a = base[s.z] * (0.65 + 0.35 * Math.sin(t * 0.0012 * s.s + s.p));
+      const d = Math.hypot(x - mx, y - my);
+      if (d < 170) a += (1 - d / 170) * 0.5;
+      a = Math.min(a, 1);
+      if (s.glow) {
+        const gr = cx.createRadialGradient(x, y, 0, x, y, 16);
+        gr.addColorStop(0, `rgba(${col},${(a * 0.4).toFixed(3)})`);
+        gr.addColorStop(1, `rgba(${col},0)`);
+        cx.fillStyle = gr;
+        cx.fillRect(x - 16, y - 16, 32, 32);
+      }
+      cx.fillStyle = `rgba(${col},${a.toFixed(3)})`;
+      cx.beginPath(); cx.arc(x, y, s.r, 0, 7); cx.fill();
+    }
+    if (!reduce) drawShoot(t, col);
+  }
+
+  function frame(t) {
+    const active = mx > -9000;
+    const tx = active ? (mx / W - 0.5) * 2 : Math.sin(t * 0.00007) * 0.6;
+    const ty = active ? (my / H - 0.5) * 2 : Math.cos(t * 0.00005) * 0.4;
+    nx += (tx - nx) * 0.04; ny += (ty - ny) * 0.04;
+    draw(t);
+    requestAnimationFrame(frame);
+  }
+
+  function onTheme() { makeNebula(); if (reduce) draw(0); }
+
+  addEventListener("resize", resize);
+  addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; });
+  addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") mx = my = -9999; });
+  document.addEventListener("pointerleave", () => { mx = my = -9999; });
+  resize();
+  if (!reduce) requestAnimationFrame(frame);
+
+})();

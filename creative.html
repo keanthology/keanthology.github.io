@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative Portfolio | KEANTHOLOGY Multiverse</title>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="index.html" aria-label="Back to the Multiverse">K</a>
+  <a class="link u-link" href="creative.html" aria-current="page">Creative</a>
+  <a class="link u-link" href="analytics.html">Analytics</a>
+  <a class="link u-link" href="collaborations.html">Collaborations</a>
+  <button class="toggle" id="theme" aria-label="Switch between dark and light theme"></button>
+  <a class="pill-cta" href="index.html">Multiverse</a>
+</nav>
+
+<main>
+  <header class="page-hero" style="--a:#fbcfe8;--b:#be185d;--glow:#ec4899">
+    <span class="orb"></span>
+    <p class="badge"><span class="dot"></span>Universe 01</p>
+    <h1><span class="fade">Creative Portfolio</span></h1>
+    <p class="lede">Design and content work. A selection of what I’ve made.</p>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <!-- Replace each tile with: <figure class="tile"><img src="images/your-work.jpg" alt="Describe the piece"></figure> -->
+      <div class="tiles">
+        <figure class="tile">Project 1</figure>
+        <figure class="tile">Project 2</figure>
+        <figure class="tile">Project 3</figure>
+        <figure class="tile">Project 4</figure>
+        <figure class="tile">Project 5</figure>
+        <figure class="tile">Project 6</figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <h2>Like what you see?</h2>
+      <div class="actions">
+        <a class="btn primary" href="mailto:you@example.com">you@example.com</a>
+        <a class="btn" href="index.html">← Back to the Multiverse</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© KEANTHOLOGY Multiverse</footer>
+<script src="site.js"></script>
+</body>
+</html>
