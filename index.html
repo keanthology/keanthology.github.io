@@ -11,66 +11,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-bg="home">
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <nav class="nav" aria-label="Main">
-  <a class="logo" href="#top" aria-label="Home">K</a>
-  <a class="link" href="#universes">Universes</a>
-  <a class="link" href="#about">About</a>
-  <a class="link" href="#contact">Contact</a>
+  <a class="logo" href="index.html" aria-label="KEANTHOLOGY Multiverse home">K</a>
+  <a class="link u-link" href="creative.html">Creative</a>
+  <a class="link u-link" href="analytics.html">Analytics</a>
+  <a class="link u-link" href="collaborations.html">Collaborations</a>
+  <a class="link u-link" href="about.html">About</a>
+  <a class="link u-link" href="contact.html">Contact</a>
   <button class="toggle" id="theme" aria-label="Switch between dark and light theme"></button>
-  <a class="pill-cta" href="#contact">Open to work</a>
+  <a class="pill-cta" href="contact.html">Open to work</a>
 </nav>
 
 <main id="top">
-  <header class="hero">
-    <p class="badge"><span class="dot"></span>Main universe</p>
-    <h1><span class="hi">Welcome to the</span><img class="wordmark" src="keanthology-logo.png" alt="KEANTHOLOGY"><span class="fade">MULTIVERSE</span></h1>
-    <p class="lede">One home base, three universes. Pick a portal to start exploring.</p>
-
-    <div class="cards portals" id="universes">
-      <a class="card portal" href="creative.html" style="--a:#fbcfe8;--b:#be185d;--glow:#ec4899">
-        <span class="orb"></span>
-        <h3>Creative Portfolio</h3>
-        <p>Design and content work.</p>
-        <span class="go">Enter universe →</span>
-      </a>
-      <a class="card portal" href="analytics.html" style="--a:#bae6fd;--b:#0369a1;--glow:#0ea5e9">
-        <span class="orb"></span>
-        <h3>Analytics Portfolio</h3>
-        <p>Data engineering and analytics projects.</p>
-        <span class="go">Enter universe →</span>
-      </a>
-      <a class="card portal" href="collaborations.html" style="--a:#ddd6fe;--b:#6d28d9;--glow:#8b5cf6">
-        <span class="orb"></span>
-        <h3>Collaborations</h3>
-        <p>Projects built with others.</p>
-        <span class="go">Enter universe →</span>
-      </a>
-    </div>
-  </header>
-
-  <section id="about" class="about">
-    <div class="wrap">
-      <h2>About</h2>
-      <p>I’m Kean. This is the home base for everything I make: creative work, data and analytics projects, and collaborations. I’m a data engineer, mostly working with Databricks, Azure, and Unity Catalog.</p>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <h2>Get in touch</h2>
-      <div class="actions">
-        <a class="btn primary" href="mailto:you@example.com">you@example.com</a>
-        <a class="btn" href="https://github.com/keanthology">GitHub</a>
-      </div>
-    </div>
-  </section>
+  <h1 class="sr-only">Welcome to the KEANTHOLOGY Multiverse</h1>
+  <p class="hint" id="hint">Hover a world to explore</p>
 </main>
 
-<footer>© KEANTHOLOGY Multiverse</footer>
-
 <script src="site.js"></script>
+<script src="home.js"></script>
 </body>
 </html>

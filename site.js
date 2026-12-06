@@ -33,12 +33,12 @@
       g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
       g.restore();
     };
-    blob(0.2, 0.25, R * 0.3, "124,58,237", 0.2);
-    blob(0.85, 0.75, R * 0.32, "14,165,233", 0.15);
-    blob(0.5, 0.95, R * 0.25, "219,39,119", 0.09);
+    blob(0.2, 0.25, R * 0.3, "30,64,120", 0.28);
+    blob(0.85, 0.75, R * 0.32, "14,116,144", 0.2);
+    blob(0.5, 0.95, R * 0.25, "176,98,38", 0.09);
     /* the galaxy band, tilted and stretched */
-    blob(0.76, 0.34, R * 0.2, "99,102,241", 0.24, 3, -0.45);
-    blob(0.76, 0.34, R * 0.07, "233,213,255", 0.14, 2.4, -0.45);
+    blob(0.76, 0.34, R * 0.2, "70,130,200", 0.24, 3, -0.45);
+    blob(0.76, 0.34, R * 0.07, "255,236,205", 0.14, 2.4, -0.45);
   }
 
   function makeStars() {
@@ -148,6 +148,11 @@
       m.style.transform = p ? `scale(${1 - 0.92 * e}) rotate(${e * 160}deg)` : "";
       m.style.opacity = p ? 1 - Math.min(1, p * 1.15) : "";
     }
+    const sky = document.getElementById("sky");
+    if (sky && document.body.dataset.bg === "home") {
+      sky.style.transform = p ? `scale(${1 - 0.92 * p * p}) rotate(${p * p * 160}deg)` : "";
+      sky.style.opacity = p ? 1 - Math.min(1, p * 1.15) : "";
+    }
     if (n) n.style.opacity = p ? 1 - Math.min(1, p * 1.6) : "";
     if (f) f.style.opacity = p ? 1 - Math.min(1, p * 1.6) : "";
   }
@@ -227,6 +232,16 @@
   }
   const lengths = { hole: [1100, 900], warp: [800, 700] };
 
+  function travel(href, glow) {
+    if (reduce) { location.href = href; return; }
+    if (leaving) return;
+    leaving = true;
+    try { sessionStorage.setItem("warp", TRANSITION + "|" + (glow || "")); } catch (err) {}
+    run(TRANSITION, (lengths[TRANSITION] || lengths.warp)[0], false, glow, () => { location.href = href; });
+    setTimeout(() => { leaving = false; clearOverlay(); suck(0); }, 3500);
+  }
+  window.travel = travel;
+
   document.addEventListener("click", (e) => {
     if (reduce || leaving) return;
     const a = e.target.closest("a[href]");
@@ -235,11 +250,7 @@
     const u = new URL(a.href, location.href);
     if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search)) return;
     e.preventDefault();
-    leaving = true;
-    const glow = getComputedStyle(a).getPropertyValue("--glow").trim();
-    try { sessionStorage.setItem("warp", TRANSITION + "|" + glow); } catch (err) {}
-    run(TRANSITION, (lengths[TRANSITION] || lengths.warp)[0], false, glow, () => { location.href = u.href; });
-    setTimeout(() => { leaving = false; clearOverlay(); suck(0); }, 3500);
+    travel(u.href, getComputedStyle(a).getPropertyValue("--glow").trim());
   });
 
   addEventListener("pageshow", (e) => {
