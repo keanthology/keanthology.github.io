@@ -129,6 +129,13 @@
     letter-spacing: 0.12em;
     color: var(--muted);
   }
+  h1 .wordmark {
+    display: block;
+    width: min(44rem, 88vw);
+    height: auto;
+    margin: 0 auto 0.6rem;
+  }
+  [data-theme="light"] h1 .wordmark { filter: brightness(0); }
   h1 .fade {
     background: linear-gradient(180deg, var(--fg) 5%, var(--muted) 100%);
     -webkit-background-clip: text; background-clip: text;
@@ -208,7 +215,7 @@
 <main id="top">
   <header class="hero">
     <p class="badge"><span class="dot"></span>Main universe</p>
-    <h1><span class="hi">Welcome to the</span><span>KEANTHOLOGY</span><span class="fade">Multiverse</span></h1>
+    <h1><span class="hi">Welcome to the</span><img class="wordmark" src="keanthology-logo.png" alt="KEANTHOLOGY"><span class="fade">MULTIVERSE</span></h1>
     <p class="lede">One home base, three universes. Pick a portal to start exploring.</p>
 
     <div class="cards portals" id="universes">
@@ -252,7 +259,7 @@
   </section>
 </main>
 
-<footer>© KEANTHOLOGY Multiverse</footer>
+<footer>© KEANTHOLOGY</footer>
 
 <script>
 (() => {
