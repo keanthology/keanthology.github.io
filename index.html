@@ -12,6 +12,9 @@
 <link rel="stylesheet" href="style.css">
 <style>
   .greet { position: fixed; left: 0; right: 0; bottom: 14px; z-index: 1; padding: 0 1.5rem; text-align: center; text-wrap: balance; pointer-events: none; font: 400 0.74rem / 1.9 var(--mono); letter-spacing: 0.08em; color: var(--muted); }
+  .greet .copy { display: block; margin-top: 0.25rem; font-size: 0.7rem; letter-spacing: 0.12em; opacity: 0.8; }
+  .greet span[lang] { white-space: nowrap; }
+  @media (max-width: 600px) { .greet { font-size: 0.62rem; letter-spacing: 0.04em; line-height: 1.7; bottom: 10px; } .greet .copy { font-size: 0.62rem; } }
   .greet [lang="ar"], .greet [lang="hi"], .greet [lang="th"] { letter-spacing: 0; }
   .worlds:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .worlds:focus-within { position: fixed; top: 1rem; left: 50%; transform: translateX(-50%); z-index: 20; display: flex; flex-wrap: wrap; gap: 1rem; padding: 0.7rem 1.2rem; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
@@ -33,7 +36,7 @@
   <h1 class="sr-only">Welcome to the KEANTHOLOGY Multiverse</h1>
 </main>
 
-<footer class="greet"><span lang="en">Hi!</span> • <span lang="es">Hola</span> • <span lang="fr">Bonjour</span> • <span lang="fil">Kamusta</span> • <span lang="de">Hallo</span> • <span lang="it">Ciao</span> • <span lang="pt">Olá</span> • <span lang="ja">こんにちは</span> • <span lang="ko">안녕하세요</span> • <span lang="zh">你好</span> • <span lang="hi">नमस्ते</span> • <span lang="ar" dir="rtl">مرحبا</span> • <span lang="ru">Привет</span> • <span lang="th">สวัสดี</span> • <span lang="vi">Xin chào</span> • <span lang="id">Halo</span> • <span lang="tr">Merhaba</span> • <span lang="el">Γεια σου</span> • <span lang="sw">Jambo</span> • <span lang="sv">Hej</span> • <span lang="la">Salve</span></footer>
+<footer class="greet"><span lang="en">Hi!</span> • <span lang="es">Hola</span> • <span lang="fr">Bonjour</span> • <span lang="fil">Kamusta</span> • <span lang="de">Hallo</span> • <span lang="it">Ciao</span> • <span lang="pt">Olá</span> • <span lang="ja">こんにちは</span> • <span lang="ko">안녕하세요</span> • <span lang="zh">你好</span> • <span lang="hi">नमस्ते</span> • <span lang="ar" dir="rtl">مرحبا</span> • <span lang="ru">Привет</span> • <span lang="th">สวัสดี</span> • <span lang="vi">Xin chào</span> • <span lang="id">Halo</span> • <span lang="tr">Merhaba</span> • <span lang="el">Γεια σου</span> • <span lang="sw">Jambo</span> • <span lang="sv">Hej</span> • <span lang="la">Salve</span><span class="copy">© Keanthology 2026</span></footer>
 
 <script src="site.js"></script>
 <script src="home.js"></script>
