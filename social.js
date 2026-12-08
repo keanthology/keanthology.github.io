@@ -1,4 +1,6 @@
-/* Renders the social feed from posts.js into #feed */
+/* Renders the social feed from posts.js into #feed.
+   Posts with no image load a live, playable preview automatically.
+   Posts with an image show it with a play button that loads the player on click. */
 (() => {
   const root = document.getElementById("feed");
   const data = window.SOCIAL;
@@ -13,12 +15,34 @@
   };
   const PAGE = 9;
   const page = root.dataset.page;
-  const posts = data.posts.filter((p) => NAMES[p.platform] && (!p.pages || !page || p.pages.includes(page))).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const posts = data.posts
+    .filter((p) => NAMES[p.platform] && (!p.pages || !page || p.pages.includes(page)))
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const platforms = [...new Set(posts.map((p) => p.platform))];
   let filter = "all", shown = PAGE;
 
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
   const fmt = (d) => { const t = new Date(d); return isNaN(t) ? "" : t.toLocaleDateString("en", { month: "short", day: "numeric", year: "numeric" }); };
+  const io = "IntersectionObserver" in window
+    ? new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); e.target._load(); } }), { rootMargin: "200px" })
+    : null;
+
+  function embedUrl(p) {
+    const u = p.embed || p.url || "";
+    let m;
+    if (p.platform === "instagram" && (m = u.match(/instagram\.com\/(reel|p|tv)\/([\w-]+)/))) return `https://www.instagram.com/${m[1]}/${m[2]}/embed/`;
+    if (p.platform === "tiktok" && (m = u.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/))) return `https://www.tiktok.com/embed/v2/${m[1]}`;
+    if (p.platform === "facebook" && /facebook\.com\/(reel\/|watch|[^/]+\/videos\/)/.test(u)) return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false&width=500`;
+    return "";
+  }
+
+  function loadEmbed(fig, src, p) {
+    const f = el("iframe", "pframe");
+    f.src = src; f.title = NAMES[p.platform] + " post"; f.loading = "lazy";
+    f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture"; f.allowFullscreen = true;
+    fig.classList.add("live");
+    fig.replaceChildren(f);
+  }
 
   const bar = el("div", "feed-bar");
   const chips = el("div", "feed-chips");
@@ -47,21 +71,35 @@
   root.append(bar, grid, more);
 
   function card(p) {
-    const real = p.url && p.url !== "#";
-    const a = el(real ? "a" : "div", "post");
-    if (real) { a.href = p.url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
-    const fig = el("div", "pshot");
+    const src = embedUrl(p), real = p.url && p.url !== "#";
+    const c = el("div", "post");
+    const fig = el("div", "pshot" + (p.shape === "square" ? "" : " tall"));
     if (p.image) { const img = el("img"); img.src = p.image; img.alt = p.alt || p.caption || ""; img.loading = "lazy"; fig.appendChild(img); }
     const badge = el("span", "pbadge");
     badge.innerHTML = ICONS[p.platform];
     badge.appendChild(document.createTextNode(NAMES[p.platform]));
     fig.appendChild(badge);
+    if (src && p.image) {
+      const b = el("button", "pplay");
+      b.type = "button"; b.setAttribute("aria-label", "Play " + NAMES[p.platform] + " post");
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+      b.addEventListener("click", () => loadEmbed(fig, src, p));
+      fig.appendChild(b);
+    } else if (src) {
+      fig._load = () => loadEmbed(fig, src, p);
+      if (io) io.observe(fig); else fig._load();
+    } else if (real) {
+      const a = el("a", "pfill", "Watch on " + NAMES[p.platform] + " →");
+      a.href = p.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      fig.appendChild(a);
+    }
     const body = el("div", "pbody");
     const meta = el("div", "pmeta");
-    meta.append(el("span", "", fmt(p.date)), el("span", "pgo", real ? "View post →" : ""));
+    meta.appendChild(el("span", "", fmt(p.date)));
+    if (real) { const a = el("a", "pgo", "View post →"); a.href = p.url; a.target = "_blank"; a.rel = "noopener noreferrer"; meta.appendChild(a); }
     body.append(el("p", "pcap", p.caption || ""), meta);
-    a.append(fig, body);
-    return a;
+    c.append(fig, body);
+    return c;
   }
 
   function render() {

@@ -89,3 +89,6 @@ body.street .pcap { font: 400 1.3rem / 1.1 var(--disp); text-transform: uppercas
 body.street .pmeta { color: var(--st-ink); font: 400 0.78rem var(--serif); }
 body.street .pgo { color: var(--st-ink); font-weight: 700; }
 @media (max-width: 760px) { body.street .posts { grid-template-columns: 1fr; } }
+body.street .pshot.tall { aspect-ratio: 9 / 16; }
+body.street .post:hover { box-shadow: 0 0 0 2px var(--st-fg); border-color: transparent; }
+body.street .pfill { color: var(--st-fg); }
