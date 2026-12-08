@@ -7,9 +7,10 @@
    pages: optional, e.g. ["creative"] or ["collaborations"]. Leave it out to show the post on both pages */
 window.SOCIAL = {
   profiles: {
-    instagram: "https://instagram.com/yourhandle",
-    facebook: "https://facebook.com/yourpage",
+    instagram: "https://www.instagram.com/keanthology/",
+    facebook: "https://www.facebook.com/keanthologyofficial",
     tiktok: "https://www.tiktok.com/@keanthology",
+    youtube: "https://www.youtube.com/@keanthology",
   },
   posts: [
     { platform: "instagram", url: "https://www.instagram.com/reel/DgmkQ0Htr3I/", image: "", caption: "Add your caption here.", date: "2026-12-06" },

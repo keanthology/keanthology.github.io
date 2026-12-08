@@ -92,3 +92,8 @@ body.street .pgo { color: var(--st-ink); font-weight: 700; }
 body.street .pshot.tall { aspect-ratio: 9 / 16; }
 body.street .post:hover { box-shadow: 0 0 0 2px var(--st-fg); border-color: transparent; }
 body.street .pfill { color: var(--st-fg); }
+.street-main { width: min(70rem, 100% - 3rem); }
+body.street .posts { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+body.street .pshot.wide { aspect-ratio: 16 / 9; }
+body.street .plabel { border-radius: 4px; background: var(--st-fg); color: var(--st-ink); letter-spacing: 0.08em; }
+body.street .pplay-lg { background: var(--st-fg); color: var(--st-ink); }

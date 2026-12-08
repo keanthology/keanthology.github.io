@@ -7,10 +7,11 @@
   if (!root) return;
   if (!data || !data.posts || !data.posts.length) { const s = root.closest("section"); if (s) s.hidden = true; return; }
 
-  const NAMES = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok" };
+  const NAMES = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", youtube: "YouTube" };
   const ICONS = {
     instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
     facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h2.2V4.8h-2.6C11.2 4.8 10 6.3 10 8.6v1.9H7.8v3.3H10V20h3.3v-6.2h2.4l.5-3.3h-2.9V9c0-.6.3-1 .9-1z" fill="currentColor" stroke="none"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg>',
     tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a3.4 3.4 0 1 1-3.4-3.4"/><path d="M14 3c.4 2.4 1.9 4 4.2 4.2"/></svg>',
   };
   const PAGE = 9;
@@ -31,6 +32,7 @@
     const u = p.embed || p.url || "";
     let m;
     if (p.platform === "instagram" && (m = u.match(/instagram\.com\/(reel|p|tv)\/([\w-]+)/))) return `https://www.instagram.com/${m[1]}/${m[2]}/embed/`;
+    if (p.platform === "youtube" && (m = u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/))) return `https://www.youtube.com/embed/${m[1]}`;
     if (p.platform === "tiktok" && (m = u.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/))) return `https://www.tiktok.com/embed/v2/${m[1]}`;
     if (p.platform === "facebook" && /facebook\.com\/(reel\/|watch|[^/]+\/videos\/)/.test(u)) return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false&width=500`;
     return "";
@@ -57,7 +59,7 @@
     b.addEventListener("click", () => { filter = f; shown = PAGE; render(); });
     chips.appendChild(b);
   });
-  platforms.forEach((p) => {
+  Object.keys(NAMES).forEach((p) => {
     const url = data.profiles && data.profiles[p];
     if (!url) return;
     const a = el("a", "follow-link");
@@ -73,7 +75,8 @@
   function card(p) {
     const src = embedUrl(p), real = p.url && p.url !== "#";
     const c = el("div", "post");
-    const fig = el("div", "pshot" + (p.shape === "square" ? "" : " tall"));
+    const shape = p.shape || (p.platform === "youtube" && !/shorts\//.test(p.url || "") ? "wide" : "tall");
+    const fig = el("div", "pshot" + (shape === "square" ? "" : " " + shape));
     if (p.image) { const img = el("img"); img.src = p.image; img.alt = p.alt || p.caption || ""; img.loading = "lazy"; fig.appendChild(img); }
     const badge = el("span", "pbadge");
     badge.innerHTML = ICONS[p.platform];
@@ -89,7 +92,9 @@
       fig._load = () => loadEmbed(fig, src, p);
       if (io) io.observe(fig); else fig._load();
     } else if (real) {
-      const a = el("a", "pfill", "Watch on " + NAMES[p.platform] + " →");
+      const a = el("a", "pfill");
+      a.innerHTML = '<span class="pplay-lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>';
+      a.appendChild(el("span", "plabel", "Watch on " + NAMES[p.platform]));
       a.href = p.url; a.target = "_blank"; a.rel = "noopener noreferrer";
       fig.appendChild(a);
     }
