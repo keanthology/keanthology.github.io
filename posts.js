@@ -1,0 +1,16 @@
+/* Your social posts. Add, edit, or delete entries here: no other file needs to change.
+   image: a picture saved in your repo, e.g. "images/posts/ig-01.jpg" (leave "" for a plain placeholder)
+   url:   the link to the real post (leave "#" until you have it)
+   date:  YYYY-MM-DD, newest posts show first */
+window.SOCIAL = {
+  profiles: {
+    instagram: "https://instagram.com/yourhandle",
+    facebook: "https://facebook.com/yourpage",
+    tiktok: "https://www.tiktok.com/@keanthology",
+  },
+  posts: [
+    { platform: "instagram", url: "https://www.instagram.com/reel/DgmkQ0Htr3I/", image: "", caption: "Add your caption here.", date: "2026-12-06" },
+    { platform: "tiktok", url: "https://www.tiktok.com/@keanthology/video/7716125218900593927", image: "", caption: "Add your caption here.", date: "2026-12-06" },
+    { platform: "facebook", url: "https://www.facebook.com/share/r/19rXynCWAH/", image: "", caption: "Add your caption here.", date: "" },
+  ],
+};
