@@ -8,11 +8,19 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500;800&family=Libre+Baskerville:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="street.css">
 </head>
-<body>
-<canvas id="sky" aria-hidden="true"></canvas>
+<body class="street" data-bg="street">
+<canvas id="sky" hidden></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-star" viewBox="0 0 100 100"><polygon points="50,5 61,38 96,38 68,58 79,92 50,71 21,92 32,58 4,38 39,38"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 100 100"><polygon points="70,8 88,8 48,50 88,92 70,92 30,50"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 100 100"><polygon points="8,38 62,38 62,16 94,50 62,84 62,62 8,62"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><ellipse cx="50" cy="50" rx="18" ry="42"/><ellipse cx="50" cy="50" rx="42" ry="16"/><path d="M50 8v84M8 50h84"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 100 100"><circle cx="50" cy="50" r="28"/><path d="M50 6v88M6 50h88"/></symbol>
+</svg>
 
 <nav class="nav" aria-label="Main">
   <a class="logo" href="index.html" aria-label="Back to the Multiverse">K</a>
@@ -25,38 +33,68 @@
   <a class="pill-cta" href="index.html">Multiverse</a>
 </nav>
 
-<main>
-  <header class="page-hero" style="--a:#a7f3d0;--b:#047857;--glow:#10b981">
-    <span class="orb"></span>
-    <p class="badge"><span class="dot"></span>Universe 03</p>
-    <h1><span class="fade">Collaborations</span></h1>
-    <p class="lede">Work I’ve made together with other people and teams.</p>
+<main class="street-main">
+  <header class="s-hero">
+    <div class="s-top"><span class="chip">Universe 03</span><span class="chip ghost">Streetwear edition</span></div>
+    <h1>Collaborations</h1>
+    <div class="tape" aria-hidden="true"><div class="track"><span>Collaborations<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Fashion<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Street<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Culture<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Made together<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Collaborations<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Fashion<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Street<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Culture<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Made together<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span></div></div>
   </header>
 
-  <section>
-    <div class="wrap">
-      <h2>Together</h2>
-      <!-- Replace each card with a real collaboration: project name, who with, your role, year -->
-      <div class="cards">
-        <div class="card"><h3>Project name</h3><p>Partner · Your role · Year. Add one sentence about what you made together.</p></div>
-        <div class="card"><h3>Project name</h3><p>Partner · Your role · Year. Add one sentence about what you made together.</p></div>
-        <div class="card"><h3>Project name</h3><p>Partner · Your role · Year. Add one sentence about what you made together.</p></div>
-      </div>
+  <section class="s-block">
+    <div class="strip">
+      <span class="cell box"><svg class="ico globe" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-globe"/></svg></span>
+      <span class="cell grow"><b>Made together</b><small>Dare to be different</small></span>
+      <span class="cell stripes" aria-hidden="true"></span>
+    </div>
+    <div class="strip">
+      <span class="cell chevs" aria-hidden="true"><svg class="ico chev" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-chev"/></svg><svg class="ico chev" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-chev"/></svg><svg class="ico chev" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-chev"/></svg><svg class="ico chev" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-chev"/></svg></span>
+      <span class="cell grow serif">Fashion is a conversation. These are the pieces made with other people.</span>
+      <span class="cell"><svg class="ico arrow" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-arrow"/></svg></span>
     </div>
   </section>
 
-  <section class="contact">
-    <div class="wrap">
-      <h2>Build something together</h2>
-      <div class="actions">
-        <a class="btn primary" href="mailto:you@example.com">you@example.com</a>
-        <a class="btn" href="index.html">← Back to the Multiverse</a>
-      </div>
+  <section class="s-block" id="drops">
+    <div class="s-title"><span class="strip"><span class="cell"><b>Drops</b></span></span><span class="hair"></span></div>
+    <!-- Replace each shot with: <div class="shot"><img src="images/your-collab.jpg" alt="Describe the piece"><span class="tag">01</span></div> -->
+    <div class="drops">
+      <article class="drop">
+        <div class="shot"><span class="tag">01</span></div>
+        <div class="strip">
+          <span class="cell grow"><b>Drop 01</b><small>Brand · Your role · Year</small></span>
+          <span class="cell"><svg class="ico sm star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span>
+        </div>
+      </article>
+      <article class="drop">
+        <div class="shot"><span class="tag">02</span></div>
+        <div class="strip">
+          <span class="cell grow"><b>Drop 02</b><small>Brand · Your role · Year</small></span>
+          <span class="cell"><svg class="ico sm star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span>
+        </div>
+      </article>
+      <article class="drop">
+        <div class="shot"><span class="tag">03</span></div>
+        <div class="strip">
+          <span class="cell grow"><b>Drop 03</b><small>Brand · Your role · Year</small></span>
+          <span class="cell"><svg class="ico sm star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span>
+        </div>
+      </article>
     </div>
+  </section>
+
+  <section class="s-block s-cta">
+    <a class="strip big" href="mailto:you@example.com">
+      <span class="cell box"><svg class="ico cross" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-cross"/></svg></span>
+      <span class="cell grow"><b>Work with me</b><small>you@example.com</small></span>
+      <span class="cell"><svg class="ico arrow" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
+    <a class="strip" href="index.html">
+      <span class="cell chevs" aria-hidden="true"><svg class="ico chev" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-chev"/></svg><svg class="ico chev" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-chev"/></svg></span>
+      <span class="cell grow"><b>Back to the multiverse</b></span>
+    </a>
   </section>
 </main>
 
-<footer>© KEANTHOLOGY Multiverse</footer>
+<footer class="s-foot">© KEANTHOLOGY Multiverse</footer>
 <script src="site.js"></script>
 </body>
 </html>
