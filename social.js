@@ -12,7 +12,8 @@
     tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a3.4 3.4 0 1 1-3.4-3.4"/><path d="M14 3c.4 2.4 1.9 4 4.2 4.2"/></svg>',
   };
   const PAGE = 9;
-  const posts = data.posts.filter((p) => NAMES[p.platform]).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const page = root.dataset.page;
+  const posts = data.posts.filter((p) => NAMES[p.platform] && (!p.pages || !page || p.pages.includes(page))).sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const platforms = [...new Set(posts.map((p) => p.platform))];
   let filter = "all", shown = PAGE;
 

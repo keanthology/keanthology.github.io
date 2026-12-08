@@ -74,3 +74,18 @@ footer.s-foot { padding: 1rem 1.5rem 3rem; text-align: center; font: 400 0.8rem 
 @media (max-width: 560px) { .strip b { font-size: 1.3rem; } .s-cta .strip.big b { font-size: 1.7rem; } .cell.stripes { display: none; } }
 @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
 .street-main section { padding: 0; }
+
+/* Social feed in street style */
+body.street .feed-bar { margin-bottom: 1.2rem; }
+body.street .fchip, body.street .follow-link { border: 1px solid var(--st-fg); border-radius: 6px; background: transparent; color: var(--st-fg); font: 400 0.78rem var(--mono); letter-spacing: 0.1em; }
+body.street .fchip:hover, body.street .follow-link:hover, body.street .fchip[aria-pressed="true"] { background: var(--st-fg); color: var(--st-ink); border-color: var(--st-fg); }
+body.street .posts { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+body.street .post { border: 0; border-radius: 10px; background: transparent; }
+body.street a.post:hover { transform: translateY(-4px); box-shadow: 0 0 0 2px var(--st-fg); }
+body.street .pshot { aspect-ratio: 4 / 5; border: 1px solid color-mix(in srgb, var(--st-fg) 28%, transparent); border-bottom: 0; border-radius: 10px 10px 0 0; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--st-fg) 9%, transparent) 0 14px, transparent 14px 28px); }
+body.street .pbadge { background: var(--st-fg); color: var(--st-ink); border-radius: 4px; letter-spacing: 0.1em; backdrop-filter: none; -webkit-backdrop-filter: none; }
+body.street .pbody { background: var(--st-fg); color: var(--st-ink); border-radius: 0 0 10px 10px; gap: 0.4rem; }
+body.street .pcap { font: 400 1.3rem / 1.1 var(--disp); text-transform: uppercase; letter-spacing: 0.03em; -webkit-line-clamp: 2; }
+body.street .pmeta { color: var(--st-ink); font: 400 0.78rem var(--serif); }
+body.street .pgo { color: var(--st-ink); font-weight: 700; }
+@media (max-width: 760px) { body.street .posts { grid-template-columns: 1fr; } }

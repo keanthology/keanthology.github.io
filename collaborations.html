@@ -55,30 +55,8 @@
 
   <section class="s-block" id="drops">
     <div class="s-title"><span class="strip"><span class="cell"><b>Drops</b></span></span><span class="hair"></span></div>
-    <!-- Replace each shot with: <div class="shot"><img src="images/your-collab.jpg" alt="Describe the piece"><span class="tag">01</span></div> -->
-    <div class="drops">
-      <article class="drop">
-        <div class="shot"><span class="tag">01</span></div>
-        <div class="strip">
-          <span class="cell grow"><b>Drop 01</b><small>Brand · Your role · Year</small></span>
-          <span class="cell"><svg class="ico sm star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span>
-        </div>
-      </article>
-      <article class="drop">
-        <div class="shot"><span class="tag">02</span></div>
-        <div class="strip">
-          <span class="cell grow"><b>Drop 02</b><small>Brand · Your role · Year</small></span>
-          <span class="cell"><svg class="ico sm star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span>
-        </div>
-      </article>
-      <article class="drop">
-        <div class="shot"><span class="tag">03</span></div>
-        <div class="strip">
-          <span class="cell grow"><b>Drop 03</b><small>Brand · Your role · Year</small></span>
-          <span class="cell"><svg class="ico sm star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span>
-        </div>
-      </article>
-    </div>
+    <!-- Your posts come from posts.js. To show a post only here, add pages: ["collaborations"] to it -->
+    <div id="feed" data-page="collaborations"></div>
   </section>
 
   <section class="s-block s-cta">
@@ -96,5 +74,7 @@
 
 <footer class="s-foot">© KEANTHOLOGY Multiverse</footer>
 <script src="site.js"></script>
+<script src="posts.js"></script>
+<script src="social.js"></script>
 </body>
 </html>

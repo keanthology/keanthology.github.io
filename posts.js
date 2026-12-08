@@ -1,7 +1,8 @@
 /* Your social posts. Add, edit, or delete entries here: no other file needs to change.
    image: a picture saved in your repo, e.g. "images/posts/ig-01.jpg" (leave "" for a plain placeholder)
    url:   the link to the real post (leave "#" until you have it)
-   date:  YYYY-MM-DD, newest posts show first */
+   date:  YYYY-MM-DD, newest posts show first
+   pages: optional, e.g. ["creative"] or ["collaborations"]. Leave it out to show the post on both pages */
 window.SOCIAL = {
   profiles: {
     instagram: "https://instagram.com/yourhandle",
