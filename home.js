@@ -70,11 +70,12 @@
     W = innerWidth; H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    CX = W / 2; CY = H * 0.52;
+    const ft = document.querySelector(".greet"), fh = (ft ? ft.offsetHeight : 0) + 28, avail = H - fh;
+    CX = W / 2; CY = avail / 2;
     S = Math.min(1.3, Math.max(0.8, Math.min(W, H) / 700));
     const fa = W < 700 ? [0.3, 0.34, 0.38, 0.42, 0.46] : [0.235, 0.28, 0.325, 0.37, 0.415];
     const fb = [0.21, 0.255, 0.3, 0.345, 0.385];
-    planets.forEach((p, i) => { p.a = W * fa[i]; p.b = H * fb[i]; place(p); });
+    planets.forEach((p, i) => { p.a = W * fa[i]; p.b = avail * 1.08 * fb[i]; place(p); });
     const n = Math.min(380, Math.round((W * H) / 4200));
     stars = Array.from({ length: n }, () => {
       const q = Math.random();
@@ -137,7 +138,7 @@
     }
     cx.font = `500 ${Math.round(20 * u)}px "JetBrains Mono", monospace`;
     const y = CY + 62 * u, gr = cx.createLinearGradient(0, y - 18 * u, 0, y);
-    gr.addColorStop(0, light ? "#0b0b0d" : "#ffffff"); gr.addColorStop(1, light ? "#52525b" : "#8a94a8");
+    gr.addColorStop(0, light ? "#312e81" : "#7c7fff"); gr.addColorStop(1, light ? "#4f46e5" : "#5558e0");
     cx.fillStyle = gr;
     if (ls) {
       cx.letterSpacing = "0px";
