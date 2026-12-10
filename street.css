@@ -97,3 +97,5 @@ body.street .posts { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)
 body.street .pshot.wide { aspect-ratio: 16 / 9; }
 body.street .plabel { border-radius: 4px; background: var(--st-fg); color: var(--st-ink); letter-spacing: 0.08em; }
 body.street .pplay-lg { background: var(--st-fg); color: var(--st-ink); }
+.s-hero h1 .wm { display: block; width: min(100%, 6.4em); height: auto; margin: 0 0 0.08em; }
+html[data-theme="light"] .s-hero h1 .wm { filter: brightness(0); }
