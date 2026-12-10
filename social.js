@@ -2,9 +2,21 @@
    Posts with no image load a live, playable preview automatically.
    Posts with an image show it with a play button that loads the player on click. */
 (() => {
-  const root = document.getElementById("feed");
   const data = window.SOCIAL;
-  if (!root) return;
+  const igFrames = [];
+  window.addEventListener("message", (e) => {
+    try {
+      if (!/(^|\.)instagram\.com$/.test(new URL(e.origin).hostname)) return;
+      const f = igFrames.find((x) => x.contentWindow === e.source);
+      const d = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+      if (!f || !d || d.type !== "MEASURE" || !d.details || !d.details.height) return;
+      const fig = f.parentElement;
+      fig.style.aspectRatio = "auto";
+      fig.style.height = Math.ceil(d.details.height) + "px";
+    } catch (err) {}
+  });
+
+  const mount = (root) => {
   if (!data || !data.posts || !data.posts.length) { const s = root.closest("section"); if (s) s.hidden = true; return; }
 
   const NAMES = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", youtube: "YouTube" };
@@ -15,9 +27,9 @@
     tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a3.4 3.4 0 1 1-3.4-3.4"/><path d="M14 3c.4 2.4 1.9 4 4.2 4.2"/></svg>',
   };
   const PAGE = 9;
-  const page = root.dataset.page;
+  const page = root.dataset.page, group = root.dataset.group || "";
   const posts = data.posts
-    .filter((p) => NAMES[p.platform] && (!p.pages || !page || p.pages.includes(page)))
+    .filter((p) => NAMES[p.platform] && (!p.pages || !page || p.pages.includes(page)) && (p.group || "") === group)
     .sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const platforms = [...new Set(posts.map((p) => p.platform))];
   let filter = "all", shown = PAGE;
@@ -44,6 +56,7 @@
     f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture"; f.allowFullscreen = true;
     fig.classList.add("live");
     fig.replaceChildren(f);
+    if (p.platform === "instagram") igFrames.push(f);
   }
 
   const bar = el("div", "feed-bar");
@@ -69,7 +82,8 @@
     follow.appendChild(a);
   });
   more.addEventListener("click", () => { shown += PAGE; render(); });
-  bar.append(chips, follow);
+  bar.append(chips);
+  if (root.dataset.follow !== "off") bar.append(follow);
   root.append(bar, grid, more);
 
   function card(p) {
@@ -114,4 +128,6 @@
     chips.querySelectorAll(".fchip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === filter)));
   }
   render();
+  };
+  document.querySelectorAll("#feed, .feed-root").forEach(mount);
 })();
