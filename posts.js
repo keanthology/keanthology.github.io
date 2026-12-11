@@ -23,7 +23,8 @@ Join me on LocalPay! Download here: https://localpay.onelink.me/nEkT?af_xp=refer
     // Facebook plays here only with the full reel address (facebook.com/reel/...). Open your share link in a browser, copy the address bar, and paste it as embed: "..."
     { platform: "facebook", url: "https://www.facebook.com/share/r/19rXynCWAH/", image: "", caption: "Add your caption here.", date: "" },
     // Collaborations & Endorsements (shown only on the Creator page)
-    { platform: "instagram", url: "https://www.instagram.com/p/Ce0j60gJ8Wg/", image: "", caption: "Add your caption here.", date: "2022-06-15", pages: ["collaborations"], group: "collabs" },
+    { platform: "instagram", url: "https://www.instagram.com/p/DaHEGr3k3Y2/", image: "", caption: "Add your caption here.", date: "2026-06-28", pages: ["collaborations"], group: "collabs" },
+	{ platform: "instagram", url: "https://www.instagram.com/p/Ce0j60gJ8Wg/", image: "", caption: "Add your caption here.", date: "2022-06-15", pages: ["collaborations"], group: "collabs" },
     { platform: "instagram", url: "https://www.instagram.com/p/Ce0fdbvJeL5/", image: "", caption: "Add your caption here.", date: "2022-06-15", pages: ["collaborations"], group: "collabs" },
     { platform: "facebook", url: "https://www.facebook.com/share/v/1FHct53VNz/", image: "", caption: "Add your caption here.", date: "", pages: ["collaborations"], group: "collabs" },
     { platform: "instagram", url: "https://www.instagram.com/p/CHzvW1OHrAQ/", image: "", caption: "Add your caption here.", date: "2020-11-20", pages: ["collaborations"], group: "collabs" },
