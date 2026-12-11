@@ -14,7 +14,10 @@ window.SOCIAL = {
     youtube: "https://www.youtube.com/@keanthology",
   },
   posts: [
-    { platform: "instagram", url: "https://www.instagram.com/reel/DgmkQ0Htr3I/", image: "", caption: "Add your caption here.", date: "2026-12-06" },
+    { platform: "instagram", url: "https://www.instagram.com/reel/DgmkQ0Htr3I/", image: "", caption: "I'm so grateful that I've newly found a very convenient and amazing cashless payment method using e-wallet @localpay.asia ! You can really use it in Vietnam, Thailand, Indonesia, & the Philippines! 🇻🇳🇹🇭🇮🇩🇵🇭
+
+Join me on LocalPay! Download here: https://localpay.onelink.me/nEkT?af_xp=referral&pid=User_invite&af_adset=friend&af_sub1=ACCF4287
+#LocalPay #Travel #Ewallet #Cashless #Crypto", date: "2026-12-06" },
     { platform: "tiktok", url: "https://www.tiktok.com/@keanthology/video/7716125218900593927", image: "", caption: "Add your caption here.", date: "2026-12-06" },
     // Facebook plays here only with the full reel address (facebook.com/reel/...). Open your share link in a browser, copy the address bar, and paste it as embed: "..."
     { platform: "facebook", url: "https://www.facebook.com/share/r/19rXynCWAH/", image: "", caption: "Add your caption here.", date: "" },
