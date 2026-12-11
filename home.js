@@ -14,7 +14,7 @@
   if (hint && coarse) hint.textContent = "Tap a world to explore";
 
   const logo = new Image();
-  let logoB = null, logoReady = false;
+  let logoB = null, logoReady = false, logoFailed = false;
   logo.onload = () => {
     logoB = document.createElement("canvas");
     logoB.width = logo.naturalWidth; logoB.height = logo.naturalHeight;
@@ -25,10 +25,11 @@
     logoReady = true;
     if (reduce) draw(0);
   };
+  logo.onerror = () => { logoFailed = true; if (reduce) draw(0); };
   logo.src = "keanthology-logo.png";
 
   const planets = [
-    { n: "Collaborations", href: "collaborations.html", hex: "#10b981", v: 0.00036, ang: 0.5, r: 10, c1: "#a7f3d0", c2: "#047857", gl: "16,185,129" },
+    { n: "Keanthology, Content Creator", href: "collaborations.html", hex: "#10b981", v: 0.00036, ang: 0.5, r: 10, c1: "#a7f3d0", c2: "#047857", gl: "16,185,129" },
     { n: "About me", href: "about.html", hex: "#eab308", v: -0.00031, ang: 2.0, r: 11, c1: "#fde68a", c2: "#a16207", gl: "234,179,8" },
     { n: "Analytics Portfolio", href: "analytics.html", hex: "#22d3ee", v: 0.00026, ang: 3.6, r: 12, c1: "#a5f3fc", c2: "#0e7490", gl: "34,211,238" },
     { n: "Get in touch", href: "contact.html", hex: "#94a3b8", v: -0.00021, ang: 5.0, r: 10, c1: "#f1f5f9", c2: "#475569", gl: "148,163,184" },
@@ -135,6 +136,11 @@
     if (logoReady) {
       const h = (tw * logo.naturalHeight) / logo.naturalWidth;
       cx.drawImage(light ? logoB : logo, CX - tw / 2, CY - h / 2, tw, h);
+    } else if (logoFailed) {
+      cx.font = `800 ${Math.round(46 * u)}px "JetBrains Mono", monospace`;
+      if (ls) cx.letterSpacing = `${-2 * u}px`;
+      cx.fillStyle = light ? "#0b0b0d" : "#ffffff";
+      cx.fillText("KEANTHOLOGY", CX, CY + 16 * u);
     }
     cx.font = `500 ${Math.round(20 * u)}px "JetBrains Mono", monospace`;
     const y = CY + 62 * u, gr = cx.createLinearGradient(0, y - 18 * u, 0, y);
