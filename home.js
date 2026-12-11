@@ -144,7 +144,7 @@
     }
     cx.font = `500 ${Math.round(20 * u)}px "JetBrains Mono", monospace`;
     const y = CY + 62 * u, gr = cx.createLinearGradient(0, y - 18 * u, 0, y);
-    gr.addColorStop(0, light ? "#312e81" : "#7c7fff"); gr.addColorStop(1, light ? "#4f46e5" : "#5558e0");
+    gr.addColorStop(0, light ? "#0b0b0d" : "#ffffff"); gr.addColorStop(1, light ? "#0b0b0d" : "#ffffff");
     cx.fillStyle = gr;
     if (ls) {
       cx.letterSpacing = "0px";
