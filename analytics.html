@@ -44,6 +44,18 @@
   .know { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.6rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg); text-decoration: none; font: 400 0.9rem var(--mono); transition: border-color 0.2s; }
   .know:hover { border-color: var(--green); }
   .pro-foot p { margin-top: 1.4rem; font: 400 0.8rem var(--mono); letter-spacing: 0.1em; color: var(--muted); }
+  .creds { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+  .cred { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); transition: border-color 0.2s; }
+  .cred:hover { border-color: var(--green); }
+  .cert { display: block; line-height: 0; }
+  .cert img { width: 100%; height: auto; display: block; }
+  .cred-body { display: flex; gap: 1rem; align-items: center; padding: 1.1rem 1.2rem 1.3rem; }
+  .cred .bdg { width: 84px; height: auto; flex: none; border-radius: 10px; }
+  .cred h3 { font: 500 1.05rem var(--mono); margin-bottom: 0.3rem; }
+  .cred p { font-size: 0.88rem; color: var(--muted); }
+  .cred .cid { font: 400 0.75rem var(--mono); margin-top: 0.2rem; }
+  .verify { display: inline-block; margin-top: 0.7rem; color: var(--fg); font: 400 0.82rem var(--mono); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 0.1rem; }
+  .verify:hover { border-color: var(--green); }
 </style>
 </head>
 <body data-bg="pipeline">
@@ -197,12 +209,38 @@
   <section>
     <div class="wrap">
       <h2>Certifications &amp; education</h2>
+      <div class="creds">
+        <article class="cred">
+          <a class="cert" href="https://www.datacamp.com/certificate/DEA0019521601356" target="_blank" rel="noopener noreferrer"><img src="images/certs/data-engineer-associate-certificate.png" alt="DataCamp Associate Data Engineer certificate for Julian Daniel Garcia, certified October 31, 2025" loading="lazy"></a>
+          <div class="cred-body">
+            <img class="bdg" src="images/certs/data-engineer-associate-badge.png" alt="DataCamp Certified Data Engineer Associate badge" width="84" loading="lazy">
+            <div>
+              <h3>Data Engineer Associate</h3>
+              <p>DataCamp · Certified October 31, 2025</p>
+              <p class="cid">Credential ID: DEA0019521601356</p>
+              <a class="verify" href="https://www.datacamp.com/certificate/DEA0019521601356" target="_blank" rel="noopener noreferrer">Verify credential →</a>
+            </div>
+          </div>
+        </article>
+        <article class="cred">
+          <a class="cert" href="https://www.datacamp.com/certificate/DAA0015199510139" target="_blank" rel="noopener noreferrer"><img src="images/certs/data-analyst-associate-certificate.png" alt="DataCamp Associate Data Analyst certificate for Julian Daniel Garcia, certified June 5, 2026" loading="lazy"></a>
+          <div class="cred-body">
+            <img class="bdg" src="images/certs/data-analyst-associate-badge.png" alt="DataCamp Certified Data Analyst Associate badge" width="84" loading="lazy">
+            <div>
+              <h3>Data Analyst Associate</h3>
+              <p>DataCamp · Certified June 5, 2026</p>
+              <p class="cid">Credential ID: DAA0015199510139</p>
+              <a class="verify" href="https://www.datacamp.com/certificate/DAA0015199510139" target="_blank" rel="noopener noreferrer">Verify credential →</a>
+            </div>
+          </div>
+        </article>
+      </div>
       <div class="cards two">
         <div class="card">
           <h3>Certifications</h3>
           <ul class="plain">
-            <li><b>Certified Data Analytics Associate</b>, DataCamp, Jun 2026</li>
-            <li><b>Certified Data Engineer Associate</b>, DataCamp, Sep 2025</li>
+            <li><b>Certified Data Analyst Associate</b>, DataCamp, Jun 2026</li>
+            <li><b>Certified Data Engineer Associate</b>, DataCamp, Oct 2025</li>
             <li><b>Data Engineering Pilipinas x DataCamp Scholar</b>, since Jul 2025</li>
             <li><b>Azure Databricks &amp; Spark for Data Engineers: Hands-on Project</b>, Udemy, Nov 2024</li>
           </ul>
