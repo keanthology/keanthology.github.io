@@ -10,6 +10,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+  .stat { padding: 1.2rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  .stat b { display: block; font: 800 2rem / 1 var(--mono); letter-spacing: -0.04em; }
+  .stat span { display: block; margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; list-style: none; }
+  .tags li { padding: 0.2rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; font: 400 0.72rem var(--mono); color: var(--muted); }
+  .sub { margin: 2.5rem 0 1rem; font: 500 0.95rem var(--mono); color: var(--muted); letter-spacing: 0.04em; }
+  .job { position: relative; margin-left: 0.4rem; padding: 0 0 2rem 1.6rem; border-left: 2px solid var(--line); }
+  .job::before { content: ""; position: absolute; left: -7px; top: 0.4rem; width: 12px; height: 12px; border-radius: 50%; background: var(--green); }
+  .job h3 { font: 500 1.1rem var(--mono); }
+  .job .when { margin: 0.2rem 0 0.9rem; font: 400 0.8rem var(--mono); color: var(--muted); }
+  .job ul { padding-left: 1.1rem; list-style: disc; color: var(--muted); }
+  .job li { margin-bottom: 0.4rem; }
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .skills .card h3 { margin-bottom: 0.8rem; }
+  .plain { padding-left: 1.1rem; list-style: disc; color: var(--muted); }
+  .plain li { margin-bottom: 0.45rem; }
+  .plain b { font-weight: 500; color: var(--fg); }
+</style>
 </head>
 <body data-bg="pipeline">
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -30,33 +50,129 @@
     <span class="orb"></span>
     <p class="badge"><span class="dot"></span>Universe 02</p>
     <h1><span class="fade">Analytics Portfolio</span></h1>
-    <p class="lede">Data engineering and analytics projects, from pipelines to models.</p>
+    <p class="lede">Analytics engineer behind the pipelines, dashboards, and automated alerts for a loyalty program with 9M+ members.</p>
   </header>
 
   <section>
     <div class="wrap">
-      <h2>Projects</h2>
+      <h2>By the numbers</h2>
+      <div class="stats">
+        <div class="stat"><b>15+</b><span>production ETL pipelines maintained</span></div>
+        <div class="stat"><b>2M+</b><span>daily transactions processed</span></div>
+        <div class="stat"><b>10+ TB</b><span>data environment</span></div>
+        <div class="stat"><b>9M+</b><span>loyalty members supported</span></div>
+        <div class="stat"><b>20+</b><span>runbooks and recovery playbooks written</span></div>
+        <div class="stat"><b>15+</b><span>jobs moved to Serverless clusters</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Featured projects</h2>
       <div class="cards two">
-        <a class="card" href="https://github.com/keanthology/data-engineering-portfolio">
+        <div class="card">
+          <h3>Promo performance dashboard</h3>
+          <p>A reporting layer and dashboard for Business Development, Analytics, and Finance to track vendor-sponsored promos and point earn rates, supporting revenue tracking, campaign ROI analysis, and partner billing.</p>
+          <ul class="tags"><li>Databricks</li><li>Dashboards</li><li>SQL</li></ul>
+        </div>
+        <div class="card">
+          <h3>Daily transaction variance alerts</h3>
+          <p>Automated daily email alerts that compare two data sources and flag transaction discrepancies, so Finance can quickly spot missing business unit records.</p>
+          <ul class="tags"><li>Databricks</li><li>Azure Logic Apps</li><li>Email alerts</li></ul>
+        </div>
+        <div class="card">
+          <h3>Birthday treats segment generator</h3>
+          <p>A monthly generator that pulls raw customer data from Braze into Databricks, finds loyalty members with an upcoming birth month, and outputs targeted data for automated marketing campaigns.</p>
+          <ul class="tags"><li>Braze</li><li>Databricks</li><li>PySpark</li></ul>
+        </div>
+        <div class="card">
+          <h3>Automated table cleanup alerts</h3>
+          <p>A monthly notebook workflow that alerts users on Teams and Outlook about tables unused for over 3 months, so they can clean up storage and keep the workspace governed.</p>
+          <ul class="tags"><li>Databricks</li><li>Teams</li><li>Outlook</li><li>Governance</li></ul>
+        </div>
+      </div>
+      <p class="sub">Personal projects and code</p>
+      <div class="cards two">
+        <a class="card" href="https://github.com/keanthology/data-engineering-portfolio" target="_blank" rel="noopener noreferrer">
           <h3>Data engineering portfolio</h3>
           <p>A closer look at the pipelines and architecture I’ve built.</p>
         </a>
-        <a class="card" href="https://github.com/keanthology/spotify-listening-behavior-pipeline">
+        <a class="card" href="https://github.com/keanthology/spotify-listening-behavior-pipeline" target="_blank" rel="noopener noreferrer">
           <h3>Spotify listening pipeline</h3>
           <p>Ingests Spotify listening data and models it for analysis.</p>
         </a>
-        <a class="card" href="https://github.com/keanthology/dbt-projects">
+        <a class="card" href="https://github.com/keanthology/dbt-projects" target="_blank" rel="noopener noreferrer">
           <h3>dbt projects</h3>
           <p>Transformation models and tests built with dbt.</p>
         </a>
-        <a class="card" href="https://github.com/keanthology/data-engineering-scripts">
+        <a class="card" href="https://github.com/keanthology/data-engineering-scripts" target="_blank" rel="noopener noreferrer">
           <h3>Data engineering scripts</h3>
           <p>Reusable scripts for everyday pipeline tasks.</p>
         </a>
       </div>
-      <ul class="chips">
-        <li>Databricks</li><li>Azure</li><li>Unity Catalog</li><li>dbt</li>
-      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Experience</h2>
+      <div class="job">
+        <h3>Associate Data Engineer</h3>
+        <p class="when">Data Analytics Ventures, Inc. · Jul 2025 – Sep 2026</p>
+        <ul>
+          <li>Maintained 15+ production ETL pipelines in Azure Databricks with PySpark, SQL, and Delta Lake.</li>
+          <li>Built reusable SQL and PySpark extractions that produce validated customer and transaction segments for marketing campaigns.</li>
+          <li>Automated daily and weekly reports to stakeholders through Azure Logic Apps, Outlook, and Microsoft Teams.</li>
+          <li>Tracked Azure VM, storage, and Databricks DBU costs and compiled monthly expense summaries for Finance and BI leadership.</li>
+          <li>Administered Databricks workspace access, and co-hosted company-wide sessions on SQL query optimization.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Data Engineer Trainee</h3>
+        <p class="when">Data Analytics Ventures, Inc. · Jan 2025 – Jul 2025</p>
+        <ul>
+          <li>Ran data cleansing, transformation, and integrity validation routines for reliable analytical datasets.</li>
+          <li>Migrated 15+ Databricks ingestion jobs and workflows to Serverless clusters, improving efficiency and compute costs.</li>
+          <li>Wrote 20+ operational runbooks and disaster recovery playbooks for data pipelines.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="card"><h3>Analytics &amp; visualization</h3><ul class="tags"><li>Databricks Dashboards</li><li>Tableau</li><li>Executive MIS reporting</li><li>KPI dashboards</li><li>Business intelligence</li><li>Customer segmentation</li></ul></div>
+        <div class="card"><h3>Data platforms &amp; querying</h3><ul class="tags"><li>Azure Databricks</li><li>SQL</li><li>PySpark</li><li>Python</li><li>Delta Lake</li><li>Data extraction &amp; transformation</li></ul></div>
+        <div class="card"><h3>Workflow &amp; automation</h3><ul class="tags"><li>Databricks Workflows</li><li>Azure Logic Apps</li><li>Automated stakeholder alerts</li><li>Process optimization</li></ul></div>
+        <div class="card"><h3>Governance &amp; validation</h3><ul class="tags"><li>Data cleansing</li><li>Data mapping</li><li>Reconciliation</li><li>Data quality &amp; integrity</li><li>Access control</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Certifications &amp; education</h2>
+      <div class="cards two">
+        <div class="card">
+          <h3>Certifications</h3>
+          <ul class="plain">
+            <li><b>Certified Data Analytics Associate</b>, DataCamp, Jun 2026</li>
+            <li><b>Certified Data Engineer Associate</b>, DataCamp, Sep 2025</li>
+            <li><b>Data Engineering Pilipinas x DataCamp Scholar</b>, since Jul 2025</li>
+            <li><b>Azure Databricks &amp; Spark for Data Engineers: Hands-on Project</b>, Udemy, Nov 2024</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Education</h3>
+          <ul class="plain">
+            <li><b>BS Computer Engineering</b>, University of Batangas, Batangas City</li>
+            <li>Aug 2019 – Sep 2024</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -64,7 +180,8 @@
     <div class="wrap">
       <h2>Let’s talk data</h2>
       <div class="actions">
-        <a class="btn primary" href="mailto:you@example.com">you@example.com</a>
+        <a class="btn primary" href="https://www.linkedin.com/in/keanthology/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn" href="https://github.com/keanthology" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="btn" href="index.html">← Back to the Multiverse</a>
       </div>
     </div>
