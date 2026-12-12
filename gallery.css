@@ -1,17 +1,14 @@
-/* Selected work: masonry grid + lightbox */
-.works-gallery { column-count: 4; column-gap: 14px; }
+/* Selected work: masonry grid (left-to-right order) + lightbox */
+.works-gallery { display: flex; gap: 14px; align-items: flex-start; }
+.wg-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .works-gallery img {
   width: 100%;
   display: block;
-  margin-bottom: 14px;
   border-radius: 6px;
   cursor: zoom-in;
-  break-inside: avoid;
   transition: transform .25s, filter .25s;
 }
 .works-gallery img:hover { transform: scale(1.02); filter: brightness(1.1); }
-@media (max-width: 1000px) { .works-gallery { column-count: 3; } }
-@media (max-width: 700px)  { .works-gallery { column-count: 2; } }
 
 /* Lightbox: dark overlay, image centered */
 .lightbox {
