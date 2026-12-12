@@ -74,9 +74,13 @@
     const ft = document.querySelector(".greet"), fh = (ft ? ft.offsetHeight : 0) + 28, avail = H - fh;
     CX = W / 2; CY = avail / 2;
     S = Math.min(1.3, Math.max(0.8, Math.min(W, H) / 700));
-    const fa = W < 700 ? [0.3, 0.34, 0.38, 0.42, 0.46] : [0.235, 0.28, 0.325, 0.37, 0.415];
-    const fb = [0.21, 0.255, 0.3, 0.345, 0.385];
-    planets.forEach((p, i) => { p.a = W * fa[i]; p.b = avail * 1.08 * fb[i]; place(p); });
+    if (H > W) {
+      const fa = [0.33, 0.36, 0.39, 0.43, 0.47];
+      planets.forEach((p, i) => { p.a = W * fa[i]; p.b = Math.min(p.a * 0.85, (avail / 2) * 0.92); place(p); });
+    } else {
+      const fa = [0.235, 0.28, 0.325, 0.37, 0.415], fb = [0.21, 0.255, 0.3, 0.345, 0.385];
+      planets.forEach((p, i) => { p.a = W * fa[i]; p.b = avail * 1.08 * fb[i]; place(p); });
+    }
     const n = Math.min(380, Math.round((W * H) / 4200));
     stars = Array.from({ length: n }, () => {
       const q = Math.random();
@@ -103,7 +107,7 @@
   }
 
   function galaxy(t, light) {
-    const R = Math.min(W * 0.36, H * 0.6), rot = t * 0.0001, cs = Math.cos(TILT), sn = Math.sin(TILT);
+    const R = Math.min(W * (H > W ? 0.4 : 0.36), H * 0.6), rot = t * 0.0001, cs = Math.cos(TILT), sn = Math.sin(TILT);
     let g = cx.createRadialGradient(CX, CY, 0, CX, CY, R * 1.05);
     g.addColorStop(0, light ? "rgba(30,80,160,.1)" : "rgba(60,110,190,.26)"); g.addColorStop(1, "rgba(60,110,190,0)");
     cx.fillStyle = g; cx.fillRect(CX - R * 1.1, CY - R * 1.1, R * 2.2, R * 2.2);
@@ -120,7 +124,7 @@
   }
 
   function title(light) {
-    const tw = Math.min(440, Math.max(190, W < 900 ? W * 0.5 : W * 0.28)), u = tw / 360;
+    const tw = Math.min(440, Math.max(190, H > W ? W * 0.6 : W < 900 ? Math.min(W * 0.5, H * 0.55) : W * 0.28)), u = tw / 360;
     const ls = "letterSpacing" in cx;
     if (!light) {
       cx.save(); cx.translate(CX, CY); cx.scale(1, 0.42);
