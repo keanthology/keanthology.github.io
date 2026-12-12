@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gallery.css">
 <style>
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
   @media (max-width: 760px) { .cols { grid-template-columns: 1fr; gap: 2.5rem; } }
@@ -108,17 +109,18 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
+  <section id="selected-work">
+    <div class="wrap wide">
       <h2>Selected work</h2>
-      <!-- Replace each tile with: <figure class="tile"><img src="images/your-work.jpg" alt="Describe the piece"></figure> -->
-      <div class="tiles">
-        <figure class="tile">Project 1</figure>
-        <figure class="tile">Project 2</figure>
-        <figure class="tile">Project 3</figure>
-        <figure class="tile">Project 4</figure>
-        <figure class="tile">Project 5</figure>
-        <figure class="tile">Project 6</figure>
+      <!-- To add a piece: copy one <img> line, change the file name and alt text.
+           Optional: data-full="images/graphics-works/full/name.jpg" opens a larger version in the lightbox. -->
+      <div class="works-gallery">
+        <img src="images/graphics-works/hiraya.jpg" alt="Hiraya poster" loading="lazy">
+        <img src="images/graphics-works/birthday-1.jpg" alt="Happy Birthday poster" loading="lazy">
+        <img src="images/graphics-works/panata.jpg" alt="Panata poster" loading="lazy">
+        <img src="images/graphics-works/congratulations-1.jpg" alt="Congratulations graduation poster" loading="lazy">
+        <img src="images/graphics-works/birthday-2.jpg" alt="Happy Birthday poster" loading="lazy">
+        <img src="images/graphics-works/congratulations-2.jpg" alt="Congratulations graduation poster" loading="lazy">
       </div>
     </div>
   </section>
@@ -141,9 +143,14 @@
   </section>
 </main>
 
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <img id="lightbox-img" alt="">
+</div>
+
 <footer>© KEANTHOLOGY Multiverse</footer>
 <script src="site.js"></script>
 <script src="posts.js"></script>
 <script src="social.js"></script>
+<script src="gallery.js"></script>
 </body>
 </html>

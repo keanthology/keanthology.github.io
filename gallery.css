@@ -1,0 +1,36 @@
+/* Selected work: masonry grid + lightbox */
+.works-gallery { column-count: 4; column-gap: 14px; }
+.works-gallery img {
+  width: 100%;
+  display: block;
+  margin-bottom: 14px;
+  border-radius: 6px;
+  cursor: zoom-in;
+  break-inside: avoid;
+  transition: transform .25s, filter .25s;
+}
+.works-gallery img:hover { transform: scale(1.02); filter: brightness(1.1); }
+@media (max-width: 1000px) { .works-gallery { column-count: 3; } }
+@media (max-width: 700px)  { .works-gallery { column-count: 2; } }
+
+/* Lightbox: dark overlay, image centered */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, .85);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+  cursor: zoom-out;
+}
+.lightbox.open { opacity: 1; pointer-events: auto; }
+.lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .6);
+}
