@@ -223,25 +223,25 @@
       <h2>Certifications &amp; education</h2>
       <div class="creds">
         <article class="cred">
-          <img class="bdg" src="images/certs/DE_Associate_Badge.png" data-file="DE_Associate_Badge.png" alt="DataCamp Certified Data Engineer Associate badge" width="96" height="118">
+          <img class="bdg" src="data-analytics-certifications/DE%20Associate%20Badge.png" data-file="DE Associate Badge.png" alt="DataCamp Certified Data Engineer Associate badge" width="96" height="118">
           <div class="cred-info">
             <h3>Data Engineer Associate</h3>
             <p>DataCamp · Certified October 31, 2025</p>
             <p class="cid">Credential ID: DEA0019521601356</p>
             <p class="links">
-              <a class="view-cert" href="images/certs/DE_Associate_Cert.jpg" data-file="DE_Associate_Cert.jpg" data-verify="https://www.datacamp.com/certificate/DEA0019521601356" data-alt="DataCamp Associate Data Engineer certificate for Julian Daniel Garcia">View certificate</a>
+              <a class="view-cert" href="data-analytics-certifications/DE%20Associate%20Cert.jpg" data-file="DE Associate Cert.jpg" data-verify="https://www.datacamp.com/certificate/DEA0019521601356" data-alt="DataCamp Associate Data Engineer certificate for Julian Daniel Garcia">View certificate</a>
               <a class="verify" href="https://www.datacamp.com/certificate/DEA0019521601356" target="_blank" rel="noopener noreferrer">Verify credential →</a>
             </p>
           </div>
         </article>
         <article class="cred">
-          <img class="bdg" src="images/certs/DA_Associate_Badge.png" data-file="DA_Associate_Badge.png" alt="DataCamp Certified Data Analyst Associate badge" width="96" height="118">
+          <img class="bdg" src="data-analytics-certifications/DA%20Associate%20Badge.png" data-file="DA Associate Badge.png" alt="DataCamp Certified Data Analyst Associate badge" width="96" height="118">
           <div class="cred-info">
             <h3>Data Analyst Associate</h3>
             <p>DataCamp · Certified June 5, 2026</p>
             <p class="cid">Credential ID: DAA0015199510139</p>
             <p class="links">
-              <a class="view-cert" href="images/certs/DA_Associate_Cert.jpg" data-file="DA_Associate_Cert.jpg" data-verify="https://www.datacamp.com/certificate/DAA0015199510139" data-alt="DataCamp Associate Data Analyst certificate for Julian Daniel Garcia">View certificate</a>
+              <a class="view-cert" href="data-analytics-certifications/DA%20Associate%20Cert.jpg" data-file="DA Associate Cert.jpg" data-verify="https://www.datacamp.com/certificate/DAA0015199510139" data-alt="DataCamp Associate Data Analyst certificate for Julian Daniel Garcia">View certificate</a>
               <a class="verify" href="https://www.datacamp.com/certificate/DAA0015199510139" target="_blank" rel="noopener noreferrer">Verify credential →</a>
             </p>
           </div>
@@ -293,16 +293,17 @@
 </div>
 <script>
   (() => {
-    const BASES = ["images/certs/", "", "images/"];
+    const BASES = ["data-analytics-certifications/", "images/certs/", ""];
+    const cands = (f) => BASES.flatMap((b) => [f, f.replace(/ /g, "_")].map((v) => b + v));
     const lb = document.getElementById("lb"), img = document.getElementById("lb-img"), fb = document.getElementById("lb-fb");
     const link = document.getElementById("lb-link"), x = document.getElementById("lb-x");
     let from = null;
 
     document.querySelectorAll(".cred .bdg").forEach((b) => {
       const retry = () => {
-        const i = +(b.dataset.i || 0) + 1;
-        if (i >= BASES.length) { b.hidden = true; return; }
-        b.dataset.i = i; b.src = BASES[i] + b.dataset.file;
+        const list = cands(b.dataset.file), i = +(b.dataset.i || 0) + 1;
+        if (i >= list.length) { b.hidden = true; return; }
+        b.dataset.i = i; b.src = list[i];
       };
       b.addEventListener("error", retry);
       if (b.complete && b.naturalWidth === 0) retry();
@@ -311,8 +312,9 @@
     function open(a) {
       from = a; fb.hidden = true; img.hidden = false; img.removeAttribute("src"); img.alt = a.dataset.alt || "";
       let i = 0;
+      const list = cands(a.dataset.file);
       img.onerror = () => {
-        if (i < BASES.length) { img.src = BASES[i++] + a.dataset.file; return; }
+        if (i < list.length) { img.src = list[i++]; return; }
         img.hidden = true; fb.hidden = false; link.href = a.dataset.verify;
       };
       img.onerror();
