@@ -30,8 +30,6 @@
   .plain li { margin-bottom: 0.45rem; }
   .plain b { font-weight: 500; color: var(--fg); }
   .intro-h { margin-bottom: 1.6rem; font-size: clamp(2rem, 6vw, 4.2rem); line-height: 1.05; letter-spacing: -0.04em; text-wrap: balance; }
-  .page-hero h1.hero-greet { font-size: clamp(2rem, 6vw, 4.2rem); line-height: 1.05; letter-spacing: -0.04em; text-wrap: balance; }
-  .hero-greet + .badge { margin-top: 1.4rem; margin-bottom: 0; }
   .intro { max-width: 52rem; font-size: 1.05rem; line-height: 1.75; color: var(--muted); }
   .intro + .intro { margin-top: 1rem; }
   .techgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 0.8rem; margin-bottom: 1.8rem; }
@@ -46,19 +44,30 @@
   .know { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.6rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg); text-decoration: none; font: 400 0.9rem var(--mono); transition: border-color 0.2s; }
   .know:hover { border-color: var(--green); }
   .pro-foot p { margin-top: 1.4rem; font: 400 0.8rem var(--mono); letter-spacing: 0.1em; color: var(--muted); }
-  .creds { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
-  .cred { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); transition: border-color 0.2s; }
+  .creds { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+  .cred { display: flex; align-items: center; gap: 1.4rem; padding: 1.3rem 1.4rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card); transition: border-color 0.2s; }
   .cred:hover { border-color: var(--green); }
-  .cert { display: block; line-height: 0; }
-  .cert img { width: 100%; height: auto; display: block; }
-  .cred-body { display: flex; gap: 1rem; align-items: center; padding: 1.1rem 1.2rem 1.3rem; }
-  .cred .bdg { width: 84px; height: auto; flex: none; border-radius: 10px; }
-  .cred h3 { font: 500 1.05rem var(--mono); margin-bottom: 0.3rem; }
-  .cred p { font-size: 0.88rem; color: var(--muted); }
-  .cred .cid { font: 400 0.75rem var(--mono); margin-top: 0.2rem; }
-  .verify { display: inline-block; margin-top: 0.7rem; color: var(--fg); font: 400 0.82rem var(--mono); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 0.1rem; }
-  .verify:hover { border-color: var(--green); }
-  .cert[hidden], .cred img[hidden] { display: none; }
+  .cred .bdg { flex: none; width: 96px; height: auto; border-radius: 10px; }
+  .cred .bdg[hidden] { display: none; }
+  .cred h3 { margin-bottom: 0.35rem; font: 500 1.1rem var(--mono); }
+  .cred p { font-size: 0.9rem; color: var(--muted); }
+  .cred .cid { margin-top: 0.25rem; font: 400 0.75rem var(--mono); }
+  .cred .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; margin-top: 0.9rem; }
+  .view-cert, .verify { color: var(--fg); font: 400 0.82rem var(--mono); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 0.1rem; }
+  .view-cert { border-bottom-color: var(--green); }
+  .view-cert:hover, .verify:hover { border-color: var(--green); }
+  .lb { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 3.5rem 1.5rem 1.5rem; background: rgba(0, 0, 0, 0.85); animation: lbin 0.2s ease; }
+  .lb[hidden] { display: none; }
+  .lb img { max-width: min(1100px, 100%); max-height: 100%; width: auto; height: auto; border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); }
+  .lb img[hidden] { display: none; }
+  .lb-x { position: fixed; top: 1rem; right: 1.2rem; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%; background: rgba(0, 0, 0, 0.5); color: #fff; cursor: pointer; transition: background 0.2s; }
+  .lb-x:hover { background: rgba(255, 255, 255, 0.18); }
+  .lb-x svg { width: 1.2rem; height: 1.2rem; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+  .lb-fb { max-width: 30rem; text-align: center; color: #fff; font: 400 0.95rem / 1.6 var(--mono); }
+  .lb-fb a { color: #fff; }
+  @keyframes lbin { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .lb { animation: none; } }
+  @media (max-width: 480px) { .cred { flex-direction: column; align-items: flex-start; } }
 </style>
 </head>
 <body data-bg="pipeline">
@@ -78,12 +87,14 @@
 <main>
   <header class="page-hero" style="--a:#a5f3fc;--b:#0e7490;--glow:#22d3ee">
     <span class="orb"></span>
-    <h1 class="hero-greet"><span class="fade">Hi! Hola! Alo! Bonjour! Nǐ hǎo! Kumusta? I’m Kean!</span></h1>
     <p class="badge"><span class="dot"></span>Data &amp; Analytics Engineer</p>
+    <h1><span class="fade">Analytics Portfolio</span></h1>
+    <p class="lede">Analytics engineer behind the pipelines, dashboards, and automated alerts for a loyalty program with 9M+ members.</p>
   </header>
 
   <section id="about">
     <div class="wrap">
+      <h2 class="intro-h">Hi! Hola! Alo! Bonjour! Nǐ hǎo! Kumusta? I’m Kean!</h2>
       <p class="intro">📊 A multilingual Data Analytics Engineer passionate about turning complex data into clear, actionable business decisions. With hands-on experience across ETL pipelines, dimensional data modeling, and end-to-end reporting layers, I specialize in building accurate, scalable semantic models and executive-ready dashboards that empower teams to move faster with confidence in the retail, telecommunication, and marketing industry.</p>
       <p class="intro">✨ Beyond enterprise data, I’m also a digital content creator and entertainer with a deep passion for blending creativity, marketing, and analytics. Working closely with Meta Business Suite and TikTok Insights, I love analyzing audience behavior, tracking content performance, and translating engagement metrics into clear, actionable reports—a perspective that makes me a well-rounded builder who understands both technical data architecture and how brands connect with real audiences.</p>
       <p class="intro">🌏 Known for stakeholder alignment and clear communication, I enjoy bridging the gap between engineering teams and business leaders across diverse, cross-functional environments. As a true cultural chameleon, I’ve collaborated seamlessly with global teams, startups, stakeholders, networks, and even small businesses—bringing an adaptable, open-minded approach that makes it effortless to work across different nationalities, backgrounds, and working styles. Always curious and committed to continuous growth, I value sustainable high performance, mutual respect, and building data solutions that make an everyday difference.</p>
@@ -212,27 +223,27 @@
       <h2>Certifications &amp; education</h2>
       <div class="creds">
         <article class="cred">
-          <a class="cert" href="https://www.datacamp.com/certificate/DEA0019521601356" target="_blank" rel="noopener noreferrer"><img src="images/certs/data-engineer-associate-certificate.png" alt="DataCamp Associate Data Engineer certificate for Julian Daniel Garcia, certified October 31, 2025" loading="lazy"></a>
-          <div class="cred-body">
-            <img class="bdg" src="images/certs/data-engineer-associate-badge.png" alt="DataCamp Certified Data Engineer Associate badge" width="84" loading="lazy">
-            <div>
-              <h3>Data Engineer Associate</h3>
-              <p>DataCamp · Certified October 31, 2025</p>
-              <p class="cid">Credential ID: DEA0019521601356</p>
+          <img class="bdg" src="images/certs/DE_Associate_Badge.png" data-file="DE_Associate_Badge.png" alt="DataCamp Certified Data Engineer Associate badge" width="96" height="118">
+          <div class="cred-info">
+            <h3>Data Engineer Associate</h3>
+            <p>DataCamp · Certified October 31, 2025</p>
+            <p class="cid">Credential ID: DEA0019521601356</p>
+            <p class="links">
+              <a class="view-cert" href="images/certs/DE_Associate_Cert.jpg" data-file="DE_Associate_Cert.jpg" data-verify="https://www.datacamp.com/certificate/DEA0019521601356" data-alt="DataCamp Associate Data Engineer certificate for Julian Daniel Garcia">View certificate</a>
               <a class="verify" href="https://www.datacamp.com/certificate/DEA0019521601356" target="_blank" rel="noopener noreferrer">Verify credential →</a>
-            </div>
+            </p>
           </div>
         </article>
         <article class="cred">
-          <a class="cert" href="https://www.datacamp.com/certificate/DAA0015199510139" target="_blank" rel="noopener noreferrer"><img src="images/certs/data-analyst-associate-certificate.png" alt="DataCamp Associate Data Analyst certificate for Julian Daniel Garcia, certified June 5, 2026" loading="lazy"></a>
-          <div class="cred-body">
-            <img class="bdg" src="images/certs/data-analyst-associate-badge.png" alt="DataCamp Certified Data Analyst Associate badge" width="84" loading="lazy">
-            <div>
-              <h3>Data Analyst Associate</h3>
-              <p>DataCamp · Certified June 5, 2026</p>
-              <p class="cid">Credential ID: DAA0015199510139</p>
+          <img class="bdg" src="images/certs/DA_Associate_Badge.png" data-file="DA_Associate_Badge.png" alt="DataCamp Certified Data Analyst Associate badge" width="96" height="118">
+          <div class="cred-info">
+            <h3>Data Analyst Associate</h3>
+            <p>DataCamp · Certified June 5, 2026</p>
+            <p class="cid">Credential ID: DAA0015199510139</p>
+            <p class="links">
+              <a class="view-cert" href="images/certs/DA_Associate_Cert.jpg" data-file="DA_Associate_Cert.jpg" data-verify="https://www.datacamp.com/certificate/DAA0015199510139" data-alt="DataCamp Associate Data Analyst certificate for Julian Daniel Garcia">View certificate</a>
               <a class="verify" href="https://www.datacamp.com/certificate/DAA0015199510139" target="_blank" rel="noopener noreferrer">Verify credential →</a>
-            </div>
+            </p>
           </div>
         </article>
       </div>
@@ -275,17 +286,46 @@
 </footer>
 <script src="site.js"></script>
 <script src="pipeline.js"></script>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Certificate">
+  <button class="lb-x" id="lb-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <img id="lb-img" alt="" hidden>
+  <p class="lb-fb" id="lb-fb" hidden>The certificate image couldn’t be found. <a id="lb-link" href="#" target="_blank" rel="noopener noreferrer">View it on DataCamp →</a></p>
+</div>
 <script>
   (() => {
-    const fix = (img) => {
-      if (!img.dataset.retry) { img.dataset.retry = "1"; img.src = img.getAttribute("src").split("/").pop(); return; }
-      const c = img.closest(".cert");
-      if (c) c.hidden = true; else img.hidden = true;
-    };
-    document.querySelectorAll(".cred img").forEach((img) => {
-      img.addEventListener("error", () => fix(img));
-      if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) fix(img);
+    const BASES = ["images/certs/", "", "images/"];
+    const lb = document.getElementById("lb"), img = document.getElementById("lb-img"), fb = document.getElementById("lb-fb");
+    const link = document.getElementById("lb-link"), x = document.getElementById("lb-x");
+    let from = null;
+
+    document.querySelectorAll(".cred .bdg").forEach((b) => {
+      const retry = () => {
+        const i = +(b.dataset.i || 0) + 1;
+        if (i >= BASES.length) { b.hidden = true; return; }
+        b.dataset.i = i; b.src = BASES[i] + b.dataset.file;
+      };
+      b.addEventListener("error", retry);
+      if (b.complete && b.naturalWidth === 0) retry();
     });
+
+    function open(a) {
+      from = a; fb.hidden = true; img.hidden = false; img.removeAttribute("src"); img.alt = a.dataset.alt || "";
+      let i = 0;
+      img.onerror = () => {
+        if (i < BASES.length) { img.src = BASES[i++] + a.dataset.file; return; }
+        img.hidden = true; fb.hidden = false; link.href = a.dataset.verify;
+      };
+      img.onerror();
+      lb.hidden = false; document.body.style.overflow = "hidden"; x.focus();
+    }
+    function close() {
+      lb.hidden = true; document.body.style.overflow = ""; img.removeAttribute("src");
+      if (from) from.focus();
+    }
+    document.querySelectorAll(".view-cert").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(a); }));
+    x.addEventListener("click", close);
+    lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) close(); });
   })();
 </script>
 </body>
