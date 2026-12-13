@@ -58,9 +58,14 @@
   .view-cert:hover, .verify:hover { border-color: var(--green); }
   .lb { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 3.5rem 1.5rem 1.5rem; background: rgba(0, 0, 0, 0.85); animation: lbin 0.2s ease; }
   .lb[hidden] { display: none; }
-  .lb img { max-width: min(1100px, 100%); max-height: 100%; width: auto; height: auto; border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); }
+  .lb img { max-width: min(960px, 100%); max-height: calc(100vh - 6rem); max-height: calc(100dvh - 6rem); width: auto; height: auto; border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); }
   .lb img[hidden] { display: none; }
-  .lb-x { position: fixed; top: 1rem; right: 1.2rem; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%; background: rgba(0, 0, 0, 0.5); color: #fff; cursor: pointer; transition: background 0.2s; }
+  .lb img { cursor: zoom-in; }
+  .lb.zoomed { display: block; overflow: auto; padding: 4rem 1rem 1.5rem; }
+  .lb.zoomed img { display: block; max-width: none; max-height: none; width: min(1800px, 260vw); margin: 0 auto; cursor: zoom-out; }
+  .lb-hint { position: fixed; bottom: 0.9rem; left: 50%; transform: translateX(-50%); padding: 0.35rem 0.9rem; border-radius: 999px; background: rgba(0, 0, 0, 0.72); pointer-events: none; color: rgba(255, 255, 255, 0.85); font: 400 0.75rem var(--mono); letter-spacing: 0.08em; white-space: nowrap; }
+  .lb-hint[hidden] { display: none; }
+  .lb-x { position: fixed; top: 1rem; right: 1.2rem; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 50%; background: rgba(0, 0, 0, 0.78); color: #fff; cursor: pointer; transition: background 0.2s; }
   .lb-x:hover { background: rgba(255, 255, 255, 0.18); }
   .lb-x svg { width: 1.2rem; height: 1.2rem; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; fill: none; }
   .lb-fb { max-width: 30rem; text-align: center; color: #fff; font: 400 0.95rem / 1.6 var(--mono); }
@@ -288,7 +293,8 @@
 <script src="pipeline.js"></script>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Certificate">
   <button class="lb-x" id="lb-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  <img id="lb-img" alt="" hidden>
+  <img id="lb-img" alt="" tabindex="0" hidden>
+  <p class="lb-hint" id="lb-hint">Click the certificate to zoom</p>
   <p class="lb-fb" id="lb-fb" hidden>The certificate image couldn’t be found. <a id="lb-link" href="#" target="_blank" rel="noopener noreferrer">View it on DataCamp →</a></p>
 </div>
 <script>
@@ -296,7 +302,8 @@
     const BASES = ["data-analytics-certifications/", "images/certs/", ""];
     const cands = (f) => BASES.flatMap((b) => [f, f.replace(/ /g, "_")].map((v) => b + v));
     const lb = document.getElementById("lb"), img = document.getElementById("lb-img"), fb = document.getElementById("lb-fb");
-    const link = document.getElementById("lb-link"), x = document.getElementById("lb-x");
+    const link = document.getElementById("lb-link"), x = document.getElementById("lb-x"), hint = document.getElementById("lb-hint");
+    const tap = matchMedia("(pointer: coarse)").matches ? "Tap" : "Click";
     let from = null;
 
     document.querySelectorAll(".cred .bdg").forEach((b) => {
@@ -310,23 +317,37 @@
     });
 
     function open(a) {
-      from = a; fb.hidden = true; img.hidden = false; img.removeAttribute("src"); img.alt = a.dataset.alt || "";
+      from = a; unzoom(); fb.hidden = true; img.hidden = false; hint.textContent = tap + " the certificate to zoom"; img.removeAttribute("src"); img.alt = a.dataset.alt || "";
       let i = 0;
       const list = cands(a.dataset.file);
       img.onerror = () => {
         if (i < list.length) { img.src = list[i++]; return; }
-        img.hidden = true; fb.hidden = false; link.href = a.dataset.verify;
+        img.hidden = true; hint.hidden = true; fb.hidden = false; link.href = a.dataset.verify;
       };
       img.onerror();
-      lb.hidden = false; document.body.style.overflow = "hidden"; x.focus();
+      hint.hidden = false; lb.hidden = false; document.body.style.overflow = "hidden"; x.focus();
+    }
+    function unzoom() {
+      lb.classList.remove("zoomed"); lb.scrollTop = 0; lb.scrollLeft = 0; hint.textContent = tap + " the certificate to zoom";
+    }
+    function toggleZoom(e) {
+      if (lb.classList.contains("zoomed")) { unzoom(); return; }
+      const r = img.getBoundingClientRect();
+      const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      lb.classList.add("zoomed"); hint.textContent = tap + " again to zoom out";
+      const n = img.getBoundingClientRect();
+      lb.scrollLeft = n.left + fx * n.width - lb.clientWidth / 2;
+      lb.scrollTop = n.top + fy * n.height - lb.clientHeight / 2;
     }
     function close() {
-      lb.hidden = true; document.body.style.overflow = ""; img.removeAttribute("src");
+      unzoom(); lb.hidden = true; document.body.style.overflow = ""; img.removeAttribute("src");
       if (from) from.focus();
     }
     document.querySelectorAll(".view-cert").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(a); }));
     x.addEventListener("click", close);
-    lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+    img.addEventListener("click", toggleZoom);
+    img.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleZoom({ clientX: innerWidth / 2, clientY: innerHeight / 2 }); } });
+    lb.addEventListener("click", (e) => { if (e.target === lb) { if (lb.classList.contains("zoomed")) unzoom(); else close(); } });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) close(); });
   })();
 </script>
