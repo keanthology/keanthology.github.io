@@ -18,10 +18,24 @@
   .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; list-style: none; }
   .tags li { padding: 0.2rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; font: 400 0.72rem var(--mono); color: var(--muted); }
   .sub { margin: 2.5rem 0 1rem; font: 500 0.95rem var(--mono); color: var(--muted); letter-spacing: 0.04em; }
-  .job { position: relative; margin-left: 0.4rem; padding: 0 0 2rem 1.6rem; border-left: 2px solid var(--line); }
-  .job::before { content: ""; position: absolute; left: -7px; top: 0.4rem; width: 12px; height: 12px; border-radius: 50%; background: var(--green); }
+  .job { position: relative; display: grid; grid-template-columns: minmax(0, 14.5rem) 1.5rem minmax(0, 1fr); align-items: start; column-gap: 0.5rem; padding-bottom: 2.2rem; }
+  .job-date { grid-column: 1; justify-self: end; padding-top: 0.1rem; padding-right: 0.4rem; }
+  .date-banner { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.34rem 0.78rem; border: 1px solid color-mix(in srgb, var(--green) 38%, var(--line)); border-radius: 999px; background: linear-gradient(135deg, color-mix(in srgb, var(--green) 14%, var(--card)), var(--card)); font: 500 0.74rem / 1.2 var(--mono); color: var(--fg); white-space: nowrap; box-shadow: 0 0 0 1px color-mix(in srgb, var(--green) 8%, transparent), 0 6px 18px rgba(0, 0, 0, 0.14); transition: border-color 0.2s, transform 0.2s; }
+  .date-banner::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); flex: none; }
+  .job:hover .date-banner { border-color: var(--green); transform: translateY(-1px); }
+  .job-rail { grid-column: 2; position: relative; align-self: stretch; display: flex; justify-content: center; }
+  .job-rail::before { content: ""; position: absolute; top: 0.4rem; bottom: -2.2rem; width: 2px; background: var(--line); }
+  .job:last-child .job-rail::before { bottom: 0; }
+  .job-dot { position: relative; z-index: 1; margin-top: 0.32rem; width: 12px; height: 12px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 18%, transparent); flex: none; }
+  .job-body { grid-column: 3; min-width: 0; padding-left: 0.4rem; }
   .job h3 { font: 500 1.1rem var(--mono); }
-  .job .when { margin: 0.2rem 0 0.9rem; font: 400 0.8rem var(--mono); color: var(--muted); }
+  .job .when { margin: 0.25rem 0 0.9rem; font: 400 0.8rem var(--mono); color: var(--muted); }
+  @media (max-width: 720px) {
+    .job { grid-template-columns: 1.5rem minmax(0, 1fr); row-gap: 0.45rem; }
+    .job-date { grid-column: 2; justify-self: start; padding-right: 0; padding-top: 0; }
+    .job-rail { grid-column: 1; grid-row: 1 / span 2; }
+    .job-body { grid-column: 2; padding-left: 0.2rem; }
+  }
   .job ul { padding-left: 1.1rem; list-style: disc; color: var(--muted); }
   .job li { margin-bottom: 0.4rem; }
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
@@ -192,46 +206,58 @@
     <div class="wrap">
       <h2>Full work experience</h2>
       <div class="job">
-        <h3>Associate Data Engineer</h3>
-        <p class="when">Data Analytics Ventures, Inc. · Jul 2025 – Sep 2026</p>
-        <ul>
-          <li>Maintained 15+ production ETL pipelines in Azure Databricks with PySpark, SQL, and Delta Lake.</li>
-          <li>Built reusable SQL and PySpark extractions that produce validated customer and transaction segments for marketing campaigns.</li>
-          <li>Tracked Azure VM, storage, and Databricks DBU costs and compiled monthly expense summaries for Finance and BI leadership.</li>
-          <li>Administered Databricks workspace access and permissions to protect sensitive customer and financial data.</li>
-        </ul>
-        <p class="ach">Achievements</p>
-        <ul>
-          <li>Kept 2M+ daily transactions flowing across a 10+ TB environment supporting 9M+ loyalty members and 11+ business partners.</li>
-          <li>Automated daily and weekly stakeholder reports with Azure Logic Apps, delivered through Outlook and Microsoft Teams.</li>
-          <li>Built the Daily Transaction Variance Alert System so Finance can quickly spot missing business unit records.</li>
-          <li>Built the promo points performance dashboard for Business Development, Analytics, and Finance, supporting revenue tracking, campaign ROI analysis, and partner billing.</li>
-          <li>Built the monthly Birthday Treats segment generator and automated table cleanup alerts.</li>
-          <li>Co-hosted a company-wide <a class="inl" href="#dojo">DOJO session</a> on SQL optimization.</li>
-        </ul>
+        <div class="job-date"><span class="date-banner">Jul 2025 – Sep 2026</span></div>
+        <div class="job-rail"><span class="job-dot" aria-hidden="true"></span></div>
+        <div class="job-body">
+          <h3>Associate Data Engineer</h3>
+          <p class="when">Data Analytics Ventures, Inc.</p>
+          <ul>
+            <li>Maintained 15+ production ETL pipelines in Azure Databricks with PySpark, SQL, and Delta Lake.</li>
+            <li>Built reusable SQL and PySpark extractions that produce validated customer and transaction segments for marketing campaigns.</li>
+            <li>Tracked Azure VM, storage, and Databricks DBU costs and compiled monthly expense summaries for Finance and BI leadership.</li>
+            <li>Administered Databricks workspace access and permissions to protect sensitive customer and financial data.</li>
+          </ul>
+          <p class="ach">Achievements</p>
+          <ul>
+            <li>Kept 2M+ daily transactions flowing across a 10+ TB environment supporting 9M+ loyalty members and 11+ business partners.</li>
+            <li>Automated daily and weekly stakeholder reports with Azure Logic Apps, delivered through Outlook and Microsoft Teams.</li>
+            <li>Built the Daily Transaction Variance Alert System so Finance can quickly spot missing business unit records.</li>
+            <li>Built the promo points performance dashboard for Business Development, Analytics, and Finance, supporting revenue tracking, campaign ROI analysis, and partner billing.</li>
+            <li>Built the monthly Birthday Treats segment generator and automated table cleanup alerts.</li>
+            <li>Co-hosted a company-wide <a class="inl" href="#dojo">DOJO session</a> on SQL optimization.</li>
+          </ul>
+        </div>
       </div>
       <div class="job">
-        <h3>Data Engineer Trainee</h3>
-        <p class="when">Data Analytics Ventures, Inc. · Jan 2025 – Jul 2025</p>
-        <ul>
-          <li>Ran data cleansing, transformation, and integrity validation routines to keep downstream analytical datasets reliable.</li>
-        </ul>
-        <p class="ach">Achievements</p>
-        <ul>
-          <li>Migrated 15+ Databricks ingestion jobs and workflows to Serverless clusters, improving efficiency and compute costs.</li>
-          <li>Wrote 20+ operational runbooks and disaster recovery playbooks for data pipelines.</li>
-        </ul>
+        <div class="job-date"><span class="date-banner">Jan 2025 – Jul 2025</span></div>
+        <div class="job-rail"><span class="job-dot" aria-hidden="true"></span></div>
+        <div class="job-body">
+          <h3>Data Engineer Trainee</h3>
+          <p class="when">Data Analytics Ventures, Inc.</p>
+          <ul>
+            <li>Ran data cleansing, transformation, and integrity validation routines to keep downstream analytical datasets reliable.</li>
+          </ul>
+          <p class="ach">Achievements</p>
+          <ul>
+            <li>Migrated 15+ Databricks ingestion jobs and workflows to Serverless clusters, improving efficiency and compute costs.</li>
+            <li>Wrote 20+ operational runbooks and disaster recovery playbooks for data pipelines.</li>
+          </ul>
+        </div>
       </div>
       <div class="job">
-        <h3>IT Support Intern</h3>
-        <p class="when">IPG Mediabrands · Internship · Jan 2024 – Jun 2024 · Taguig, National Capital Region, Philippines · Hybrid</p>
-        <ul>
-          <li>Provided first- and second-level IT support to users both onsite and remotely.</li>
-          <li>Configured and deployed company laptops for current and newly hired employees via Microsoft Autopilot.</li>
-          <li>Analyzed and troubleshot IT concerns by managing the company IT ticketing system.</li>
-          <li>Handled email escalations regarding warranty services for company laptops with the vendor via Microsoft Outlook.</li>
-          <li>Acted as an administrator with full control over Microsoft Virtual Machines, managing Nielsen's Arianna Hub for marketing employees.</li>
-        </ul>
+        <div class="job-date"><span class="date-banner">Jan 2024 – Jun 2024</span></div>
+        <div class="job-rail"><span class="job-dot" aria-hidden="true"></span></div>
+        <div class="job-body">
+          <h3>IT Support Intern</h3>
+          <p class="when">IPG Mediabrands · Internship · Taguig, National Capital Region, Philippines · Hybrid</p>
+          <ul>
+            <li>Provided first- and second-level IT support to users both onsite and remotely.</li>
+            <li>Configured and deployed company laptops for current and newly hired employees via Microsoft Autopilot.</li>
+            <li>Analyzed and troubleshot IT concerns by managing the company IT ticketing system.</li>
+            <li>Handled email escalations regarding warranty services for company laptops with the vendor via Microsoft Outlook.</li>
+            <li>Acted as an administrator with full control over Microsoft Virtual Machines, managing Nielsen's Arianna Hub for marketing employees.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
