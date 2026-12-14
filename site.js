@@ -266,4 +266,23 @@
       root.classList.remove("arriving");
     }
   } catch (err) { root.classList.remove("arriving"); }
+  /* Fading blur reveal for text and other elements */
+  if (!reduce && "IntersectionObserver" in window) {
+    const RV = ".intro-h, .intro, .badge, section h2, .sub, .catlabel, .colh, .stat, .card, .tech, .tl, .job, .cred, .pill, .tool, .strip, .tile, .tape, .s-title, .award, .photo, .lede, .chips, .tags, .dojo-h, .feed-bar";
+    const els = [...document.querySelectorAll(RV)].filter((el) => !(el.parentElement && el.parentElement.closest(RV)) && !el.closest(".lb, .nav"));
+    els.forEach((el) => el.classList.add("rv"));
+    const io = new IntersectionObserver((entries) => {
+      let n = 0;
+      entries.filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+        .forEach((e) => {
+          const el = e.target, d = Math.min(n++, 6) * 80;
+          io.unobserve(el);
+          el.style.transitionDelay = d + "ms";
+          requestAnimationFrame(() => el.classList.add("in"));
+          setTimeout(() => { el.classList.remove("rv", "in"); el.style.transitionDelay = ""; }, 1400 + d);
+        });
+    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+    els.forEach((el) => io.observe(el));
+  }
 })();
