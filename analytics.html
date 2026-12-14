@@ -25,7 +25,7 @@
   .job:hover .date-banner { border-color: var(--green); transform: translateY(-1px); }
   .job-rail { grid-column: 2; position: relative; align-self: stretch; display: flex; justify-content: center; }
   .job-rail::before { content: ""; position: absolute; top: 0.4rem; bottom: -2.2rem; width: 2px; background: var(--line); }
-  .job:last-child .job-rail::before { bottom: 0; }
+  .job:last-child .job-rail::before { display: none; }
   .job-dot { position: relative; z-index: 1; margin-top: 0.32rem; width: 12px; height: 12px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 18%, transparent); flex: none; }
   .job-body { grid-column: 3; min-width: 0; padding-left: 0.4rem; }
   .job h3 { font: 500 1.1rem var(--mono); }
@@ -253,7 +253,7 @@
         </div>
       </div>
       <div class="job">
-        <div class="job-date"><span class="date-banner">July 2025 – September 2026</span></div>
+        <div class="job-date"><span class="date-banner">July 2025 – Present</span></div>
         <div class="job-rail"><span class="job-dot" aria-hidden="true"></span></div>
         <div class="job-body">
           <h3>Junior Data Engineer</h3>
@@ -297,7 +297,7 @@
           <ul class="tags"><li>Azure Databricks</li><li>Azure Data Lake</li></ul>
         </div>
       </div>
-      <div class="job">
+      <div class="job job-origin">
         <div class="job-date"><span class="date-banner">January 2024 – June 2024</span></div>
         <div class="job-rail"><span class="job-dot" aria-hidden="true"></span></div>
         <div class="job-body">
