@@ -42,6 +42,43 @@
   .work-cat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.45rem; }
   .work-cat-title { margin: 0; font: 500 0.92rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg); }
   .work-cat-count { font: 400 0.78rem var(--mono); color: var(--muted); }
+
+  #selected-work .wrap.wide { max-width: min(1240px, 100%); overflow-x: hidden; }
+  #selected-work .work-cat { width: 100%; min-width: 0; }
+  #selected-work .works-gallery {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 1rem !important;
+    align-items: start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  @media (max-width: 980px) {
+    #selected-work .works-gallery {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+  }
+  @media (max-width: 600px) {
+    #selected-work .works-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 0.75rem !important;
+    }
+  }
+  #selected-work .works-gallery > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  #selected-work .works-gallery img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    border-radius: 10px !important;
+    margin: 0 !important;
+  }
 </style>
 </head>
 <body>
