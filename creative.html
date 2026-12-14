@@ -30,6 +30,18 @@
   [data-theme="light"] .ti { color: var(--cl, var(--c)); }
   .ti svg { width: 1.45rem; height: 1.45rem; fill: currentColor; }
   .ti svg.ln { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.1rem 0 2rem; }
+  .filter-btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.95rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--muted); font: 400 0.8rem var(--mono); letter-spacing: 0.03em; cursor: pointer; transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.15s; }
+  .filter-btn:hover { border-color: var(--fg); color: var(--fg); transform: translateY(-1px); }
+  .filter-btn.active { border-color: var(--green); background: color-mix(in srgb, var(--green) 14%, var(--card)); color: var(--fg); font-weight: 500; }
+  .filter-btn .cnt { font-size: 0.72rem; opacity: 0.72; }
+  .work-cat { margin-top: 2.4rem; }
+  .work-cat:first-of-type { margin-top: 0.5rem; }
+  .work-cat[hidden] { display: none; }
+  .work-cat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.45rem; }
+  .work-cat-title { margin: 0; font: 500 0.92rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg); }
+  .work-cat-count { font: 400 0.78rem var(--mono); color: var(--muted); }
 </style>
 </head>
 <body>
@@ -112,70 +124,137 @@
   <section id="selected-work">
     <div class="wrap wide">
       <h2>Selected work</h2>
-      <!-- To add a piece: copy one <img> line, change the file name and alt text.
-           Newest first. Optional: data-full="path/to/bigger-version.jpg" opens a larger version in the lightbox. -->
-      <div class="works-gallery">
-        <img src="Graphics-Works/2026%20-%20GARCIAssemble%20Pickle%20Ball%202026.png" alt="2026 - GARCIAssemble Pickle Ball 2026" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2025%20-%20Hiraya.png" alt="2025 - Hiraya" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2024%20-%20Children_s%20Party%20Invitation.png" alt="2024 - Children_s Party Invitation" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2024%20-%20Garcia%20Birthday%20Greetings.png" alt="2024 - Garcia Birthday Greetings" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2024%20-%20Garcia%20Christmas%20Gala%20_24%20Logo.png" alt="2024 - Garcia Christmas Gala _24 Logo" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2024%20-%20Garcia%20Christmas%20Gala%20_24.png" alt="2024 - Garcia Christmas Gala _24" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2024%20-%20Garcia%20Pinsanities%20Profile%20Picture.png" alt="2024 - Garcia Pinsanities Profile Picture" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2024%20-%20GP%20Graduation%20Poster.jpg" alt="2024 - GP Graduation Poster" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2024%20-%20Graduation%20Poster.png" alt="2024 - Graduation Poster" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2024%20-%20Panata.jpg" alt="2024 - Panata" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2024%20-%20UB%20EE%20April.jpg" alt="2024 - UB EE April" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20CBAA.jpg" alt="2023 - CBAA" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20CCJE.jpg" alt="2023 - CCJE" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20CEAS%20%282%29.png" alt="2023 - CEAS (2)" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20CEAS.jpg" alt="2023 - CEAS" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20CEAS.png" alt="2023 - CEAS" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20CENAR.jpg" alt="2023 - CENAR" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20CENTHRE.jpg" alt="2023 - CENTHRE" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20Christmas%20Photo%20Card.jpg" alt="2023 - Christmas Photo Card" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20CITEC.jpg" alt="2023 - CITEC" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20College%20of%20Engineering%20Frame.jpg" alt="2023 - College of Engineering Frame" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20ComProg%20Book.png" alt="2023 - ComProg Book" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20CpE%20x%20ECE%20Sportsfest.png" alt="2023 - CpE x ECE Sportsfest" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20CPESS%20Org%20Shirt.jpg" alt="2023 - CPESS Org Shirt" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20CPESS%20UBAT%20Executive%20Officers%202023-2024.png" alt="2023 - CPESS UBAT Executive Officers 2023-2024" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20CPESS%20UBAT%20Officer%202023-2024.png" alt="2023 - CPESS UBAT Officer 2023-2024" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20Esports.png" alt="2023 - Esports" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20Garcia%20Grand%20Christmas%20Reun10n%202023.png" alt="2023 - Garcia Grand Christmas Reun10n 2023" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20Logic%20Circuits%20Book%20Cover%20%281%29.png" alt="2023 - Logic Circuits Book Cover (1)" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20Logic%20Circuits%20Book%20Cover%20%282%29.png" alt="2023 - Logic Circuits Book Cover (2)" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2023%20-%20Programming%20Logic%20Design%20Book.png" alt="2023 - Programming Logic Design Book" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2022%20-%20Garcia%20Christmas%20Party%202022-gether%20Forever%20%282%29.jpg" alt="2022 - Garcia Christmas Party 2022-gether Forever (2)" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2022%20-%20Garcia%20Christmas%20Party%202022-gether%20Forever%20%283%29.jpg" alt="2022 - Garcia Christmas Party 2022-gether Forever (3)" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2022%20-%20Garcia%20Christmas%20Party%202022-gether%20Forever%20%284%29.jpg" alt="2022 - Garcia Christmas Party 2022-gether Forever (4)" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2022%20-%20Garcia%20Christmas%20Party%202022-gether%20Forever.jpg" alt="2022 - Garcia Christmas Party 2022-gether Forever" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20AgCEkap%20FB%20Frame.jpg" alt="2021 - AgCEkap FB Frame" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20Ba_t%20Ka%20Nag-CE_%20Entry%201.jpg" alt="2021 - Ba_t Ka Nag-CE_ Entry 1" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20Ba_t%20Ka%20Nag-CE_%20Entry%202.jpg" alt="2021 - Ba_t Ka Nag-CE_ Entry 2" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20Ba_t%20Ka%20Nag-CE_%20Entry%203.jpg" alt="2021 - Ba_t Ka Nag-CE_ Entry 3" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20Ba_t%20Ka%20Nag-CE_%20Front%20Cover.jpg" alt="2021 - Ba_t Ka Nag-CE_ Front Cover" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20CE%20Faculty%20Boards.jpg" alt="2021 - CE Faculty Boards" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20Christmas%20Photo%20Card.jpg" alt="2021 - Christmas Photo Card" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20CIVIL%20Partylist%20Line-up.jpg" alt="2021 - CIVIL Partylist Line-up" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20CIVIL%20Partylist%20Logo.jpg" alt="2021 - CIVIL Partylist Logo" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20Debut%20Invitation.jpg" alt="2021 - Debut Invitation" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20Engr.%20Maramot%2015%20Years.jpg" alt="2021 - Engr. Maramot 15 Years" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20Garcia%20Pandemic%20Christmas%20Party.jpg" alt="2021 - Garcia Pandemic Christmas Party" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20Miss%20PICE-UBSC%20Contestant.jpg" alt="2021 - Miss PICE-UBSC Contestant" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20Mister%20PICE-UBSC%20Contestant.jpg" alt="2021 - Mister PICE-UBSC Contestant" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20Mr.%20%26%20Ms.%20PICE-UBSC%20Poster.jpg" alt="2021 - Mr. &amp; Ms. PICE-UBSC Poster" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20PICE-UBSC%20Birthday%20Greeting%20Poster.jpg" alt="2021 - PICE-UBSC Birthday Greeting Poster" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20PICE-UBSC%20Birthday%20Poster.jpg" alt="2021 - PICE-UBSC Birthday Poster" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20PICE-UBSC%20Midterm%20Exams.jpg" alt="2021 - PICE-UBSC Midterm Exams" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20PICE-UBSC%20Sportsfest%20Official%20Poster.jpg" alt="2021 - PICE-UBSC Sportsfest Official Poster" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20PICE-UBSC%20Sportsfest%20Widescreen.jpg" alt="2021 - PICE-UBSC Sportsfest Widescreen" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2021%20-%20PICE-UBSC%20Teachers_%20Day.jpg" alt="2021 - PICE-UBSC Teachers_ Day" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2020%20-%20Christmas.jpg" alt="2020 - Christmas" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2020%20-%20Garcia%20Pandemic%20Christmas%20Party%20Widescreen.jpg" alt="2020 - Garcia Pandemic Christmas Party Widescreen" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2019%20-%207th%20Birthday%20Invitation.jpg" alt="2019 - 7th Birthday Invitation" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2019%20-%20Keanthology%20Productions%20Ad.jpg" alt="2019 - Keanthology Productions Ad" loading="lazy" decoding="async">
-        <img src="Graphics-Works/2019%20-%20Kiddie%20Birthday%20Invitation.jpg" alt="2019 - Kiddie Birthday Invitation" loading="lazy" decoding="async">
+      <div class="filter-bar" role="group" aria-label="Filter works by category">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Works <span class="cnt">(66)</span></button>
+        <button type="button" class="filter-btn" data-filter="social-media" aria-pressed="false">Social Media Graphics <span class="cnt">(28)</span></button>
+        <button type="button" class="filter-btn" data-filter="event-branding" aria-pressed="false">Event Branding &amp; Posters <span class="cnt">(12)</span></button>
+        <button type="button" class="filter-btn" data-filter="institutional-print" aria-pressed="false">Academic &amp; Institutional Print <span class="cnt">(9)</span></button>
+        <button type="button" class="filter-btn" data-filter="invitations" aria-pressed="false">Invitations &amp; Event Suites <span class="cnt">(9)</span></button>
+        <button type="button" class="filter-btn" data-filter="editorial-covers" aria-pressed="false">Editorial &amp; Book Covers <span class="cnt">(4)</span></button>
+        <button type="button" class="filter-btn" data-filter="greeting-cards" aria-pressed="false">Seasonal &amp; Greeting Cards <span class="cnt">(3)</span></button>
+        <button type="button" class="filter-btn" data-filter="apparel-mockups" aria-pressed="false">Apparel &amp; Merch Mockups <span class="cnt">(1)</span></button>
+      </div>
+      <div class="work-cat" data-category="social-media">
+        <div class="work-cat-head">
+          <h3 class="work-cat-title">Social Media Graphics</h3>
+          <span class="work-cat-count">28 pieces</span>
+        </div>
+        <div class="works-gallery">
+          <img src="graphics-works/socmed%20posters/2025%20-%20Hiraya.png" alt="2025 - Hiraya" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2024%20-%20Panata.jpg" alt="2024 - Panata" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2024%20-%20Graduation%20Poster.png" alt="2024 - Graduation Poster" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2024%20-%20GP%20Graduation%20Poster.jpg" alt="2024 - GP Graduation Poster" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2024%20-%20Garcia%20Birthday%20Greetings.png" alt="2024 - Garcia Birthday Greetings" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2023%20-%20Esports.png" alt="2023 - Esports" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2023%20-%20CPESS%20UBAT%20Officer%202023-2024.png" alt="2023 - CPESS UBAT Officer 2023-2024" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2023%20-%20CPESS%20UBAT%20Executive%20Officers%202023-2024.png" alt="2023 - CPESS UBAT Executive Officers 2023-2024" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2023%20-%20College%20of%20Engineering%20Frame.jpg" alt="2023 - College of Engineering Frame" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2022%20-%20Garcia%20Christmas%20Party%202022-gether%20Forever%20%284%29.jpg" alt="2022 - Garcia Christmas Party 2022-gether Forever (4)" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2022%20-%20Garcia%20Christmas%20Party%202022-gether%20Forever%20%283%29.jpg" alt="2022 - Garcia Christmas Party 2022-gether Forever (3)" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2022%20-%20Garcia%20Christmas%20Party%202022-gether%20Forever%20%282%29.jpg" alt="2022 - Garcia Christmas Party 2022-gether Forever (2)" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2021%20-%20PICE-UBSC%20Teachers_%20Day.jpg" alt="2021 - PICE-UBSC Teachers_ Day" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2021%20-%20PICE-UBSC%20Midterm%20Exams.jpg" alt="2021 - PICE-UBSC Midterm Exams" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2021%20-%20PICE-UBSC%20Birthday%20Poster.jpg" alt="2021 - PICE-UBSC Birthday Poster" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2021%20-%20PICE-UBSC%20Birthday%20Greeting%20Poster.jpg" alt="2021 - PICE-UBSC Birthday Greeting Poster" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2021%20-%20Mister%20PICE-UBSC%20Contestant.jpg" alt="2021 - Mister PICE-UBSC Contestant" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2021%20-%20Miss%20PICE-UBSC%20Contestant.jpg" alt="2021 - Miss PICE-UBSC Contestant" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2021%20-%20Engr.%20Maramot%2015%20Years.jpg" alt="2021 - Engr. Maramot 15 Years" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2021%20-%20CIVIL%20Partylist%20Logo.jpg" alt="2021 - CIVIL Partylist Logo" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2021%20-%20CIVIL%20Partylist%20Line-up.jpg" alt="2021 - CIVIL Partylist Line-up" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2021%20-%20CE%20Faculty%20Boards.jpg" alt="2021 - CE Faculty Boards" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2021%20-%20Ba_t%20Ka%20Nag-CE_%20Front%20Cover.jpg" alt="2021 - Ba_t Ka Nag-CE_ Front Cover" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2021%20-%20Ba_t%20Ka%20Nag-CE_%20Entry%203.jpg" alt="2021 - Ba_t Ka Nag-CE_ Entry 3" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2021%20-%20Ba_t%20Ka%20Nag-CE_%20Entry%202.jpg" alt="2021 - Ba_t Ka Nag-CE_ Entry 2" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2021%20-%20Ba_t%20Ka%20Nag-CE_%20Entry%201.jpg" alt="2021 - Ba_t Ka Nag-CE_ Entry 1" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2021%20-%20AgCEkap%20FB%20Frame.jpg" alt="2021 - AgCEkap FB Frame" loading="lazy" decoding="async">
+          <img src="graphics-works/socmed%20posters/2019%20-%20Keanthology%20Productions%20Ad.jpg" alt="2019 - Keanthology Productions Ad" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="work-cat" data-category="event-branding">
+        <div class="work-cat-head">
+          <h3 class="work-cat-title">Event Branding &amp; Posters</h3>
+          <span class="work-cat-count">12 pieces</span>
+        </div>
+        <div class="works-gallery">
+          <img src="graphics-works/digital%20events%20posters/2026%20-%20GARCIAssemble%20Pickle%20Ball%202026.png" alt="2026 - GARCIAssemble Pickle Ball 2026" loading="lazy" decoding="async">
+          <img src="graphics-works/digital%20events%20posters/2024%20-%20Garcia%20Pinsanities%20Profile%20Picture.png" alt="2024 - Garcia Pinsanities Profile Picture" loading="lazy" decoding="async">
+          <img src="graphics-works/digital%20events%20posters/2024%20-%20Garcia%20Christmas%20Gala%20_24.png" alt="2024 - Garcia Christmas Gala _24" loading="lazy" decoding="async">
+          <img src="graphics-works/digital%20events%20posters/2024%20-%20Garcia%20Christmas%20Gala%20_24%20Logo.png" alt="2024 - Garcia Christmas Gala _24 Logo" loading="lazy" decoding="async">
+          <img src="graphics-works/digital%20events%20posters/2023%20-%20Garcia%20Grand%20Christmas%20Reun10n%202023.png" alt="2023 - Garcia Grand Christmas Reun10n 2023" loading="lazy" decoding="async">
+          <img src="graphics-works/digital%20events%20posters/2023%20-%20CpE%20x%20ECE%20Sportsfest.png" alt="2023 - CpE x ECE Sportsfest" loading="lazy" decoding="async">
+          <img src="graphics-works/digital%20events%20posters/2022%20-%20Garcia%20Christmas%20Party%202022-gether%20Forever.jpg" alt="2022 - Garcia Christmas Party 2022-gether Forever" loading="lazy" decoding="async">
+          <img src="graphics-works/digital%20events%20posters/2021%20-%20PICE-UBSC%20Sportsfest%20Widescreen.jpg" alt="2021 - PICE-UBSC Sportsfest Widescreen" loading="lazy" decoding="async">
+          <img src="graphics-works/digital%20events%20posters/2021%20-%20PICE-UBSC%20Sportsfest%20Official%20Poster.jpg" alt="2021 - PICE-UBSC Sportsfest Official Poster" loading="lazy" decoding="async">
+          <img src="graphics-works/digital%20events%20posters/2021%20-%20Mr.%20%26%20Ms.%20PICE-UBSC%20Poster.jpg" alt="2021 - Mr. &amp; Ms. PICE-UBSC Poster" loading="lazy" decoding="async">
+          <img src="graphics-works/digital%20events%20posters/2021%20-%20Garcia%20Pandemic%20Christmas%20Party.jpg" alt="2021 - Garcia Pandemic Christmas Party" loading="lazy" decoding="async">
+          <img src="graphics-works/digital%20events%20posters/2020%20-%20Garcia%20Pandemic%20Christmas%20Party%20Widescreen.jpg" alt="2020 - Garcia Pandemic Christmas Party Widescreen" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="work-cat" data-category="institutional-print">
+        <div class="work-cat-head">
+          <h3 class="work-cat-title">Academic &amp; Institutional Print</h3>
+          <span class="work-cat-count">9 pieces</span>
+        </div>
+        <div class="works-gallery">
+          <img src="graphics-works/school%20brochures%20and%20posters/2024%20-%20UB%20EE%20April.jpg" alt="2024 - UB EE April" loading="lazy" decoding="async">
+          <img src="graphics-works/school%20brochures%20and%20posters/2023%20-%20CITEC.jpg" alt="2023 - CITEC" loading="lazy" decoding="async">
+          <img src="graphics-works/school%20brochures%20and%20posters/2023%20-%20CENTHRE.jpg" alt="2023 - CENTHRE" loading="lazy" decoding="async">
+          <img src="graphics-works/school%20brochures%20and%20posters/2023%20-%20CENAR.jpg" alt="2023 - CENAR" loading="lazy" decoding="async">
+          <img src="graphics-works/school%20brochures%20and%20posters/2023%20-%20CEAS.png" alt="2023 - CEAS" loading="lazy" decoding="async">
+          <img src="graphics-works/school%20brochures%20and%20posters/2023%20-%20CEAS.jpg" alt="2023 - CEAS" loading="lazy" decoding="async">
+          <img src="graphics-works/school%20brochures%20and%20posters/2023%20-%20CEAS%20%282%29.png" alt="2023 - CEAS (2)" loading="lazy" decoding="async">
+          <img src="graphics-works/school%20brochures%20and%20posters/2023%20-%20CCJE.jpg" alt="2023 - CCJE" loading="lazy" decoding="async">
+          <img src="graphics-works/school%20brochures%20and%20posters/2023%20-%20CBAA.jpg" alt="2023 - CBAA" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="work-cat" data-category="invitations">
+        <div class="work-cat-head">
+          <h3 class="work-cat-title">Invitations &amp; Event Suites</h3>
+          <span class="work-cat-count">9 pieces</span>
+        </div>
+        <div class="works-gallery">
+          <img src="graphics-works/event%20invitations/2024%20-%20Kristina%20Wishes.png" alt="2024 - Kristina Wishes" loading="lazy" decoding="async">
+          <img src="graphics-works/event%20invitations/2024%20-%20Kristina%20Pink%20Roses.png" alt="2024 - Kristina Pink Roses" loading="lazy" decoding="async">
+          <img src="graphics-works/event%20invitations/2024%20-%20Kristina%2018%20Blue%20Bills.png" alt="2024 - Kristina 18 Blue Bills" loading="lazy" decoding="async">
+          <img src="graphics-works/event%20invitations/2024%20-%202%20-%20Kristina%20Debut%20Dress%20Code.png" alt="2024 - 2 - Kristina Debut Dress Code" loading="lazy" decoding="async">
+          <img src="graphics-works/event%20invitations/2024%20-%201%20-%20Kristina%20Debut.png" alt="2024 - 1 - Kristina Debut" loading="lazy" decoding="async">
+          <img src="graphics-works/event%20invitations/2024%20-%201%20-%20Thalia%20Children%27s%20Party%20Invitation.png" alt="2024 - 1 - Thalia Children's Party Invitation" loading="lazy" decoding="async">
+          <img src="graphics-works/event%20invitations/2021%20-%20Debut%20Invitation.jpg" alt="2021 - Debut Invitation" loading="lazy" decoding="async">
+          <img src="graphics-works/event%20invitations/2019%20-%20Kiddie%20Birthday%20Invitation.jpg" alt="2019 - Kiddie Birthday Invitation" loading="lazy" decoding="async">
+          <img src="graphics-works/event%20invitations/2019%20-%207th%20Birthday%20Invitation.jpg" alt="2019 - 7th Birthday Invitation" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="work-cat" data-category="editorial-covers">
+        <div class="work-cat-head">
+          <h3 class="work-cat-title">Editorial &amp; Book Covers</h3>
+          <span class="work-cat-count">4 pieces</span>
+        </div>
+        <div class="works-gallery">
+          <img src="graphics-works/Book%20Covers/2023%20-%20Programming%20Logic%20Design%20Book.png" alt="2023 - Programming Logic Design Book" loading="lazy" decoding="async">
+          <img src="graphics-works/Book%20Covers/2023%20-%20Logic%20Circuits%20Book%20Cover%20%282%29.png" alt="2023 - Logic Circuits Book Cover (2)" loading="lazy" decoding="async">
+          <img src="graphics-works/Book%20Covers/2023%20-%20Logic%20Circuits%20Book%20Cover%20%281%29.png" alt="2023 - Logic Circuits Book Cover (1)" loading="lazy" decoding="async">
+          <img src="graphics-works/Book%20Covers/2023%20-%20ComProg%20Book.png" alt="2023 - ComProg Book" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="work-cat" data-category="greeting-cards">
+        <div class="work-cat-head">
+          <h3 class="work-cat-title">Seasonal &amp; Greeting Cards</h3>
+          <span class="work-cat-count">3 pieces</span>
+        </div>
+        <div class="works-gallery">
+          <img src="graphics-works/Holiday%20Cards/2023%20-%20Christmas%20Photo%20Card.jpg" alt="2023 - Christmas Photo Card" loading="lazy" decoding="async">
+          <img src="graphics-works/Holiday%20Cards/2021%20-%20Christmas%20Photo%20Card.jpg" alt="2021 - Christmas Photo Card" loading="lazy" decoding="async">
+          <img src="graphics-works/Holiday%20Cards/2020%20-%20Christmas.jpg" alt="2020 - Christmas" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="work-cat" data-category="apparel-mockups">
+        <div class="work-cat-head">
+          <h3 class="work-cat-title">Apparel &amp; Merch Mockups</h3>
+          <span class="work-cat-count">1 piece</span>
+        </div>
+        <div class="works-gallery">
+          <img src="graphics-works/Mock%20Up/2023%20-%20CPESS%20Org%20Shirt.jpg" alt="2023 - CPESS Org Shirt" loading="lazy" decoding="async">
+        </div>
       </div>
     </div>
   </section>
@@ -207,5 +286,24 @@
 <script src="posts.js"></script>
 <script src="social.js"></script>
 <script src="gallery.js"></script>
+<script>
+  (() => {
+    const buttons = document.querySelectorAll(".filter-btn");
+    const sections = document.querySelectorAll(".work-cat");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.filter;
+        buttons.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle("active", isActive);
+          b.setAttribute("aria-pressed", String(isActive));
+        });
+        sections.forEach((sec) => {
+          sec.hidden = target !== "all" && sec.dataset.category !== target;
+        });
+      });
+    });
+  })();
+</script>
 </body>
 </html>
