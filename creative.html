@@ -257,10 +257,24 @@
     .portrait-card { max-width: 265px; }
   }
   .intro-h {
-    font-size: clamp(2rem, 6vw, 4.2rem);
     line-height: 1.05;
     letter-spacing: -0.04em;
     text-wrap: balance;
+  }
+  .intro-h .greeting-line {
+    display: block;
+    font-size: clamp(1.35rem, 3.2vw, 2.35rem);
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+  }
+  .intro-h .name-line {
+    display: block;
+    font-size: clamp(2.4rem, 6.4vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    color: var(--fg);
   }
   .intro {
     max-width: 52rem;
@@ -344,7 +358,7 @@
           </a>
         </figure>
         <div class="about-head">
-          <h2 class="intro-h">Hi! Hola! Alo! Bonjour! Nǐ hǎo! Kumusta?<br>I’m Kean!</h2>
+          <h2 class="intro-h"><span class="greeting-line">Hi! Hola! Alo! Bonjour! Nǐ hǎo! Kumusta?</span><span class="name-line">I’m Kean!</span></h2>
           <p class="badge intro-badge"><span class="dot"></span>Creative Designer &amp; Multimedia Specialist</p>
         </div>
       </div>
