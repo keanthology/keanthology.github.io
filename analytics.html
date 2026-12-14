@@ -446,7 +446,7 @@
       <h2>Education</h2>
       <div class="edu-list">
         <div class="card edu-card">
-          <img class="edu-logo" src="education/ub-logo.png" data-file="education/ub-logo.png" alt="University of Batangas logo" width="64" height="64">
+          <img class="edu-logo" src="analytics-pics/UB%20Logo.png" data-file="analytics-pics/UB Logo.png" alt="University of Batangas logo" width="64" height="64">
           <div class="edu-body">
             <h3>University of Batangas – Main Campus</h3>
             <p class="edu-sub">Bachelor of Science in Computer Engineering · Batangas City</p>
@@ -458,7 +458,7 @@
           </div>
         </div>
         <div class="card edu-card">
-          <img class="edu-logo" src="education/dlsl-logo.png" data-file="education/dlsl-logo.png" alt="De La Salle Lipa logo" width="64" height="64">
+          <img class="edu-logo" src="analytics-pics/DLSL%20Logo.png" data-file="analytics-pics/DLSL Logo.png" alt="De La Salle Lipa logo" width="64" height="64">
           <div class="edu-body">
             <h3>De La Salle Lipa</h3>
             <p class="edu-sub">Senior High School – Science, Technology, Engineering and Mathematics (STEM)</p>
@@ -467,7 +467,7 @@
           </div>
         </div>
         <div class="card edu-card">
-          <img class="edu-logo" src="education/dlsl-logo.png" data-file="education/dlsl-logo.png" alt="De La Salle Lipa logo" width="64" height="64">
+          <img class="edu-logo" src="analytics-pics/DLSL%20Logo.png" data-file="analytics-pics/DLSL Logo.png" alt="De La Salle Lipa logo" width="64" height="64">
           <div class="edu-body">
             <h3>De La Salle Lipa</h3>
             <p class="edu-sub">Junior High School</p>
@@ -545,10 +545,11 @@
     });
 
     document.querySelectorAll(".edu-logo").forEach((imgEl) => {
-      const bases = ["", "education/", "images/schools/", "data-analytics-certifications/"];
+      const bases = ["analytics-pics/", "education/", "images/schools/", ""];
       const file = imgEl.dataset.file || "";
       const nameOnly = file.split("/").pop();
-      const candidates = bases.map((b) => b + nameOnly);
+      const variants = [nameOnly, nameOnly.replace(/ /g, "_"), nameOnly.replace(/ /g, "%20")];
+      const candidates = bases.flatMap((b) => variants.map((v) => b + v));
       let idx = 0;
       const fallback = () => {
         if (idx < candidates.length) {
@@ -556,7 +557,7 @@
         } else {
           const ph = document.createElement("span");
           ph.className = "edu-logo-ph";
-          ph.textContent = nameOnly.startsWith("ub") ? "UB" : "DLSL";
+          ph.textContent = nameOnly.toLowerCase().startsWith("ub") ? "UB" : "DLSL";
           ph.setAttribute("aria-hidden", "true");
           imgEl.replaceWith(ph);
         }
