@@ -411,6 +411,19 @@
             <p class="cid">Certification No. CLSSYB-052624-20</p>
             <p class="links">
               <a class="view-cert" href="data-analytics-certifications/CLSSYB.jpg" data-file="CLSSYB.jpg" data-alt="Ask Lex PH Academy Lean Six Sigma Yellow Belt certificate for Julian Daniel D. Garcia">View certificate</a>
+              <a class="verify" href="data-analytics-certifications/Julian%20Daniel%20D.%20Garcia%2C%20CLSSYB.pdf" download>Download certificate (PDF)</a>
+            </p>
+          </div>
+        </article>
+        <article class="cred">
+          <img class="bdg" src="data-analytics-certifications/Ask%20LEX%20PH%20Academy%20Logo.png" data-file="Ask LEX PH Academy Logo.png" alt="Ask Lex PH Academy logo" width="96" height="118">
+          <div class="cred-info">
+            <h3>Project Management Fundamentals Certification</h3>
+            <p>Ask Lex PH Academy · Certified June 22, 2024</p>
+            <p class="cid">Certification No. PMFC-062224-06</p>
+            <p class="links">
+              <a class="view-cert" href="data-analytics-certifications/PMFC.jpg" data-file="PMFC.jpg" data-alt="Ask Lex PH Academy Project Management Fundamentals Certification for Julian Daniel D. Garcia">View certificate</a>
+              <a class="verify" href="data-analytics-certifications/Julian%20Daniel%20D.%20Garcia%2C%20PMFC.pdf" download>Download certificate (PDF)</a>
             </p>
           </div>
         </article>
@@ -476,6 +489,7 @@
   <img id="lb-img" alt="" tabindex="0" hidden>
   <p class="lb-hint" id="lb-hint">Click the image to zoom</p>
   <p class="lb-fb" id="lb-fb" hidden>The image couldn’t be found. <a id="lb-link" href="#" target="_blank" rel="noopener noreferrer">View it on DataCamp →</a></p>
+  <a class="verify lb-pdf" id="lb-pdf" href="#" download hidden style="position:fixed;bottom:2.8rem;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.78);padding:0.4rem 1rem;border-radius:999px;">Download certificate (PDF)</a>
 </div>
 <script>
   (() => {
@@ -496,8 +510,12 @@
       if (b.complete && b.naturalWidth === 0) retry();
     });
 
+    const pdfLink = document.getElementById("lb-pdf");
     function open(a) {
       from = a; unzoom(); fb.hidden = true; img.hidden = false; hint.textContent = tap + " the image to zoom"; img.removeAttribute("src"); img.alt = a.dataset.alt || "";
+      const card = a.closest(".cred");
+      const dl = card ? card.querySelector("a[download]") : null;
+      if (dl) { pdfLink.href = dl.href; pdfLink.hidden = false; } else { pdfLink.hidden = true; }
       let i = 0;
       const list = a.dataset.exact ? [a.dataset.file] : cands(a.dataset.file);
       img.onerror = () => {
@@ -520,7 +538,7 @@
       lb.scrollTop = n.top + fy * n.height - lb.clientHeight / 2;
     }
     function close() {
-      unzoom(); lb.hidden = true; document.body.style.overflow = ""; img.removeAttribute("src");
+      unzoom(); lb.hidden = true; pdfLink.hidden = true; document.body.style.overflow = ""; img.removeAttribute("src");
       if (from) from.focus();
     }
     document.querySelectorAll(".view-cert, .view-photo").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(a); }));
