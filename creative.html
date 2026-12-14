@@ -15,11 +15,78 @@
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
   @media (max-width: 760px) { .cols { grid-template-columns: 1fr; gap: 2.5rem; } }
   .colh { margin-bottom: 1.4rem; font: 500 0.95rem var(--mono); letter-spacing: 0.06em; color: var(--muted); }
-  .tl { position: relative; margin-left: 0.4rem; padding: 0 0 1.6rem 1.4rem; border-left: 2px solid var(--line); }
-  .tl::before { content: ""; position: absolute; left: -7px; top: 0.4rem; width: 12px; height: 12px; border-radius: 50%; background: var(--green); }
-  .tl h4 { font: 500 1.02rem / 1.35 var(--mono); }
-  .tl .role { margin-top: 0.25rem; color: var(--fg); font-size: 0.95rem; }
-  .tl .when { margin-top: 0.2rem; font: 400 0.78rem var(--mono); color: var(--muted); }
+  .tl-list { position: relative; display: grid; gap: 1.65rem; }
+  .tl-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(145px, auto) minmax(0, 1fr);
+    gap: 1.1rem 1.35rem;
+    align-items: start;
+  }
+  .tl-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 5.1rem;
+    top: 2.15rem;
+    bottom: -1.85rem;
+    width: 1.5px;
+    background: linear-gradient(to bottom, rgba(34, 211, 238, 0.35), rgba(148, 163, 184, 0.14));
+    pointer-events: none;
+  }
+  .tl-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(34, 211, 238, 0.38);
+    background: rgba(14, 116, 144, 0.14);
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.14), inset 0 0 10px rgba(34, 211, 238, 0.08);
+    color: var(--fg);
+    font: 500 0.78rem / 1.2 var(--mono);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    width: fit-content;
+  }
+  [data-theme="light"] .tl-pill {
+    background: rgba(8, 145, 178, 0.09);
+    border-color: rgba(8, 145, 178, 0.42);
+    box-shadow: 0 0 14px rgba(8, 145, 178, 0.1);
+  }
+  .tl-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: #22d3ee;
+    box-shadow: 0 0 8px #22d3ee, 0 0 14px rgba(34, 211, 238, 0.75);
+    flex: none;
+  }
+  [data-theme="light"] .tl-dot {
+    background: #0891b2;
+    box-shadow: 0 0 8px rgba(8, 145, 178, 0.65);
+  }
+  .tl-body { min-width: 0; }
+  .tl-body h4 {
+    font: 600 1.04rem / 1.3 var(--sans);
+    letter-spacing: -0.015em;
+    color: var(--fg);
+  }
+  .tl-body .role {
+    margin-top: 0.28rem;
+    font: 400 0.8rem / 1.55 var(--mono);
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+  .tl-body .when {
+    margin-top: 0.22rem;
+    font: 400 0.84rem / 1.45 var(--sans);
+    color: var(--muted);
+    opacity: 0.82;
+  }
+  @media (max-width: 600px) {
+    .tl-item { grid-template-columns: 1fr; gap: 0.55rem; padding-left: 1.1rem; border-left: 1.5px solid rgba(34, 211, 238, 0.28); }
+    .tl-item:not(:last-child)::after { display: none; }
+  }
   .cvbtn { display: inline-block; margin-top: 0.6rem; text-decoration: none; }
   .pills, .tools { list-style: none; display: grid; gap: 0.55rem; }
   .pill { display: flex; align-items: center; gap: 0.9rem; padding: 0.3rem 1.2rem 0.3rem 0.3rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font: 400 0.95rem var(--mono); letter-spacing: 0.04em; }
@@ -174,19 +241,83 @@
       <div class="cols">
         <div>
           <h3 class="colh">Experience</h3>
-          <div class="tl"><h4>Chris Raye Eyewear (Part-time)</h4><p class="role">Social Media Manager, Content Creator &amp; Analytics Specialist</p><p class="when">November 2026 – Present · Remote / Minnesota, USA</p></div>
-          <div class="tl"><h4>Self-Employed</h4><p class="role">Freelance Graphic Designer</p><p class="when">January 2018 – Present · Remote / Lipa City, Philippines</p></div>
-          <div class="tl"><h4>Self-Employed</h4><p class="role">Freelance Video Editor</p><p class="when">January 2018 – Present · Remote / Lipa City, Philippines</p></div>
-          <div class="tl"><h4>Kean Garcia [Personal Facebook Page]</h4><p class="role">Social Media Manager</p><p class="when">September 2020 – Present · Remote</p></div>
-          <div class="tl"><h4>Garcia Pinsanities [Facebook Page, Instagram, and Tiktok]</h4><p class="role">Social Media Manager and Publication Material Designer</p><p class="when">July 2024 – Present · Remote</p></div>
-          <div class="tl"><h4>Computer Engineering Students' Society - University of Batangas</h4><p class="role">Social Media Manager and Publication Material Designer</p><p class="when">August 2023 – July 2024 · Remote / Batangas City, Philippines</p></div>
-          <div class="tl"><h4>Philippine Institute of Civil Engineers - University of Batangas Student Chapter</h4><p class="role">Social Media Manager and Publication Material Designer</p><p class="when">August 2021 – February 2022 · Remote / Batangas City, Philippines</p></div>
+          <div class="tl-list">
+            <div class="tl-item">
+              <span class="tl-pill"><span class="tl-dot" aria-hidden="true"></span>Nov 2026 – Present</span>
+              <div class="tl-body">
+                <h4>Social Media Manager, Content Creator &amp; Analytics Specialist</h4>
+                <p class="role">Chris Raye Eyewear · Part-time · Minnesota, USA · Remote</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-pill"><span class="tl-dot" aria-hidden="true"></span>Jan 2018 – Present</span>
+              <div class="tl-body">
+                <h4>Freelance Graphic Designer</h4>
+                <p class="role">Self-Employed · Lipa City, Philippines · Remote</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-pill"><span class="tl-dot" aria-hidden="true"></span>Jan 2018 – Present</span>
+              <div class="tl-body">
+                <h4>Freelance Video Editor</h4>
+                <p class="role">Self-Employed · Lipa City, Philippines · Remote</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-pill"><span class="tl-dot" aria-hidden="true"></span>Sep 2020 – Present</span>
+              <div class="tl-body">
+                <h4>Social Media Manager</h4>
+                <p class="role">Kean Garcia [Personal Facebook Page] · Remote</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-pill"><span class="tl-dot" aria-hidden="true"></span>Jul 2024 – Present</span>
+              <div class="tl-body">
+                <h4>Social Media Manager and Publication Material Designer</h4>
+                <p class="role">Garcia Pinsanities [Facebook, Instagram &amp; TikTok] · Remote</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-pill"><span class="tl-dot" aria-hidden="true"></span>Aug 2023 – Jul 2024</span>
+              <div class="tl-body">
+                <h4>Social Media Manager and Publication Material Designer</h4>
+                <p class="role">Computer Engineering Students' Society – UB · Batangas City · Remote</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-pill"><span class="tl-dot" aria-hidden="true"></span>Aug 2021 – Feb 2022</span>
+              <div class="tl-body">
+                <h4>Social Media Manager and Publication Material Designer</h4>
+                <p class="role">Philippine Institute of Civil Engineers – UBSC · Batangas City · Remote</p>
+              </div>
+            </div>
+          </div>
         </div>
         <div>
           <h3 class="colh">Education</h3>
-          <div class="tl"><h4>University of Batangas – Main Campus</h4><p class="role">Bachelor of Science in Computer Engineering</p><p class="when">2019 – 2024</p></div>
-          <div class="tl"><h4>De La Salle Lipa</h4><p class="role">Science, Engineering, Technology &amp; Mathematics</p><p class="when">2017 – 2019</p></div>
-          <div class="tl"><h4>De La Salle Lipa</h4><p class="role">Junior High School</p><p class="when">2014 – 2017</p></div>
+          <div class="tl-list">
+            <div class="tl-item">
+              <span class="tl-pill"><span class="tl-dot" aria-hidden="true"></span>2019 – 2024</span>
+              <div class="tl-body">
+                <h4>Bachelor of Science in Computer Engineering</h4>
+                <p class="role">University of Batangas – Main Campus · Batangas City, PH</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-pill"><span class="tl-dot" aria-hidden="true"></span>2017 – 2019</span>
+              <div class="tl-body">
+                <h4>Science, Engineering, Technology &amp; Mathematics</h4>
+                <p class="role">De La Salle Lipa</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-pill"><span class="tl-dot" aria-hidden="true"></span>2014 – 2017</span>
+              <div class="tl-body">
+                <h4>Junior High School</h4>
+                <p class="role">De La Salle Lipa</p>
+              </div>
+            </div>
+          </div>
           <a class="btn primary cvbtn" href="https://docs.google.com/document/d/1EHnzjZ6zo4gCi23qiiAWX2sIHaKgjOiO/edit" target="_blank" rel="noopener noreferrer">View CV</a>
         </div>
       </div>
