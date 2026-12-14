@@ -79,6 +79,61 @@
     border-radius: 10px !important;
     margin: 0 !important;
   }
+
+  #creative-hero { padding-top: 8.5rem; padding-bottom: 2.2rem; }
+  .about-top {
+    display: grid;
+    grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 1.6rem;
+  }
+  .about-head { min-width: 0; }
+  .about-top .intro-h { margin-bottom: 1rem; }
+  .about-top .intro-badge { margin: 0; }
+  .portrait-card {
+    margin: 0;
+    padding: 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .portrait-card:hover { border-color: var(--green); transform: translateY(-2px); }
+  .portrait-link {
+    display: block;
+    line-height: 0;
+    border-radius: 13px;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+  .portrait-card img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    border-radius: 13px;
+  }
+  @media (max-width: 720px) {
+    .about-top { grid-template-columns: 1fr; align-items: start; gap: 1.4rem; }
+    .portrait-card { max-width: 220px; }
+  }
+  .intro-h {
+    font-size: clamp(2rem, 6vw, 4.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .intro {
+    max-width: 52rem;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+  .intro + .intro { margin-top: 1rem; }
+  .intro-badge { margin: 0.2rem 0 1.6rem; }
 </style>
 </head>
 <body>
@@ -96,12 +151,23 @@
 </nav>
 
 <main>
-  <header class="page-hero" style="--a:#fed7aa;--b:#c2410c;--glow:#f97316">
-    <span class="orb"></span>
-    <p class="badge"><span class="dot"></span>Creative Designer & Multimedia Specialist</p>
-    <h1><span class="fade">Hi! Hola! Alo! Bonjour! Nǐ hǎo! Kumusta? I’m Kean!</span></h1>
-    <p class="lede">Freelance graphic designer and content creator. A selection of what I’ve made.</p>
-  </header>
+  <section id="creative-hero">
+    <div class="wrap">
+      <div class="about-top">
+        <figure class="portrait-card">
+          <a class="view-photo portrait-link" href="creative/2026%20Official%20Creative%20Portrait.jpeg" data-file="creative/2026 Official Creative Portrait.jpeg" data-exact="1" data-alt="Official 2026 creative portrait of Kean Garcia">
+            <img src="creative/2026%20Official%20Creative%20Portrait.jpeg" alt="Official 2026 creative portrait of Kean Garcia" loading="eager">
+          </a>
+        </figure>
+        <div class="about-head">
+          <h2 class="intro-h">Hi! Hola! Alo! Bonjour! Nǐ hǎo! Kumusta?<br>I’m Kean!</h2>
+          <p class="badge intro-badge"><span class="dot"></span>Creative Designer &amp; Multimedia Specialist</p>
+        </div>
+      </div>
+      <p class="intro">🎨 Freelance graphic designer, multimedia creator, and social media content manager crafting posters, event visuals, invitations, branding assets, and digital campaigns with clean typography and strong visual hierarchy.</p>
+      <p class="intro">✨ Blending creative direction with audience analytics across Meta Business Suite, TikTok Studio, and YouTube Studio—exploring the full archive of work below.</p>
+    </div>
+  </section>
 
   <section id="about-me">
     <div class="wrap">
