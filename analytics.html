@@ -88,16 +88,17 @@
   @media (prefers-reduced-motion: reduce) { .lb { animation: none; } }
   @media (max-width: 480px) { .cred { flex-direction: column; align-items: flex-start; } }
   #about { padding-top: 9rem; }
-  .about-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 280px); gap: 2.2rem; align-items: start; }
-  .about-copy { min-width: 0; }
-  .portrait-card { margin: 0; padding: 0.65rem; border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22); transition: border-color 0.2s, transform 0.2s; }
+  .about-top { display: grid; grid-template-columns: minmax(190px, 240px) minmax(0, 1fr); gap: 2rem; align-items: center; margin-bottom: 1.6rem; }
+  .about-head { min-width: 0; }
+  .about-top .intro-h { margin-bottom: 1rem; }
+  .about-top .intro-badge { margin: 0; }
+  .portrait-card { margin: 0; padding: 0.6rem; border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22); transition: border-color 0.2s, transform 0.2s; }
   .portrait-card:hover { border-color: var(--green); transform: translateY(-2px); }
   .portrait-link { display: block; line-height: 0; border-radius: 13px; overflow: hidden; cursor: zoom-in; }
   .portrait-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top center; display: block; border-radius: 13px; }
-  .portrait-cap { margin-top: 0.6rem; padding: 0 0.2rem; font: 400 0.75rem / 1.4 var(--mono); color: var(--muted); text-align: center; }
-  @media (max-width: 860px) {
-    .about-hero { grid-template-columns: 1fr; }
-    .portrait-card { max-width: 260px; margin-top: 0.5rem; }
+  @media (max-width: 720px) {
+    .about-top { grid-template-columns: 1fr; align-items: start; gap: 1.4rem; }
+    .portrait-card { max-width: 220px; }
   }
   .intro-badge { margin: 0.2rem 0 1.6rem; }
   .catlabel { margin: 1.5rem 0 0.7rem; font: 500 0.8rem var(--mono); letter-spacing: 0.08em; color: var(--muted); }
@@ -154,21 +155,20 @@
 <main>
   <section id="about">
     <div class="wrap">
-      <div class="about-hero">
-        <div class="about-copy">
-          <h2 class="intro-h">Hi! Hola! Alo! Bonjour! Nǐ hǎo! Kumusta?<br>I’m Kean!</h2>
-          <p class="badge intro-badge"><span class="dot"></span>Data &amp; Analytics Engineer</p>
-          <p class="intro">📊 A multilingual Data Analytics Engineer passionate about turning complex data into clear, actionable business decisions. With hands-on experience across ETL pipelines, dimensional data modeling, and end-to-end reporting layers, I specialize in building accurate, scalable semantic models and executive-ready dashboards that empower teams to move faster with confidence in the retail, telecommunication, and marketing industry.</p>
-          <p class="intro">✨ Beyond enterprise data, I’m also a digital content creator and entertainer with a deep passion for blending creativity, marketing, and analytics. Working closely with Meta Business Suite and TikTok Insights, I love analyzing audience behavior, tracking content performance, and translating engagement metrics into clear, actionable reports—a perspective that makes me a well-rounded builder who understands both technical data architecture and how brands connect with real audiences.</p>
-          <p class="intro">🌏 Known for stakeholder alignment and clear communication, I enjoy bridging the gap between engineering teams and business leaders across diverse, cross-functional environments. As a true cultural chameleon, I’ve collaborated seamlessly with global teams, startups, stakeholders, networks, and even small businesses—bringing an adaptable, open-minded approach that makes it effortless to work across different nationalities, backgrounds, and working styles. Always curious and committed to continuous growth, I value sustainable high performance, mutual respect, and building data solutions that make an everyday difference.</p>
-        </div>
+      <div class="about-top">
         <figure class="portrait-card">
           <a class="view-photo portrait-link" href="analytics-pics/Official%20Portrait%202026.png" data-file="analytics-pics/Official Portrait 2026.png" data-exact="1" data-alt="Official 2026 portrait of Kean Garcia in a navy suit and red tie">
             <img src="analytics-pics/Official%20Portrait%202026.png" alt="Official 2026 portrait of Kean Garcia in a navy suit and red tie" loading="eager">
           </a>
-          <figcaption class="portrait-cap">Kean Garcia · Official Portrait (2026)</figcaption>
         </figure>
+        <div class="about-head">
+          <h2 class="intro-h">Hi! Hola! Alo! Bonjour! Nǐ hǎo! Kumusta?<br>I’m Kean!</h2>
+          <p class="badge intro-badge"><span class="dot"></span>Data &amp; Analytics Engineer</p>
+        </div>
       </div>
+      <p class="intro">📊 A multilingual Data Analytics Engineer passionate about turning complex data into clear, actionable business decisions. With hands-on experience across ETL pipelines, dimensional data modeling, and end-to-end reporting layers, I specialize in building accurate, scalable semantic models and executive-ready dashboards that empower teams to move faster with confidence in the retail, telecommunication, and marketing industry.</p>
+      <p class="intro">✨ Beyond enterprise data, I’m also a digital content creator and entertainer with a deep passion for blending creativity, marketing, and analytics. Working closely with Meta Business Suite and TikTok Insights, I love analyzing audience behavior, tracking content performance, and translating engagement metrics into clear, actionable reports—a perspective that makes me a well-rounded builder who understands both technical data architecture and how brands connect with real audiences.</p>
+      <p class="intro">🌏 Known for stakeholder alignment and clear communication, I enjoy bridging the gap between engineering teams and business leaders across diverse, cross-functional environments. As a true cultural chameleon, I’ve collaborated seamlessly with global teams, startups, stakeholders, networks, and even small businesses—bringing an adaptable, open-minded approach that makes it effortless to work across different nationalities, backgrounds, and working styles. Always curious and committed to continuous growth, I value sustainable high performance, mutual respect, and building data solutions that make an everyday difference.</p>
     </div>
   </section>
 
