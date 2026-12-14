@@ -112,6 +112,16 @@
   .bdg-ph svg { width: 2.2rem; height: 2.2rem; fill: currentColor; }
   .bdg-ph b { color: #fff; font: 500 0.78rem var(--mono); }
   .bdg-ph i { color: rgba(255, 255, 255, 0.6); font: 400 0.62rem var(--mono); font-style: normal; letter-spacing: 0.12em; }
+  .edu-list { display: grid; gap: 1rem; }
+  .edu-card { display: flex; align-items: flex-start; gap: 1.25rem; text-align: left; }
+  .edu-logo { flex: none; width: 64px; height: 64px; border-radius: 12px; object-fit: contain; background: #fff; padding: 0.25rem; border: 1px solid var(--line); }
+  .edu-logo-ph { flex: none; width: 64px; height: 64px; border-radius: 12px; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line); font: 700 0.85rem var(--mono); color: var(--fg); }
+  .edu-body { min-width: 0; flex: 1; }
+  .edu-sub { margin-top: 0.2rem; color: var(--fg); font-size: 0.95rem; }
+  .edu-honors { margin-top: 0.35rem; font-size: 0.88rem; color: var(--green); font-family: var(--mono); }
+  .edu-act { margin-top: 0.5rem; padding-left: 1.1rem; list-style: disc; font-size: 0.86rem; color: var(--muted); }
+  .edu-act li { margin-bottom: 0.25rem; }
+  @media (max-width: 480px) { .edu-card { flex-direction: column; align-items: flex-start; } }
 </style>
 </head>
 <body data-bg="pipeline">
@@ -434,11 +444,35 @@
   <section id="education">
     <div class="wrap">
       <h2>Education</h2>
-      <div class="cards two">
-        <div class="card">
-          <h3>BS Computer Engineering</h3>
-          <p>University of Batangas – Main Campus, Batangas City</p>
-          <p class="edu-when">Aug 2019 – Sep 2024</p>
+      <div class="edu-list">
+        <div class="card edu-card">
+          <img class="edu-logo" src="education/ub-logo.png" data-file="education/ub-logo.png" alt="University of Batangas logo" width="64" height="64">
+          <div class="edu-body">
+            <h3>University of Batangas – Main Campus</h3>
+            <p class="edu-sub">Bachelor of Science in Computer Engineering · Batangas City</p>
+            <p class="edu-when">Aug 2019 – Sep 2024 · Class of 2024</p>
+            <ul class="edu-act">
+              <li>Computer Engineering Students' Society – University of Batangas | Vice President For External Affairs</li>
+              <li>Philippine Institute of Civil Engineers – University of Batangas Student Chapter | Executive Treasurer</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card edu-card">
+          <img class="edu-logo" src="education/dlsl-logo.png" data-file="education/dlsl-logo.png" alt="De La Salle Lipa logo" width="64" height="64">
+          <div class="edu-body">
+            <h3>De La Salle Lipa</h3>
+            <p class="edu-sub">Senior High School – Science, Technology, Engineering and Mathematics (STEM)</p>
+            <p class="edu-when">Aug 2017 – May 2019 · Batch 2019</p>
+            <p class="edu-honors">Graduated Senior High School with Honors</p>
+          </div>
+        </div>
+        <div class="card edu-card">
+          <img class="edu-logo" src="education/dlsl-logo.png" data-file="education/dlsl-logo.png" alt="De La Salle Lipa logo" width="64" height="64">
+          <div class="edu-body">
+            <h3>De La Salle Lipa</h3>
+            <p class="edu-sub">Junior High School</p>
+            <p class="edu-when">Jun 2014 – Jun 2017 · Batch 2017</p>
+          </div>
         </div>
       </div>
     </div>
@@ -508,6 +542,27 @@
       };
       b.addEventListener("error", retry);
       if (b.complete && b.naturalWidth === 0) retry();
+    });
+
+    document.querySelectorAll(".edu-logo").forEach((imgEl) => {
+      const bases = ["", "education/", "images/schools/", "data-analytics-certifications/"];
+      const file = imgEl.dataset.file || "";
+      const nameOnly = file.split("/").pop();
+      const candidates = bases.map((b) => b + nameOnly);
+      let idx = 0;
+      const fallback = () => {
+        if (idx < candidates.length) {
+          imgEl.src = candidates[idx++];
+        } else {
+          const ph = document.createElement("span");
+          ph.className = "edu-logo-ph";
+          ph.textContent = nameOnly.startsWith("ub") ? "UB" : "DLSL";
+          ph.setAttribute("aria-hidden", "true");
+          imgEl.replaceWith(ph);
+        }
+      };
+      imgEl.addEventListener("error", fallback);
+      if (imgEl.complete && imgEl.naturalWidth === 0) fallback();
     });
 
     const pdfLink = document.getElementById("lb-pdf");
