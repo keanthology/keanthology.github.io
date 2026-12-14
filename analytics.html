@@ -44,6 +44,8 @@
   .plain li { margin-bottom: 0.45rem; }
   .plain b { font-weight: 500; color: var(--fg); }
   .intro-h { margin-bottom: 1.6rem; font-size: clamp(2rem, 6vw, 4.2rem); line-height: 1.05; letter-spacing: -0.04em; text-wrap: balance; }
+  .intro-h .greetings { display: inline-block; font-size: clamp(1.15rem, 2.3vw, 1.85rem); line-height: 1.3; letter-spacing: -0.02em; font-weight: 500; color: var(--muted); margin-bottom: 0.35rem; }
+  .intro-h .name-line { display: block; font-size: clamp(2.4rem, 6.2vw, 4.5rem); line-height: 1.03; letter-spacing: -0.04em; }
   .intro { max-width: 52rem; font-size: 1.05rem; line-height: 1.75; color: var(--muted); }
   .intro + .intro { margin-top: 1rem; }
   .techgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 0.8rem; margin-bottom: 1.8rem; }
@@ -185,7 +187,7 @@
           </a>
         </figure>
         <div class="about-head">
-          <h2 class="intro-h">Hi! Hola! Alo! Bonjour! Nǐ hǎo! Kumusta?<br>I’m Kean!</h2>
+          <h2 class="intro-h"><span class="greetings">Hi! Hola! Alo! Bonjour! Nǐ hǎo! Kumusta?</span><br><span class="name-line">I’m Kean!</span></h2>
           <p class="badge intro-badge"><span class="dot"></span>Data &amp; Analytics Engineer</p>
         </div>
       </div>
