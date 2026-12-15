@@ -11,8 +11,43 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500;800&family=Libre+Baskerville:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="street.css">
+<style>
+  /* Edge-to-edge rolling banner at the very top of the page */
+  .top-edge-tape.tape {
+    position: relative;
+    width: 100vw;
+    max-width: 100vw;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-top: 0 !important;
+    border-radius: 0 !important;
+    z-index: 5;
+  }
+  /* Push floating nav slightly down so it doesn't collide with the top banner */
+  body.street .nav {
+    top: 3.35rem;
+  }
+  /* Expand the page container wider */
+  body.street .street-main,
+  body.street main.street-main,
+  body.street .wrap,
+  body.street .wrap.wide {
+    max-width: min(1440px, 96vw) !important;
+    width: 100%;
+  }
+  body.street .s-hero {
+    padding-top: 5.75rem;
+  }
+  #collabs-drops #feed {
+    margin-top: 1.5rem;
+  }
+</style>
 </head>
 <body class="street" data-bg="street">
+<div class="tape top-edge-tape" aria-hidden="true"><div class="track"><span>Content creator<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Fashion<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Travel<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Lifestyle<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Culture<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Tech<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Entertainment<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Brand collaborations<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Content creator<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Fashion<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Travel<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Lifestyle<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Culture<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Tech<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Entertainment<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Brand collaborations<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span></div></div>
 <canvas id="sky" hidden></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-star" viewBox="0 0 100 100"><polygon points="50,5 61,38 96,38 68,58 79,92 50,71 21,92 32,58 4,38 39,38"/></symbol>
@@ -37,7 +72,7 @@
   <header class="s-hero">
     <div class="s-top"><span class="chip">Universe 03</span></div>
     <h1 class="cc"><img class="wm" src="keanthology-logo-box.png" alt="Keanthology"><span class="sub">Content Creator</span></h1>
-    <div class="tape" aria-hidden="true"><div class="track"><span>Content creator<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Fashion<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Travel<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Lifestyle<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Culture<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Tech<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Entertainment<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Brand collaborations<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Content creator<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Fashion<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Travel<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Lifestyle<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Culture<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Tech<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Entertainment<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span><span>Brand collaborations<svg class="ico xs star" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg></span></div></div>
+    
   </header>
 
   <section class="s-block">
@@ -53,13 +88,9 @@
     </div>
   </section>
 
-  <section class="s-block" id="collabs">
-    <div class="s-title"><span class="strip"><span class="cell"><b>Collaborations &amp; Endorsements</b></span></span><span class="hair"></span></div>
+  <section class="s-block" id="collabs-drops">
+    <div class="s-title"><span class="strip"><span class="cell"><b>Collaborations, Endorsements &amp; Drops</b></span></span><span class="hair"></span></div>
     <div class="feed-root" data-page="collaborations" data-group="collabs" data-follow="off"></div>
-  </section>
-
-  <section class="s-block" id="drops">
-    <div class="s-title"><span class="strip"><span class="cell"><b>Drops</b></span></span><span class="hair"></span></div>
     <!-- Your posts come from posts.js. To show a post only here, add pages: ["collaborations"] to it -->
     <div id="feed" data-page="collaborations"></div>
   </section>
