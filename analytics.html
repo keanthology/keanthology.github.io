@@ -158,15 +158,17 @@
   @media (max-width: 720px) {
     .earth-overlap { margin-top: -2.2rem !important; }
   }
-  .intro-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 380px); gap: 1.75rem; align-items: center; }
-  .intro-row .intro { max-width: none; margin: 0; }
-  .job-pic { margin: 0; padding: 0.5rem; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18); transition: border-color 0.2s, transform 0.2s; }
-  .job-pic:hover { border-color: var(--green); transform: translateY(-2px); }
-  .job-pic-link { display: block; line-height: 0; border-radius: 12px; overflow: hidden; }
-  .job-pic img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; border-radius: 12px; }
+  .intro-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 380px); gap: 1.75rem; align-items: center; padding: 1.25rem; border: 1px solid var(--line); border-radius: 20px; background: color-mix(in srgb, var(--card) 86%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22); transition: border-color 0.2s, transform 0.2s; }
+  .intro-row:hover { border-color: color-mix(in srgb, var(--green) 55%, var(--line)); transform: translateY(-2px); }
+  .intro-row + .intro-row { margin-top: 1.25rem; }
+  .intro-row .intro { max-width: none; margin: 0; color: var(--fg); font-weight: 400; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+  [data-theme="light"] .intro-row .intro { text-shadow: none; }
+  .job-pic { margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: transparent; overflow: hidden; }
+  .job-pic-link { display: block; line-height: 0; border-radius: 14px; overflow: hidden; }
+  .job-pic img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; border-radius: 14px; }
   @media (max-width: 820px) {
-    .intro-row { grid-template-columns: 1fr; gap: 1.1rem; }
-    .job-pic { max-width: 420px; }
+    .intro-row { grid-template-columns: 1fr; gap: 1.1rem; padding: 1rem; }
+    .job-pic { max-width: 100%; }
   }
   .intro-row-left { grid-template-columns: minmax(240px, 380px) minmax(0, 1fr); }
   @media (max-width: 820px) {
