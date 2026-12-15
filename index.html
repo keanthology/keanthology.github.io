@@ -18,6 +18,10 @@
   .greet [lang="ar"], .greet [lang="hi"], .greet [lang="th"] { letter-spacing: 0; }
   .worlds:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .worlds:focus-within { position: fixed; top: 1rem; left: 50%; transform: translateX(-50%); z-index: 20; display: flex; flex-wrap: wrap; gap: 1rem; padding: 0.7rem 1.2rem; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+
+  .earth-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 0; width: 100%; pointer-events: none; line-height: 0; }
+  .earth-bottom img { width: 100%; max-width: none; height: auto; object-fit: contain; display: block; border: none; }
+  @media (max-width: 600px) { .earth-bottom img { width: 140%; margin-left: -20%; } }
 </style>
 </head>
 <body data-bg="home">
@@ -35,6 +39,10 @@
 <main id="top">
   <h1 class="sr-only">Welcome to the KEANTHOLOGY Multiverse</h1>
 </main>
+
+<div class="earth-bottom" aria-hidden="true">
+  <img src="Earth.png" alt="Earth view from space" loading="eager">
+</div>
 
 <footer class="greet"><span lang="en">Hi!</span> • <span lang="es">Hola</span> • <span lang="fr">Bonjour</span> • <span lang="fil">Kamusta</span> • <span lang="de">Hallo</span> • <span lang="it">Ciao</span> • <span lang="pt">Olá</span> • <span lang="ja">こんにちは</span> • <span lang="ko">안녕하세요</span> • <span lang="zh">你好</span> • <span lang="hi">नमस्ते</span> • <span lang="ar" dir="rtl">مرحبا</span> • <span lang="ru">Привет</span> • <span lang="th">สวัสดี</span> • <span lang="vi">Xin chào</span> • <span lang="id">Halo</span> • <span lang="tr">Merhaba</span> • <span lang="el">Γεια σου</span> • <span lang="sw">Jambo</span> • <span lang="sv">Hej</span> • <span lang="la">Salve</span><span class="copy">© Keanthology 2026</span></footer>
 
