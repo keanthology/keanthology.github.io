@@ -680,7 +680,7 @@
     margin-top: 1.5rem;
   }
 
-  /* Yellow/Volt top rolling banner with star & barcode rhythm */
+  /* Yellow/Volt top rolling banner in dark mode; black banner with volt/white ink in light mode */
   .top-edge-tape.tape {
     background: var(--street-accent) !important;
     background-color: var(--street-accent) !important;
@@ -694,6 +694,23 @@
     font-weight: 800 !important;
     text-transform: uppercase;
     letter-spacing: 0.06em;
+  }
+
+  html[data-theme="light"] .top-edge-tape.tape,
+  body[data-theme="light"] .top-edge-tape.tape,
+  body.light .top-edge-tape.tape {
+    background: #0c0d0f !important;
+    background-color: #0c0d0f !important;
+    color: var(--street-accent) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+  }
+  html[data-theme="light"] .top-edge-tape.tape .track,
+  html[data-theme="light"] .top-edge-tape.tape .track span,
+  body[data-theme="light"] .top-edge-tape.tape .track,
+  body[data-theme="light"] .top-edge-tape.tape .track span,
+  body.light .top-edge-tape.tape .track,
+  body.light .top-edge-tape.tape .track span {
+    color: var(--street-accent) !important;
   }
   .top-edge-tape.tape .track > span {
     display: inline-flex;
