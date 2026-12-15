@@ -33,6 +33,7 @@
   :root {
     --street-bg: #0c0d0f;
     --street-surface: #14161a;
+    --street-surface-alt: #1a1d23;
     --street-banner-bg: #16191f;
     --street-banner-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
     --street-ink: #f4f4f2;
@@ -46,11 +47,12 @@
   html[data-theme="light"] {
     --street-bg: #f5f4ef;
     --street-surface: #ffffff;
+    --street-surface-alt: #efede6;
     --street-banner-bg: #ffffff;
     --street-banner-shadow: 0 12px 28px rgba(17, 18, 20, 0.08), 0 2px 6px rgba(17, 18, 20, 0.05);
     --street-ink: #111214;
     --street-muted: #555860;
-    --street-line: rgba(17, 18, 20, 0.14);
+    --street-line: rgba(17, 18, 20, 0.16);
     --street-accent: #c8ff1a;
     --street-accent-ink: #111214;
     --street-signal: #ff4818;
@@ -228,45 +230,226 @@
     background: var(--street-ink);
   }
 
-  /* Streetwear Hero + Big Portrait Stage */
-  .above-fold-hero {
+  /* Editorial Streetwear Hero Split (Left Info + Right Portrait Stage) */
+  .editorial-hero-split {
     width: 100%;
     max-width: min(1440px, 96vw);
-    margin: 0.85rem auto 1.1rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
+    margin: 1rem auto 1.35rem;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 1.35rem;
+    align-items: stretch;
   }
 
-  .creator-portrait-wrap {
-    width: 100%;
+  .hero-editorial-panel {
+    background: var(--street-surface);
+    border: 1px solid var(--street-line);
+    border-radius: 16px;
+    padding: 1.6rem 1.7rem;
+    box-shadow: var(--street-banner-shadow);
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.2rem;
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--street-accent-ink);
+    background: var(--street-accent);
+    padding: 0.25rem 0.65rem;
+    border-radius: 5px;
+    width: fit-content;
+    font-weight: 800;
+  }
+
+  .hero-display-title {
+    margin: 0.35rem 0 0;
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(3rem, 5.2vw, 4.7rem);
+    line-height: 0.96;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--street-ink);
+  }
+
+  .hero-subrole {
+    margin: 0.55rem 0 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--street-muted);
+    border-bottom: 1px solid var(--street-line);
+    padding-bottom: 0.75rem;
+  }
+
+  .hero-copy {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--street-ink);
+    opacity: 0.9;
+  }
+
+  .hero-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .hero-meta-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.32rem 0.6rem;
+    border-radius: 6px;
+    border: 1px solid var(--street-line);
+    background: var(--street-surface-alt);
+    color: var(--street-ink);
+  }
+
+  .hero-stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--street-line);
+    border-bottom: 1px solid var(--street-line);
+  }
+
+  .hero-stat-box b {
+    display: block;
+    font-family: 'Anton', sans-serif;
+    font-size: 1.55rem;
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+    color: var(--street-ink);
+  }
+
+  .hero-stat-box small {
+    display: block;
+    margin-top: 0.2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--street-muted);
+  }
+
+  .hero-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .btn-volt-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--street-accent);
+    color: var(--street-accent-ink);
+    font-family: 'Anton', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.65rem 1.15rem;
+    border-radius: 8px;
+    border: 1px solid var(--street-accent);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .btn-volt-cta:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn-outline-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: transparent;
+    color: var(--street-ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--street-line);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .btn-outline-cta:hover {
+    background: var(--street-surface-alt);
+  }
+
+  .creator-portrait-stage {
+    background: var(--street-surface);
+    border: 1px solid var(--street-line);
+    border-radius: 16px;
+    padding: 1.1rem;
+    box-shadow: var(--street-banner-shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     align-items: center;
     position: relative;
+    overflow: hidden;
+  }
+
+  .portrait-top-badge {
+    align-self: flex-start;
+    background: var(--street-accent);
+    color: var(--street-accent-ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.24rem 0.58rem;
+    border-radius: 5px;
+    z-index: 2;
   }
 
   .creator-portrait-img {
     display: block;
-    width: min(580px, 90vw);
-    max-width: min(660px, 92vw);
-    max-height: min(74vh, 720px);
+    width: min(560px, 100%);
+    max-width: 100%;
+    max-height: min(68vh, 660px);
     height: auto;
     object-fit: contain;
-    border-radius: 14px;
+    border-radius: 12px;
+    margin: 0.4rem auto;
   }
 
-  .above-fold-hero .s-block {
-    width: 100%;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
+  .portrait-bottom-tag {
+    align-self: flex-end;
+    background: var(--street-surface-alt);
+    color: var(--street-ink);
+    border: 1px solid var(--street-line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 5px;
   }
 
   /* Streetwear Editorial Inspo Strip & Drop Matrix */
   .street-inspo-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
     margin: 1.25rem 0 1.6rem;
   }
@@ -289,7 +472,7 @@
     justify-content: space-between;
     gap: 0.5rem;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--street-muted);
@@ -299,16 +482,16 @@
     background: var(--street-accent);
     color: var(--street-accent-ink);
     font-family: 'Anton', sans-serif;
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     letter-spacing: 0.05em;
-    padding: 0.16rem 0.5rem;
+    padding: 0.14rem 0.48rem;
     border-radius: 4px;
   }
 
   .street-card h3 {
-    margin: 0;
+    margin: 0.35rem 0 0;
     font-family: 'Anton', sans-serif;
-    font-size: 1.45rem;
+    font-size: 1.35rem;
     letter-spacing: 0.03em;
     text-transform: uppercase;
     line-height: 1.05;
@@ -316,24 +499,136 @@
   }
 
   .street-card p {
-    margin: 0;
+    margin: 0.35rem 0 0;
     font-family: 'Inter', sans-serif;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     line-height: 1.45;
     color: var(--street-muted);
   }
 
   .street-barcode {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
     color: var(--street-ink);
-    opacity: 0.75;
+    opacity: 0.8;
     border-top: 1px dashed var(--street-line);
     padding-top: 0.55rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 0.4rem;
+  }
+
+  .street-card-link {
+    color: var(--street-ink);
+    text-decoration: none;
+    font-weight: 800;
+  }
+
+  .street-card-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Two-Column Editorial Feature & Collabs Row */
+  .dual-editorial-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 1.15rem;
+    margin: 1.2rem 0 1.6rem;
+  }
+
+  .editorial-panel {
+    background: var(--street-surface);
+    border: 1px solid var(--street-line);
+    border-radius: 14px;
+    padding: 1.25rem 1.3rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  }
+
+  .editorial-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--street-line);
+  }
+
+  .editorial-panel-head span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--street-muted);
+  }
+
+  .collab-slots-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .collab-slot-box {
+    background: var(--street-surface-alt);
+    border: 1px solid var(--street-line);
+    border-radius: 10px;
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.55rem;
+  }
+
+  .collab-slot-box b {
+    display: block;
+    font-family: 'Anton', sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--street-ink);
+  }
+
+  .collab-slot-box small {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--street-muted);
+    line-height: 1.35;
+  }
+
+  .press-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .press-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 9px;
+    background: var(--street-surface-alt);
+    border: 1px solid var(--street-line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 1120px) {
+    .editorial-hero-split,
+    .dual-editorial-grid {
+      grid-template-columns: 1fr;
+    }
+    .street-inspo-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .collab-slots-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 1080px) {
@@ -353,11 +648,16 @@
     }
     .creator-portrait-img {
       width: min(460px, 90vw);
-      max-width: min(520px, 92vw);
       max-height: min(64vh, 600px);
     }
+  }
+
+  @media (max-width: 640px) {
     .street-inspo-grid {
       grid-template-columns: 1fr;
+    }
+    .hero-stats-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
@@ -406,11 +706,41 @@
   </div>
 </header>
 
-<div class="above-fold-hero">
-  <div class="creator-portrait-wrap">
-    <img class="creator-portrait-img" src="creator/creator portrait.png" alt="Keanthology Creator Portrait">
+<section class="editorial-hero-split" aria-label="Creator Editorial Overview">
+  <div class="hero-editorial-panel">
+    <div>
+      <span class="hero-kicker">&#9733; CURRENT ISSUES &amp; RELEASES</span>
+      <h1 class="hero-display-title">KEANTHOLOGY</h1>
+      <p class="hero-subrole">CONTENT CREATOR // STYLING &amp; EDITORIAL // BRAND PARTNER</p>
+      <p class="hero-copy">Editorial direction, high-retention short-form content, and lookbook styling for modern streetwear, lifestyle, and creator collaborations.</p>
+      <div class="hero-pill-row" style="margin-top: 0.85rem;">
+        <span class="hero-meta-chip">&#8250; OPEN FOR BRAND COLLABORATIONS</span>
+        <span class="hero-meta-chip">#KEANTHOLOGY-01 // CAPSULE</span>
+        <span class="hero-meta-chip">UGC + CAMPAIGNS</span>
+      </div>
+    </div>
+
+    <div class="hero-stats-strip">
+      <div class="hero-stat-box"><b>MADE</b><small>TOGETHER</small></div>
+      <div class="hero-stat-box"><b>9:16</b><small>REELS &amp; UGC</small></div>
+      <div class="hero-stat-box"><b>4:5</b><small>LOOKBOOK GRID</small></div>
+      <div class="hero-stat-box"><b>LIVE</b><small>COLLAB DROPS</small></div>
+    </div>
+
+    <div class="hero-action-row">
+      <a class="btn-volt-cta" href="#collabs-drops">EXPLORE DROPS &#8599;</a>
+      <a class="btn-outline-cta" href="#collab-pitch">WORK WITH ME &#8600;</a>
+    </div>
   </div>
 
+  <div class="creator-portrait-stage">
+    <span class="portrait-top-badge">CREATOR // COLLABS</span>
+    <img class="creator-portrait-img" src="creator/creator portrait.png" alt="Keanthology Creator Portrait">
+    <span class="portrait-bottom-tag">FASHION IS A CONVERSATION</span>
+  </div>
+</section>
+
+<main class="street-main">
   <section class="s-block">
     <div class="strip">
       <span class="cell box"><svg class="ico globe" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-globe"/></svg></span>
@@ -423,11 +753,9 @@
       <span class="cell"><svg class="ico arrow" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-arrow"/></svg></span>
     </div>
   </section>
-</div>
 
-<main class="street-main">
   <section class="s-block" id="street-lookbook">
-    <div class="s-title"><span class="strip"><span class="cell"><b>Streetwear Capsules &amp; Campaign Direction</b></span></span><span class="hair"></span></div>
+    <div class="s-title"><span class="strip"><span class="cell"><b>01 // Streetwear Lookbook &amp; Campaign Direction</b></span></span><span class="hair"></span></div>
 
     <div class="street-inspo-grid">
       <article class="street-card">
@@ -441,7 +769,7 @@
         </div>
         <div class="street-barcode">
           <span>||| || ||| | |||| |||</span>
-          <span>#KEANTHOLOGY-01</span>
+          <a class="street-card-link" href="#collabs-drops">VIEW DROP &#8599;</a>
         </div>
       </article>
 
@@ -449,31 +777,99 @@
         <div>
           <div class="street-card-top">
             <span>STORY REEL // FORMAT</span>
-            <span class="street-tag-volt">UGC + REELS</span>
+            <span class="street-tag-volt">STYLING</span>
           </div>
           <h3>Creator Lookbook &amp; Reels</h3>
-          <p>Short-form hooks, fit checks, and styling breakdowns designed for high retention across Instagram, TikTok, and YouTube.</p>
+          <p>Short-form hooks, fit checks, and styling breakdowns designed for high retention across social feeds.</p>
         </div>
         <div class="street-barcode">
           <span>|| |||| || | ||| ||</span>
-          <span>9:16 + 4:5</span>
+          <a class="street-card-link" href="#collabs-drops">SEE REELS &#8599;</a>
         </div>
       </article>
 
       <article class="street-card">
         <div>
           <div class="street-card-top">
-            <span>PARTNERSHIPS // ACCESS</span>
-            <span class="street-tag-volt">OPEN FOR COLLABS</span>
+            <span>URBAN UTILITY</span>
+            <span class="street-tag-volt">CAMPAIGN</span>
           </div>
-          <h3>Brand Seeding &amp; Drops</h3>
-          <p>Curated product storytelling, launch countdowns, and affiliate/campaign deliverables tailored to modern apparel &amp; lifestyle labels.</p>
+          <h3>Everyday Street &amp; Carry</h3>
+          <p>Functional outerwear, everyday packs, and modular styling paired with clean visual storytelling.</p>
         </div>
         <div class="street-barcode">
-          <span>|||| | |||| || | |||</span>
-          <span>COL-2026</span>
+          <span>|||| || | |||| |||</span>
+          <a class="street-card-link" href="#collabs-drops">EXPLORE &#8599;</a>
         </div>
       </article>
+
+      <article class="street-card">
+        <div>
+          <div class="street-card-top">
+            <span>EDITORIAL EDIT</span>
+            <span class="street-tag-volt">ARCHIVE</span>
+          </div>
+          <h3>Collaborative Pieces</h3>
+          <p>Curated lookbook frames and partner drops highlighting pieces created with fellow creatives and labels.</p>
+        </div>
+        <div class="street-barcode">
+          <span>||| |||| | || ||||</span>
+          <a class="street-card-link" href="#collab-pitch">PITCH IDEA &#8599;</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="dual-editorial-grid" aria-label="Collaborations and Highlights">
+    <div class="editorial-panel">
+      <div class="editorial-panel-head">
+        <span>02 // Brand Collaborations &amp; Endorsements</span>
+        <span>||| || ||| ||||</span>
+      </div>
+      <div class="collab-slots-grid">
+        <div class="collab-slot-box">
+          <span class="street-tag-volt" style="width: fit-content;">CAMPAIGN LEAD</span>
+          <div>
+            <b>Apparel &amp; Drops</b>
+            <small>Lookbook styling, launch visuals, and community storytelling.</small>
+          </div>
+        </div>
+        <div class="collab-slot-box">
+          <span class="street-tag-volt" style="width: fit-content;">UGC &amp; REELS</span>
+          <div>
+            <b>Creator Endorsements</b>
+            <small>Authentic fit checks, product demos, and short-form edits.</small>
+          </div>
+        </div>
+        <div class="collab-slot-box">
+          <span class="street-tag-volt" style="width: fit-content;">PARTNERSHIP</span>
+          <div>
+            <b>Affiliate &amp; Seeding</b>
+            <small>Curated seasonal features for lifestyle and streetwear labels.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="editorial-panel">
+      <div class="editorial-panel-head">
+        <span>03 // Collab Page Index</span>
+        <span>|| |||| |||</span>
+      </div>
+      <div class="press-list">
+        <a class="press-row" href="#top" style="text-decoration: none; color: inherit;">
+          <span>01 // HERO &amp; PORTRAIT</span>
+          <span class="street-tag-volt">TOP &#8599;</span>
+        </a>
+        <a class="press-row" href="#street-lookbook" style="text-decoration: none; color: inherit;">
+          <span>02 // LOOKBOOK CAPSULES</span>
+          <span class="street-tag-volt">VIEW &#8599;</span>
+        </a>
+        <a class="press-row" href="#collabs-drops" style="text-decoration: none; color: inherit;">
+          <span>03 // COLLABS &amp; DROPS FEED</span>
+          <span class="street-tag-volt">FEED &#8599;</span>
+        </a>
+      </div>
     </div>
   </section>
 
