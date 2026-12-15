@@ -92,7 +92,7 @@
   }
   .top-wm-link .top-wm {
     display: block;
-    height: 3.1rem;
+    height: 2.35rem; /* slightly smaller wordmark logo */
     width: auto;
     max-width: 100%;
     object-fit: contain;
@@ -104,12 +104,29 @@
     filter: brightness(0);
     mix-blend-mode: multiply;
   }
-  /* Dark mode: make logo crisp white and knock out any black box on dark backgrounds */
+  /* Dark mode: make logo crisp white */
   html[data-theme="dark"] .top-wm-link .top-wm,
   body[data-theme="dark"] .top-wm-link .top-wm,
   body.dark .top-wm-link .top-wm {
     filter: brightness(0) invert(1);
     mix-blend-mode: screen;
+  }
+  /* Centered creator portrait right below the logo */
+  .creator-portrait-wrap {
+    width: 100%;
+    max-width: min(1440px, 96vw);
+    margin: 1.35rem auto 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .creator-portrait-img {
+    display: block;
+    width: auto;
+    max-width: min(340px, 85vw);
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 12px;
   }
   @media (max-width: 1080px) {
     .top-brand-bar {
@@ -177,6 +194,10 @@
   <a class="top-wm-link" href="index.html" aria-label="Keanthology Home">
     <img class="wm top-wm" src="keanthology-logo-box.png" alt="Keanthology">
   </a>
+</div>
+
+<div class="creator-portrait-wrap">
+  <img class="creator-portrait-img" src="creator/creator portrait.png" alt="Keanthology Creator Portrait">
 </div>
 
 <main class="street-main">
