@@ -96,13 +96,20 @@
     width: auto;
     max-width: 100%;
     object-fit: contain;
-    transition: filter 0.25s ease, mix-blend-mode 0.25s ease;
+    transition: filter 0.25s ease, mix-blend-mode 0.25s ease, opacity 0.25s ease;
   }
-  /* Make KEANTHOLOGY logo black in light mode */
+  /* Light mode: make logo black */
   html[data-theme="light"] .top-wm-link .top-wm,
-  body:not([data-theme="dark"]):not(.dark) .top-wm-link .top-wm {
+  body[data-theme="light"] .top-wm-link .top-wm {
     filter: brightness(0);
     mix-blend-mode: multiply;
+  }
+  /* Dark mode: make logo crisp white and knock out any black box on dark backgrounds */
+  html[data-theme="dark"] .top-wm-link .top-wm,
+  body[data-theme="dark"] .top-wm-link .top-wm,
+  body.dark .top-wm-link .top-wm {
+    filter: brightness(0) invert(1);
+    mix-blend-mode: screen;
   }
   @media (max-width: 1080px) {
     .top-brand-bar {
