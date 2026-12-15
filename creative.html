@@ -336,6 +336,33 @@
     color: var(--fg);
     font-weight: 500;
   }
+  /* Sunny, cloudy sky */
+  /* Light mode: a bright, sunny, cloudy sky instead of space */
+  html[data-theme="light"] #sky { display: none; }
+  html[data-theme="light"] body { background: #f4f9ff; }
+  html[data-theme="light"] body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(42vw 42vw at 86% 4%, rgba(255, 221, 150, 0.8), rgba(255, 205, 140, 0.28) 46%, transparent 72%),
+      radial-gradient(50vw 44vw at 4% 20%, rgba(145, 205, 255, 0.6), transparent 70%),
+      radial-gradient(46vw 40vw at 94% 80%, rgba(185, 224, 255, 0.6), transparent 70%),
+      radial-gradient(44vw 38vw at 14% 98%, rgba(255, 206, 182, 0.5), transparent 70%),
+      linear-gradient(180deg, #ffffff 0%, #f1f8ff 46%, #fff6ea 100%);
+  }
+  html[data-theme="light"] body::after {
+    content: ""; position: fixed; inset: -6% -10%; z-index: 0; pointer-events: none; filter: blur(10px); will-change: transform;
+    background:
+      radial-gradient(18vw 7vw at 20% 24%, rgba(255, 255, 255, 0.95), transparent 70%),
+      radial-gradient(14vw 6vw at 27% 22%, rgba(255, 255, 255, 0.9), transparent 70%),
+      radial-gradient(16vw 6.5vw at 14% 26%, rgba(255, 255, 255, 0.85), transparent 70%),
+      radial-gradient(20vw 8vw at 78% 60%, rgba(255, 255, 255, 0.92), transparent 70%),
+      radial-gradient(14vw 6vw at 86% 58%, rgba(255, 255, 255, 0.85), transparent 70%),
+      radial-gradient(18vw 7vw at 66% 64%, rgba(255, 255, 255, 0.8), transparent 70%),
+      radial-gradient(22vw 8vw at 38% 90%, rgba(255, 255, 255, 0.9), transparent 70%);
+    animation: skydrift 90s ease-in-out infinite alternate;
+  }
+  @keyframes skydrift { from { transform: translate3d(-4vw, 0, 0); } to { transform: translate3d(5vw, 1.5vh, 0); } }
+  @media (prefers-reduced-motion: reduce) { html[data-theme="light"] body::after { animation: none; } }
 </style>
 </head>
 <body>
