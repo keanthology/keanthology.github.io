@@ -4,7 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keanthology, Content Creator | KEANTHOLOGY Multiverse</title>
-<script>try{var d=document.documentElement,t=localStorage.getItem("theme");if(t)d.dataset.theme=t;var w=sessionStorage.getItem("warp");if(w){d.dataset.warp=w.split("|")[0];d.classList.add("arriving");setTimeout(function(){d.classList.remove("arriving")},2500)}}catch(e){}</script>
+<script>
+  (function () {
+    try {
+      var d = document.documentElement;
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") {
+        d.dataset.theme = t;
+      } else if (!d.dataset.theme) {
+        d.dataset.theme = "dark";
+      }
+      var w = sessionStorage.getItem("warp");
+      if (w) {
+        d.dataset.warp = w.split("|")[0];
+        d.classList.add("arriving");
+        setTimeout(function () { d.classList.remove("arriving"); }, 2500);
+      }
+    } catch (e) {}
+  })();
+</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +30,34 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="street.css">
 <style>
+  :root {
+    --street-bg: #0c0d0f;
+    --street-surface: #14161a;
+    --street-ink: #f4f4f2;
+    --street-muted: #a1a4ac;
+    --street-line: rgba(255, 255, 255, 0.16);
+    --street-accent: #c8ff1a;
+    --street-accent-ink: #0c0d0f;
+    --street-signal: #ff4818;
+  }
+
+  html[data-theme="light"] {
+    --street-bg: #f5f4ef;
+    --street-surface: #ffffff;
+    --street-ink: #111214;
+    --street-muted: #555860;
+    --street-line: rgba(17, 18, 20, 0.16);
+    --street-accent: #c8ff1a;
+    --street-accent-ink: #111214;
+    --street-signal: #ff4818;
+  }
+
+  body.street {
+    background-color: var(--street-bg) !important;
+    color: var(--street-ink) !important;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
   /* Edge-to-edge rolling banner at the very top of the page */
   .top-edge-tape.tape {
     position: relative;
@@ -38,15 +84,21 @@
     padding-bottom: 0 !important;
   }
   .top-edge-tape.tape .ico.xs.star {
-    width: 0.65rem !important;
-    height: 0.65rem !important;
+    display: inline-block;
+    width: 0.72rem !important;
+    height: 0.72rem !important;
+    vertical-align: -0.06em;
+    margin: 0 0.45rem;
+    color: currentColor;
+    fill: currentColor !important;
   }
-  /* Top bar right below the rolling banner: links on the left (no pill border), KEANTHOLOGY logo centered */
+
+  /* Top bar: collab-only anchor links on left (no K or pill border), KEANTHOLOGY logo centered, theme switch right */
   .top-brand-bar {
     position: relative;
     width: 100%;
     max-width: min(1440px, 96vw);
-    margin: 0.55rem auto 0;
+    margin: 0.6rem auto 0;
     padding: 0 0.5rem;
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -54,52 +106,42 @@
     gap: 1rem;
     z-index: 20;
   }
-  body.street .top-brand-bar .nav {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    right: auto !important;
-    transform: none !important;
-    margin: 0 !important;
+
+  body.street .top-brand-bar .collab-nav {
+    grid-column: 1;
     justify-self: start;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
     border-radius: 0 !important;
     padding: 0.2rem 0.25rem !important;
-    min-height: 0 !important;
-    gap: 0.7rem !important;
+    position: static !important;
+    transform: none !important;
+  }
+
+  body.street .top-brand-bar .collab-link {
     font-family: 'Anton', 'JetBrains Mono', sans-serif !important;
-    letter-spacing: 0.04em;
+    font-size: 0.88rem;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
+    text-decoration: none;
+    color: var(--street-ink);
+    opacity: 0.82;
+    padding: 0.15rem 0.1rem;
+    border-bottom: 2px solid transparent;
+    transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   }
-  body.street .top-brand-bar .nav .logo {
-    width: 1.65rem !important;
-    height: 1.65rem !important;
-    font-size: 0.85rem !important;
-    font-family: 'Anton', sans-serif !important;
-    letter-spacing: 0.03em;
+
+  body.street .top-brand-bar .collab-link:hover,
+  body.street .top-brand-bar .collab-link:focus-visible {
+    opacity: 1;
+    border-bottom-color: var(--street-accent);
   }
-  body.street .top-brand-bar .nav .link {
-    font-size: 0.84rem !important;
-    padding: 0.2rem 0.25rem !important;
-    font-family: 'Anton', sans-serif !important;
-    letter-spacing: 0.04em;
-  }
-  body.street .top-brand-bar .nav .toggle {
-    width: 2.15rem !important;
-    height: 1.2rem !important;
-  }
-  body.street .top-brand-bar .nav .pill-cta {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    color: inherit !important;
-    padding: 0.2rem 0.35rem !important;
-    font-size: 0.84rem !important;
-    font-family: 'Anton', sans-serif !important;
-    letter-spacing: 0.04em;
-  }
+
   .top-wm-link {
     grid-column: 2;
     justify-self: center;
@@ -107,77 +149,204 @@
     align-items: center;
     line-height: 0;
   }
+
   .top-wm-link .top-wm {
     display: block;
-    height: 2.1rem;
+    height: 2.15rem;
     width: auto;
     max-width: 100%;
     object-fit: contain;
     transition: filter 0.25s ease, mix-blend-mode 0.25s ease, opacity 0.25s ease;
   }
-  /* Light mode: make logo black */
+
   html[data-theme="light"] .top-wm-link .top-wm,
   body[data-theme="light"] .top-wm-link .top-wm {
     filter: brightness(0);
     mix-blend-mode: multiply;
   }
-  /* Dark mode: make logo crisp white */
+
   html[data-theme="dark"] .top-wm-link .top-wm,
   body[data-theme="dark"] .top-wm-link .top-wm,
   body.dark .top-wm-link .top-wm {
     filter: brightness(0) invert(1);
     mix-blend-mode: screen;
   }
-  /* Above-the-fold hero stage maximizing first view before scrolling */
+
+  .theme-switch-wrap {
+    grid-column: 3;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .theme-switch-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--street-muted);
+    user-select: none;
+  }
+
+  button.mode-toggle {
+    position: relative;
+    width: 3rem;
+    height: 1.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--street-line);
+    background: var(--street-surface);
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.22s ease, border-color 0.22s ease;
+  }
+
+  button.mode-toggle::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: calc(1.65rem - 6px);
+    height: calc(1.65rem - 6px);
+    border-radius: 50%;
+    background: var(--street-accent);
+    transition: transform 0.22s ease, background-color 0.22s ease;
+  }
+
+  html[data-theme="light"] button.mode-toggle::after {
+    transform: translateX(1.35rem);
+    background: var(--street-ink);
+  }
+
+  /* Streetwear Hero + Big Portrait Stage */
   .above-fold-hero {
     width: 100%;
     max-width: min(1440px, 96vw);
-    margin: 0.4rem auto 0.85rem;
+    margin: 0.55rem auto 1.1rem;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.55rem;
+    gap: 0.75rem;
   }
+
   .creator-portrait-wrap {
     width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
+    position: relative;
   }
+
   .creator-portrait-img {
     display: block;
-    width: min(560px, 88vw);
-    max-width: min(640px, 92vw);
+    width: min(580px, 90vw);
+    max-width: min(660px, 92vw);
     max-height: min(74vh, 720px);
     height: auto;
     object-fit: contain;
     border-radius: 14px;
   }
+
   .above-fold-hero .s-block {
     width: 100%;
     margin-top: 0 !important;
     margin-bottom: 0 !important;
   }
+
+  /* Streetwear Editorial Inspo Strip & Drop Matrix */
+  .street-inspo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0 1.6rem;
+  }
+
+  .street-card {
+    background: var(--street-surface);
+    border: 1px solid var(--street-line);
+    border-radius: 12px;
+    padding: 1.1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .street-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--street-muted);
+  }
+
+  .street-tag-volt {
+    background: var(--street-accent);
+    color: var(--street-accent-ink);
+    font-family: 'Anton', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    padding: 0.16rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  .street-card h3 {
+    margin: 0;
+    font-family: 'Anton', sans-serif;
+    font-size: 1.45rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    line-height: 1.05;
+    color: var(--street-ink);
+  }
+
+  .street-card p {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--street-muted);
+  }
+
+  .street-barcode {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--street-ink);
+    opacity: 0.75;
+    border-top: 1px dashed var(--street-line);
+    padding-top: 0.55rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
   @media (max-width: 1080px) {
     .top-brand-bar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-    }
-    body.street .top-brand-bar .nav {
-      order: 2;
+      justify-content: space-between;
     }
     .top-wm-link {
-      order: 1;
+      order: -1;
       width: 100%;
       justify-content: center;
+      margin-bottom: 0.25rem;
     }
     .creator-portrait-img {
       width: min(460px, 90vw);
       max-width: min(520px, 92vw);
       max-height: min(64vh, 600px);
     }
+    .street-inspo-grid {
+      grid-template-columns: 1fr;
+    }
   }
+
   /* Expand the page container wider */
   body.street .street-main,
   body.street main.street-main,
@@ -192,16 +361,6 @@
   #collabs-drops #feed {
     margin-top: 1.5rem;
   }
-
-  .top-edge-tape.tape .ico.xs.star {
-    display: inline-block;
-    width: 0.72rem !important;
-    height: 0.72rem !important;
-    vertical-align: -0.06em;
-    margin: 0 0.45rem;
-    color: currentColor;
-    fill: currentColor !important;
-  }
 </style>
 </head>
 <body class="street" data-bg="street">
@@ -215,20 +374,22 @@
   <symbol id="i-cross" viewBox="0 0 100 100"><circle cx="50" cy="50" r="28"/><path d="M50 6v88M6 50h88"/></symbol>
 </svg>
 
-<div class="top-brand-bar">
-  <nav class="nav" aria-label="Main">
-    <a class="logo" href="index.html" aria-label="Back to the Multiverse">K</a>
-    <a class="link u-link" href="creative.html">Creative</a>
-    <a class="link u-link" href="analytics.html">Analytics</a>
-    <a class="link u-link" href="collaborations.html" aria-current="page">Creator</a>
-    <a class="link u-link" href="about.html">About</a>
-    <a class="link u-link" href="contact.html">Contact</a>
-    <button class="toggle" id="theme" aria-label="Switch between dark and light theme"></button>
-    <a class="pill-cta" href="index.html">Multiverse</a>
+<div class="top-brand-bar" id="top">
+  <nav class="collab-nav" aria-label="Collabs page sections">
+    <a class="collab-link" href="#top">Overview</a>
+    <a class="collab-link" href="#street-lookbook">Lookbook</a>
+    <a class="collab-link" href="#collabs-drops">Drops &amp; Collabs</a>
+    <a class="collab-link" href="#collab-pitch">Work With Me</a>
   </nav>
-  <a class="top-wm-link" href="index.html" aria-label="Keanthology Home">
+
+  <a class="top-wm-link" href="#top" aria-label="Keanthology Collabs Top">
     <img class="wm top-wm" src="keanthology-logo-box.png" alt="Keanthology">
   </a>
+
+  <div class="theme-switch-wrap">
+    <span class="theme-switch-label" id="theme-mode-text">DARK</span>
+    <button class="mode-toggle" id="theme" type="button" aria-label="Switch between dark and light theme" aria-pressed="false"></button>
+  </div>
 </div>
 
 <div class="above-fold-hero">
@@ -251,6 +412,57 @@
 </div>
 
 <main class="street-main">
+  <section class="s-block" id="street-lookbook">
+    <div class="s-title"><span class="strip"><span class="cell"><b>Streetwear Capsules &amp; Campaign Direction</b></span></span><span class="hair"></span></div>
+
+    <div class="street-inspo-grid">
+      <article class="street-card">
+        <div>
+          <div class="street-card-top">
+            <span>ISSUE 01 // CAPSULE</span>
+            <span class="street-tag-volt">NOW DROPPING</span>
+          </div>
+          <h3>Heavyweight Street Uniform</h3>
+          <p>Clean structured silhouettes, stark contrast typography, and editorial framing built for fashion &amp; lifestyle launches.</p>
+        </div>
+        <div class="street-barcode">
+          <span>||| || ||| | |||| |||</span>
+          <span>#KEANTHOLOGY-01</span>
+        </div>
+      </article>
+
+      <article class="street-card">
+        <div>
+          <div class="street-card-top">
+            <span>STORY REEL // FORMAT</span>
+            <span class="street-tag-volt">UGC + REELS</span>
+          </div>
+          <h3>Creator Lookbook &amp; Reels</h3>
+          <p>Short-form hooks, fit checks, and styling breakdowns designed for high retention across Instagram, TikTok, and YouTube.</p>
+        </div>
+        <div class="street-barcode">
+          <span>|| |||| || | ||| ||</span>
+          <span>9:16 + 4:5</span>
+        </div>
+      </article>
+
+      <article class="street-card">
+        <div>
+          <div class="street-card-top">
+            <span>PARTNERSHIPS // ACCESS</span>
+            <span class="street-tag-volt">OPEN FOR COLLABS</span>
+          </div>
+          <h3>Brand Seeding &amp; Drops</h3>
+          <p>Curated product storytelling, launch countdowns, and affiliate/campaign deliverables tailored to modern apparel &amp; lifestyle labels.</p>
+        </div>
+        <div class="street-barcode">
+          <span>|||| | |||| || | |||</span>
+          <span>COL-2026</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section class="s-block" id="collabs-drops">
     <div class="s-title"><span class="strip"><span class="cell"><b>Collaborations, Endorsements &amp; Drops</b></span></span><span class="hair"></span></div>
     <div class="feed-root" data-page="collaborations" data-group="collabs" data-follow="off"></div>
@@ -258,20 +470,45 @@
     <div id="feed" data-page="collaborations"></div>
   </section>
 
-  <section class="s-block s-cta">
+  <section class="s-block s-cta" id="collab-pitch">
     <a class="strip big" href="mailto:you@example.com">
       <span class="cell box"><svg class="ico cross" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-cross"/></svg></span>
       <span class="cell grow"><b>Work with me</b><small>you@example.com</small></span>
       <span class="cell"><svg class="ico arrow" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-arrow"/></svg></span>
     </a>
-    <a class="strip" href="index.html">
+    <a class="strip" href="#top">
       <span class="cell chevs" aria-hidden="true"><svg class="ico chev" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-chev"/></svg><svg class="ico chev" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-chev"/></svg></span>
-      <span class="cell grow"><b>Back to the multiverse</b></span>
+      <span class="cell grow"><b>Back to top of collabs</b></span>
     </a>
   </section>
 </main>
 
 <footer class="s-foot">© KEANTHOLOGY 2026</footer>
+<script>
+  (function () {
+    var btn = document.getElementById("theme");
+    var label = document.getElementById("theme-mode-text");
+    function applyTheme(nextTheme) {
+      var mode = nextTheme === "light" ? "light" : "dark";
+      document.documentElement.dataset.theme = mode;
+      document.body.dataset.theme = mode;
+      document.body.classList.toggle("dark", mode === "dark");
+      document.body.classList.toggle("light", mode === "light");
+      try { localStorage.setItem("theme", mode); } catch (e) {}
+      if (btn) btn.setAttribute("aria-pressed", mode === "light" ? "true" : "false");
+      if (label) label.textContent = mode === "light" ? "LIGHT" : "DARK";
+    }
+    applyTheme(document.documentElement.dataset.theme || "dark");
+    if (btn) {
+      btn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        var current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+        applyTheme(current === "dark" ? "light" : "dark");
+      }, true);
+    }
+  })();
+</script>
 <script src="site.js"></script>
 <script src="posts.js"></script>
 <script src="social.js"></script>
