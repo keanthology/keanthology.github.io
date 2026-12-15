@@ -422,15 +422,19 @@
     z-index: 2;
   }
 
+  .creator-portrait-stage {
+    padding: 0.95rem 1.05rem;
+  }
   .creator-portrait-img {
     display: block;
-    width: min(560px, 100%);
+    width: 100%;
     max-width: 100%;
-    max-height: min(68vh, 660px);
+    max-height: min(82vh, 820px);
+    min-height: 460px;
     height: auto;
     object-fit: contain;
     border-radius: 0;
-    margin: 0.4rem auto;
+    margin: 0.35rem auto;
   }
 
   .portrait-bottom-tag {
@@ -868,19 +872,6 @@
 </header>
 
 
-<div class="chamfer-shop-banner" aria-label="Featured Drop Action">
-  <div class="chamfer-shop-meta">
-    <span class="street-tag-volt">DROP // 01</span>
-    <span>STREETWEAR LOOKBOOK &amp; COLLAB ARCHIVE</span>
-  </div>
-  <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-    <div class="dual-arrow-box" aria-label="Quick section jump">
-      <a class="dual-arrow-dark" href="#top" title="Back to Top">&#8598;</a>
-      <a class="dual-arrow-volt" href="#collabs-drops" title="Jump to Drops">&#8600;</a>
-    </div>
-    <a class="chamfer-shop-btn" href="#collabs-drops">SHOP NOW</a>
-  </div>
-</div>
 
 <section class="editorial-hero-split" aria-label="Creator Editorial Overview">
   <div class="hero-editorial-panel">
@@ -904,8 +895,12 @@
     </div>
 
     <div class="hero-action-row">
-      <a class="btn-volt-cta" href="#collabs-drops">EXPLORE DROPS &#8599;</a>
-      <a class="btn-outline-cta" href="#collab-pitch">WORK WITH ME &#8600;</a>
+      <a class="chamfer-shop-btn" href="#collabs-drops">SHOP NOW</a>
+      <a class="btn-outline-cta" href="#collab-pitch">WORK WITH ME</a>
+      <div class="dual-arrow-box" aria-label="Quick section jump">
+        <a class="dual-arrow-dark" href="#top" title="Back to Top">&#8598;</a>
+        <a class="dual-arrow-volt" href="#collabs-drops" title="Jump to Drops">&#8600;</a>
+      </div>
     </div>
   </div>
 
