@@ -149,6 +149,10 @@
   html:not([data-theme="light"]) .nav .logo.brand-logo .logo-dark { display: none; }
   html[data-theme="light"] .nav .logo.brand-logo .logo-light { display: none; }
   html[data-theme="light"] .nav .logo.brand-logo .logo-dark { display: block; }
+  .earth-hero { margin: 1.5rem 0 1rem; width: 100%; }
+  .earth-hero-link { display: block; line-height: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25); cursor: zoom-in; transition: border-color 0.2s, transform 0.2s; }
+  .earth-hero-link:hover { border-color: var(--green); transform: translateY(-2px); }
+  .earth-hero img { width: 100%; max-height: 75vh; height: auto; object-fit: cover; display: block; }
 </style>
 </head>
 <body data-bg="pipeline">
@@ -187,7 +191,12 @@
       </div>
       <p class="intro">📊 A multilingual Data Analytics Engineer passionate about turning complex data into clear, actionable business decisions. With hands-on experience across ETL pipelines, dimensional data modeling, and end-to-end reporting layers, I specialize in building accurate, scalable semantic models and executive-ready dashboards that empower teams to move faster with confidence in the retail, telecommunication, and marketing industry.</p>
       <p class="intro">✨ Beyond enterprise data, I’m also a digital content creator and entertainer with a deep passion for blending creativity, marketing, and analytics. Working closely with Meta Business Suite and TikTok Insights, I love analyzing audience behavior, tracking content performance, and translating engagement metrics into clear, actionable reports—a perspective that makes me a well-rounded builder who understands both technical data architecture and how brands connect with real audiences.</p>
-      <p class="intro">🌏 Known for stakeholder alignment and clear communication, I enjoy bridging the gap between engineering teams and business leaders across diverse, cross-functional environments. As a true cultural chameleon, I’ve collaborated seamlessly with global teams, startups, stakeholders, networks, and even small businesses—bringing an adaptable, open-minded approach that makes it effortless to work across different nationalities, backgrounds, and working styles. Always curious and committed to continuous growth, I value sustainable high performance, mutual respect, and building data solutions that make an everyday difference.</p>
+            <figure class="earth-hero">
+        <a class="view-photo earth-hero-link" href="Earth.png" data-file="Earth.png" data-exact="1" data-alt="Earth view from space">
+          <img src="Earth.png" alt="Earth view from space" loading="eager">
+        </a>
+      </figure>
+<p class="intro">🌏 Known for stakeholder alignment and clear communication, I enjoy bridging the gap between engineering teams and business leaders across diverse, cross-functional environments. As a true cultural chameleon, I’ve collaborated seamlessly with global teams, startups, stakeholders, networks, and even small businesses—bringing an adaptable, open-minded approach that makes it effortless to work across different nationalities, backgrounds, and working styles. Always curious and committed to continuous growth, I value sustainable high performance, mutual respect, and building data solutions that make an everyday difference.</p>
     </div>
   </section>
 
