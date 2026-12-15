@@ -152,7 +152,7 @@
   html[data-theme="light"] .nav .logo.brand-logo .logo-dark { display: block; }
   .earth-hero { position: relative; margin: 1.5rem 0 0; width: 100%; }
   .earth-hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 42%; background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none; }
-  .earth-hero-link { display: block; line-height: 0; border-radius: 18px; overflow: hidden; cursor: zoom-in; }
+  .earth-hero-link { display: block; line-height: 0; border-radius: 18px; overflow: hidden; }
   .earth-hero img { width: 100%; height: auto; object-fit: contain; display: block; border: none; }
   .earth-overlap { position: relative; z-index: 2; margin-top: clamp(-8.5rem, -14vw, -3.5rem) !important; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.72); }
   @media (max-width: 720px) {
@@ -162,7 +162,7 @@
   .intro-row .intro { max-width: none; margin: 0; }
   .job-pic { margin: 0; padding: 0.5rem; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18); transition: border-color 0.2s, transform 0.2s; }
   .job-pic:hover { border-color: var(--green); transform: translateY(-2px); }
-  .job-pic-link { display: block; line-height: 0; border-radius: 12px; overflow: hidden; cursor: zoom-in; }
+  .job-pic-link { display: block; line-height: 0; border-radius: 12px; overflow: hidden; }
   .job-pic img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; border-radius: 12px; }
   @media (max-width: 820px) {
     .intro-row { grid-template-columns: 1fr; gap: 1.1rem; }
@@ -212,23 +212,23 @@
       <div class="intro-row">
         <p class="intro">📊 A multilingual Data Analytics Engineer passionate about turning complex data into clear, actionable business decisions. With hands-on experience across ETL pipelines, dimensional data modeling, and end-to-end reporting layers, I specialize in building accurate, scalable semantic models and executive-ready dashboards that empower teams to move faster with confidence in the retail, telecommunication, and marketing industry.</p>
         <figure class="job-pic">
-          <a class="view-photo job-pic-link" href="analytics-pics/data%20analytics%20job.jpeg" data-file="analytics-pics/data analytics job.jpeg" data-exact="1" data-alt="Data analytics workstation setup">
+          <div class="job-pic-link">
             <img src="analytics-pics/data%20analytics%20job.jpeg" alt="Data analytics workstation setup" loading="eager">
-          </a>
+          </div>
         </figure>
       </div>
       <div class="intro-row intro-row-left">
         <figure class="job-pic">
-          <a class="view-photo job-pic-link" href="analytics-pics/Social%20Media%20Analytics.jpeg" data-file="analytics-pics/Social Media Analytics.jpeg" data-exact="1" data-alt="Social media analytics workspace">
+          <div class="job-pic-link">
             <img src="analytics-pics/Social%20Media%20Analytics.jpeg" alt="Social media analytics workspace" loading="eager">
-          </a>
+          </div>
         </figure>
         <p class="intro">✨ Beyond enterprise data, I’m also a digital content creator and entertainer with a deep passion for blending creativity, marketing, and analytics. Working closely with Meta Business Suite and TikTok Insights, I love analyzing audience behavior, tracking content performance, and translating engagement metrics into clear, actionable reports—a perspective that makes me a well-rounded builder who understands both technical data architecture and how brands connect with real audiences.</p>
       </div>
-            <figure class="earth-hero">
-        <a class="view-photo earth-hero-link" href="Earth.png" data-file="Earth.png" data-exact="1" data-alt="Earth view from space">
+      <figure class="earth-hero">
+        <div class="earth-hero-link">
           <img src="Earth.png" alt="Earth view from space" loading="eager">
-        </a>
+        </div>
       </figure>
 <p class="intro earth-overlap">🌏 Known for stakeholder alignment and clear communication, I enjoy bridging the gap between engineering teams and business leaders across diverse, cross-functional environments. As a true cultural chameleon, I’ve collaborated seamlessly with global teams, startups, stakeholders, networks, and even small businesses—bringing an adaptable, open-minded approach that makes it effortless to work across different nationalities, backgrounds, and working styles. Always curious and committed to continuous growth, I value sustainable high performance, mutual respect, and building data solutions that make an everyday difference.</p>
     </div>
