@@ -4,7 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kean Garcia | Data &amp; Analytics Engineer</title>
-<script>try{var d=document.documentElement,t=localStorage.getItem("theme");if(t)d.dataset.theme=t;var w=sessionStorage.getItem("warp");if(w){d.dataset.warp=w.split("|")[0];d.classList.add("arriving");setTimeout(function(){d.classList.remove("arriving")},2500)}}catch(e){}</script>
+<script>
+  try {
+    var d = document.documentElement;
+    var t = localStorage.getItem("theme");
+    if (t) d.dataset.theme = t;
+    var w = sessionStorage.getItem("warp");
+    if (w) {
+      d.dataset.warp = w.split("|")[0];
+      d.classList.add("arriving");
+      setTimeout(function () { d.classList.remove("arriving"); }, 2500);
+    }
+  } catch (e) {}
+</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,20 +52,182 @@
   .job li { margin-bottom: 0.4rem; }
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
   .skills .card h3 { margin-bottom: 0.8rem; }
+
+  /* Data Governance & Quality Interactive Doughnut Styles */
   .dq-lead { max-width: 62rem; margin-bottom: 1.5rem; font-size: 0.98rem; line-height: 1.7; color: var(--muted); }
-  .dq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
-  .dq-card { display: flex; flex-direction: column; justify-content: space-between; padding: 1.3rem 1.35rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card); transition: border-color 0.2s, transform 0.2s; }
-  .dq-card:hover { border-color: var(--green); transform: translateY(-2px); }
-  .dq-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.55rem; }
-  .dq-head h3 { margin: 0; font: 500 1.05rem var(--mono); color: var(--fg); }
-  .dq-idx { padding: 0.16rem 0.5rem; border: 1px solid color-mix(in srgb, var(--green) 38%, var(--line)); border-radius: 999px; background: color-mix(in srgb, var(--green) 12%, transparent); font: 500 0.7rem var(--mono); color: var(--green); }
-  .dq-def { font-size: 0.9rem; line-height: 1.55; color: var(--muted); }
-  .dq-proof { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px dashed var(--line); font-size: 0.84rem; line-height: 1.5; color: var(--fg); }
-  .dq-proof b { display: block; margin-bottom: 0.2rem; font: 500 0.72rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); }
-  .dq-habits { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
-  .dq-habit { padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--bg) 45%, var(--card)); }
-  .dq-habit h4 { margin-bottom: 0.35rem; font: 500 0.92rem var(--mono); color: var(--fg); }
-  .dq-habit p { font-size: 0.86rem; line-height: 1.55; color: var(--muted); }
+  .dq-interactive {
+    display: grid;
+    grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: center;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--card) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+  }
+  @media (max-width: 860px) {
+    .dq-interactive { grid-template-columns: 1fr; padding: 1.2rem; }
+  }
+  .dq-chart-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+  }
+  .dq-svg {
+    width: 100%;
+    max-width: 310px;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.28));
+  }
+  .dq-slice {
+    cursor: pointer;
+    outline: none;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.22s ease, opacity 0.22s ease, filter 0.22s ease;
+  }
+  .dq-slice:hover,
+  .dq-slice:focus-visible,
+  .dq-slice.is-active {
+    transform: scale(1.045);
+    filter: brightness(1.1);
+  }
+  .dq-center-title {
+    font: 500 0.95rem var(--mono);
+    fill: var(--fg);
+  }
+  .dq-center-sub {
+    font: 400 0.72rem var(--mono);
+    fill: var(--muted);
+  }
+  .dq-caption-hint {
+    margin-top: 0.6rem;
+    font: 400 0.74rem var(--mono);
+    color: var(--muted);
+    text-align: center;
+  }
+  .dq-detail-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .dq-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .dq-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg) 45%, var(--card));
+    color: var(--muted);
+    font: 400 0.78rem var(--mono);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.2s;
+  }
+  .dq-tab:hover,
+  .dq-tab:focus-visible {
+    color: var(--fg);
+    border-color: var(--slice-color, var(--green));
+    transform: translateY(-1px);
+  }
+  .dq-tab.is-active {
+    color: var(--fg);
+    border-color: var(--slice-color, var(--green));
+    background: color-mix(in srgb, var(--slice-color, var(--green)) 16%, var(--card));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--slice-color, var(--green)) 28%, transparent);
+  }
+  .dq-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--slice-color, var(--green));
+    flex: none;
+  }
+  .dq-inspector {
+    padding: 1.25rem 1.35rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--bg) 42%, var(--card));
+    transition: border-color 0.25s ease;
+  }
+  .dq-inspector-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.55rem;
+  }
+  .dq-inspector-top h3 {
+    margin: 0;
+    font: 500 1.2rem var(--mono);
+    color: var(--fg);
+  }
+  .dq-badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font: 500 0.72rem var(--mono);
+    color: var(--fg);
+    background: var(--card);
+    white-space: nowrap;
+  }
+  .dq-def {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .dq-proof {
+    margin-top: 0.95rem;
+    padding-top: 0.8rem;
+    border-top: 1px dashed var(--line);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--fg);
+  }
+  .dq-proof b {
+    display: block;
+    margin-bottom: 0.25rem;
+    font: 500 0.72rem var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  .dq-habits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  .dq-habit {
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--bg) 45%, var(--card));
+  }
+  .dq-habit h4 {
+    margin-bottom: 0.35rem;
+    font: 500 0.92rem var(--mono);
+    color: var(--fg);
+  }
+  .dq-habit p {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
   .plain { padding-left: 1.1rem; list-style: disc; color: var(--muted); }
   .plain li { margin-bottom: 0.45rem; }
   .plain b { font-weight: 500; color: var(--fg); }
@@ -102,7 +276,7 @@
   .lb-fb { max-width: 30rem; text-align: center; color: #fff; font: 400 0.95rem / 1.6 var(--mono); }
   .lb-fb a { color: #fff; }
   @keyframes lbin { from { opacity: 0; } to { opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) { .lb { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .lb, .dq-slice, .dq-tab { animation: none; transition: none; } }
   @media (max-width: 480px) { .cred { flex-direction: column; align-items: flex-start; } }
   #about { padding-top: 6.25rem; }
   .about-top { display: grid; grid-template-columns: minmax(290px, 390px) minmax(0, auto); justify-content: center; gap: clamp(2rem, 4.5vw, 4rem); align-items: center; max-width: 68rem; margin: 0 auto 2.4rem; }
@@ -283,7 +457,7 @@
           <img src="Earth.png" alt="Earth view from space" loading="eager">
         </div>
       </figure>
-<p class="intro earth-overlap">🌏 Known for stakeholder alignment and clear communication, I enjoy bridging the gap between engineering teams and business leaders across diverse, cross-functional environments. As a true cultural chameleon, I’ve collaborated seamlessly with global teams, startups, stakeholders, networks, and even small businesses—bringing an adaptable, open-minded approach that makes it effortless to work across different nationalities, backgrounds, and working styles. Always curious and committed to continuous growth, I value sustainable high performance, mutual respect, and building data solutions that make an everyday difference.</p>
+      <p class="intro earth-overlap">🌏 Known for stakeholder alignment and clear communication, I enjoy bridging the gap between engineering teams and business leaders across diverse, cross-functional environments. As a true cultural chameleon, I’ve collaborated seamlessly with global teams, startups, stakeholders, networks, and even small businesses—bringing an adaptable, open-minded approach that makes it effortless to work across different nationalities, backgrounds, and working styles. Always curious and committed to continuous growth, I value sustainable high performance, mutual respect, and building data solutions that make an everyday difference.</p>
     </div>
   </section>
 
@@ -482,44 +656,35 @@
   <section id="governance">
     <div class="wrap">
       <h2>Data governance &amp; quality</h2>
-      <p class="dq-lead">At Data Analytics Ventures, Inc. (DAVI), keeping data trustworthy across 15+ production Azure Databricks pipelines and 2M+ daily transactions meant pairing proactive governance—access controls, operational runbooks, and storage lifecycle hygiene—with automated quality checks across five core criteria.</p>
-      <div class="dq-grid">
-        <article class="dq-card">
-          <div>
-            <div class="dq-head"><h3>Completeness</h3><span class="dq-idx">01</span></div>
-            <p class="dq-def">Required fields, records, and target segments are present with no unexpected nulls or missing drops.</p>
+      <p class="dq-lead">At Data Analytics Ventures, Inc. (DAVI), keeping data trustworthy across 15+ production Azure Databricks pipelines and 2M+ daily transactions meant pairing proactive governance—access controls, operational runbooks, and storage lifecycle hygiene—with automated quality checks across five equal criteria. Hover or select any slice or criterion below to inspect its definition and real-world application.</p>
+
+      <div class="dq-interactive">
+        <div class="dq-chart-box">
+          <svg id="dq-doughnut" class="dq-svg" viewBox="0 0 280 280" role="img" aria-label="Doughnut chart of five equal data quality criteria: Completeness, Accuracy, Validity, Consistency, and Timeliness">
+            <g id="dq-slices"></g>
+            <circle cx="140" cy="140" r="74" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"></circle>
+            <text id="dq-center-title" x="140" y="135" text-anchor="middle" class="dq-center-title">Completeness</text>
+            <text id="dq-center-sub" x="140" y="155" text-anchor="middle" class="dq-center-sub">20% · 01 / 05</text>
+          </svg>
+          <p class="dq-caption-hint" id="dq-hint">Hover or click a slice to view its description</p>
+        </div>
+
+        <div class="dq-detail-panel">
+          <div class="dq-tabs" id="dq-tabs" role="tablist" aria-label="Data quality criteria"></div>
+          <div class="dq-inspector" id="dq-inspector" aria-live="polite">
+            <div class="dq-inspector-top">
+              <h3 id="dq-title">Completeness</h3>
+              <span class="dq-badge" id="dq-share">Equal Weight · 20% (72°)</span>
+            </div>
+            <p class="dq-def" id="dq-def">Required fields, records, and target segments are present with no unexpected nulls or missing drops.</p>
+            <div class="dq-proof">
+              <b>In practice at DAVI</b>
+              <span id="dq-proof">Verified member fields and audience attributes when generating Go Rewards Birthday Treats segments from Braze into Databricks and downstream campaign outputs.</span>
+            </div>
           </div>
-          <div class="dq-proof"><b>In practice at DAVI</b>Verified member fields and audience attributes when generating Go Rewards Birthday Treats segments from Braze into Databricks and downstream campaign outputs.</div>
-        </article>
-        <article class="dq-card">
-          <div>
-            <div class="dq-head"><h3>Accuracy</h3><span class="dq-idx">02</span></div>
-            <p class="dq-def">Recorded values reflect real-world business activity and expected operational behavior.</p>
-          </div>
-          <div class="dq-proof"><b>In practice at DAVI</b>Built the Daily Transaction Variance Alert System with Databricks and Azure Logic Apps to catch unexpected drops or spikes and help Finance spot missing business unit records early.</div>
-        </article>
-        <article class="dq-card">
-          <div>
-            <div class="dq-head"><h3>Validity</h3><span class="dq-idx">03</span></div>
-            <p class="dq-def">Data conforms to expected types, formats, ranges, and transformation rules.</p>
-          </div>
-          <div class="dq-proof"><b>In practice at DAVI</b>Enforced clean schema handling, cleansing, and transformation logic across 15+ production ETL pipelines built with Python, SQL, PySpark, and Delta Lake.</div>
-        </article>
-        <article class="dq-card">
-          <div>
-            <div class="dq-head"><h3>Consistency</h3><span class="dq-idx">04</span></div>
-            <p class="dq-def">Metrics, keys, and attributes stay aligned across tables, pipelines, and reporting layers.</p>
-          </div>
-          <div class="dq-proof"><b>In practice at DAVI</b>Kept promo points and earn-rate metrics consistent across Databricks transformations, Tableau, and dashboards supporting RRHI and partners such as P&amp;G and Unilever.</div>
-        </article>
-        <article class="dq-card">
-          <div>
-            <div class="dq-head"><h3>Timeliness</h3><span class="dq-idx">05</span></div>
-            <p class="dq-def">Datasets arrive, process, and refresh on schedule to support timely decisions.</p>
-          </div>
-          <div class="dq-proof"><b>In practice at DAVI</b>Scheduled automated daily variance alerts and monthly Databricks table cleanup workflows so teams acted on current data and maintained workspace hygiene.</div>
-        </article>
+        </div>
       </div>
+
       <div class="dq-habits">
         <div class="dq-habit">
           <h4>Automated anomaly detection</h4>
@@ -543,8 +708,6 @@
       <h3 class="dojo-h">SQL optimization knowledge sharing</h3>
       <p class="intro">Co-hosted a company-wide DOJO session at Data Analytics Ventures: a knowledge-sharing session for my co-workers on SQL query optimization and analytical best practices, aimed at cross-functional business and technical teams.</p>
       <ul class="tags"><li>SQL</li><li>Query optimization</li><li>Knowledge sharing</li></ul>
-      <!-- To add a photo, replace a placeholder with:
-           <figure class="photo"><a class="view-photo" href="dojo-session/dojo-1.jpg" data-file="dojo-session/dojo-1.jpg" data-exact="1" data-alt="Describe the photo"><img src="dojo-session/dojo-1.jpg" alt="Describe the photo" loading="lazy"></a></figure> -->
       <div class="photos">
         <figure class="photo"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.2"/><path d="M8.5 7l1.2-2h4.6l1.2 2"/></svg></div></figure>
         <figure class="photo"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.2"/><path d="M8.5 7l1.2-2h4.6l1.2 2"/></svg></div></figure>
@@ -675,8 +838,6 @@
   <section id="awards">
     <div class="wrap">
       <h2>Awards</h2>
-      <!-- To add a photo, replace the placeholder with:
-           <a class="view-photo" href="awards/fashion-icon.jpg" data-file="awards/fashion-icon.jpg" data-exact="1" data-alt="Describe the photo"><img src="awards/fashion-icon.jpg" alt="Describe the photo" loading="lazy"></a> -->
       <div class="awards">
         <article class="award">
           <div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5v1a3 3 0 003 3M16 6h3v1a3 3 0 01-3 3M12 13v4M8.5 20h7M10 17h4"/></svg></div>
@@ -821,6 +982,194 @@
         }, 450);
       }, 5000);
     }
+
+    // Interactive 5-slice equal (20% each) Data Quality Doughnut Chart
+    (() => {
+      const criteria = [
+        {
+          id: "completeness",
+          index: "01",
+          title: "Completeness",
+          color: "#22c55e",
+          definition: "Required fields, records, and target segments are present with no unexpected nulls or missing drops.",
+          proof: "Verified member fields and audience attributes when generating Go Rewards Birthday Treats segments from Braze into Databricks and downstream campaign outputs."
+        },
+        {
+          id: "accuracy",
+          index: "02",
+          title: "Accuracy",
+          color: "#38bdf8",
+          definition: "Recorded values reflect real-world business activity and expected operational behavior.",
+          proof: "Built the Daily Transaction Variance Alert System with Databricks and Azure Logic Apps to catch unexpected drops or spikes and help Finance spot missing business unit records early."
+        },
+        {
+          id: "validity",
+          index: "03",
+          title: "Validity",
+          color: "#f59e0b",
+          definition: "Data conforms to expected types, formats, ranges, and transformation rules.",
+          proof: "Enforced clean schema handling, cleansing, and transformation logic across 15+ production ETL pipelines built with Python, SQL, PySpark, and Delta Lake."
+        },
+        {
+          id: "consistency",
+          index: "04",
+          title: "Consistency",
+          color: "#a78bfa",
+          definition: "Metrics, keys, and attributes stay aligned across tables, pipelines, and reporting layers.",
+          proof: "Kept promo points and earn-rate metrics consistent across Databricks transformations, Tableau, and dashboards supporting RRHI and partners such as P&G and Unilever."
+        },
+        {
+          id: "timeliness",
+          index: "05",
+          title: "Timeliness",
+          color: "#fb7185",
+          definition: "Datasets arrive, process, and refresh on schedule to support timely decisions.",
+          proof: "Scheduled automated daily variance alerts and monthly Databricks table cleanup workflows so teams acted on current data and maintained workspace hygiene."
+        }
+      ];
+
+      const slicesGroup = document.getElementById("dq-slices");
+      const tabsContainer = document.getElementById("dq-tabs");
+      const inspector = document.getElementById("dq-inspector");
+      const titleEl = document.getElementById("dq-title");
+      const badgeEl = document.getElementById("dq-share");
+      const defEl = document.getElementById("dq-def");
+      const proofEl = document.getElementById("dq-proof");
+      const centerTitleEl = document.getElementById("dq-center-title");
+      const centerSubEl = document.getElementById("dq-center-sub");
+      const hintEl = document.getElementById("dq-hint");
+
+      if (!slicesGroup || !tabsContainer) return;
+
+      const cx = 140;
+      const cy = 140;
+      const outerR = 116;
+      const innerR = 74;
+      const total = criteria.length;
+      const sliceAngle = 360 / total; // Equal 72° slices (20% each)
+      const gapDeg = 2.2;
+
+      function polarToCartesian(r, angleDeg) {
+        const rad = ((angleDeg - 90) * Math.PI) / 180;
+        return {
+          x: cx + r * Math.cos(rad),
+          y: cy + r * Math.sin(rad)
+        };
+      }
+
+      function createAnnularSectorPath(startDeg, endDeg, rOut, rIn) {
+        const p1 = polarToCartesian(rOut, startDeg);
+        const p2 = polarToCartesian(rOut, endDeg);
+        const p3 = polarToCartesian(rIn, endDeg);
+        const p4 = polarToCartesian(rIn, startDeg);
+        const largeArc = endDeg - startDeg > 180 ? 1 : 0;
+
+        return [
+          `M ${p1.x.toFixed(3)} ${p1.y.toFixed(3)}`,
+          `A ${rOut} ${rOut} 0 ${largeArc} 1 ${p2.x.toFixed(3)} ${p2.y.toFixed(3)}`,
+          `L ${p3.x.toFixed(3)} ${p3.y.toFixed(3)}`,
+          `A ${rIn} ${rIn} 0 ${largeArc} 0 ${p4.x.toFixed(3)} ${p4.y.toFixed(3)}`,
+          "Z"
+        ].join(" ");
+      }
+
+      let activeIndex = 0;
+      const sliceEls = [];
+      const tabEls = [];
+
+      function setActive(idx, fromHover = false) {
+        activeIndex = idx;
+        const item = criteria[idx];
+
+        sliceEls.forEach((el, i) => {
+          const isAct = i === idx;
+          el.classList.toggle("is-active", isAct);
+          el.setAttribute("aria-pressed", String(isAct));
+        });
+
+        tabEls.forEach((btn, i) => {
+          const isAct = i === idx;
+          btn.classList.toggle("is-active", isAct);
+          btn.setAttribute("aria-selected", String(isAct));
+        });
+
+        titleEl.textContent = item.title;
+        badgeEl.textContent = `Equal Weight · 20% (${sliceAngle}°)`;
+        badgeEl.style.borderColor = item.color;
+        defEl.textContent = item.definition;
+        proofEl.textContent = item.proof;
+        inspector.style.borderColor = item.color;
+
+        centerTitleEl.textContent = item.title;
+        centerSubEl.textContent = `20% · ${item.index} / 05`;
+        centerSubEl.style.fill = item.color;
+
+        if (hintEl) {
+          hintEl.textContent = fromHover
+            ? `Inspecting ${item.title} (20% equal slice)`
+            : "Hover or click a slice to view its description";
+        }
+      }
+
+      criteria.forEach((item, idx) => {
+        const startDeg = idx * sliceAngle + gapDeg / 2;
+        const endDeg = (idx + 1) * sliceAngle - gapDeg / 2;
+        const midDeg = idx * sliceAngle + sliceAngle / 2;
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", createAnnularSectorPath(startDeg, endDeg, outerR, innerR));
+        path.setAttribute("fill", item.color);
+        path.setAttribute("class", "dq-slice");
+        path.setAttribute("role", "button");
+        path.setAttribute("tabindex", "0");
+        path.setAttribute("aria-label", `${item.title}: 20% equal weight. ${item.definition}`);
+        path.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
+
+        const labelPos = polarToCartesian((outerR + innerR) / 2, midDeg);
+        const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        label.setAttribute("x", labelPos.x.toFixed(1));
+        label.setAttribute("y", labelPos.y.toFixed(1));
+        label.setAttribute("text-anchor", "middle");
+        label.setAttribute("dominant-baseline", "central");
+        label.setAttribute("fill", "#071019");
+        label.setAttribute("font-family", "var(--mono)");
+        label.setAttribute("font-size", "10.5");
+        label.setAttribute("font-weight", "800");
+        label.setAttribute("pointer-events", "none");
+        label.textContent = "20%";
+
+        path.addEventListener("mouseenter", () => setActive(idx, true));
+        path.addEventListener("focus", () => setActive(idx, true));
+        path.addEventListener("click", () => setActive(idx, false));
+        path.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setActive(idx, false);
+          }
+        });
+
+        slicesGroup.appendChild(path);
+        slicesGroup.appendChild(label);
+        sliceEls.push(path);
+
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.role = "tab";
+        tab.className = "dq-tab";
+        tab.style.setProperty("--slice-color", item.color);
+        tab.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+        tab.innerHTML = `<span class="dq-dot" aria-hidden="true"></span><span>${item.title}</span>`;
+
+        tab.addEventListener("mouseenter", () => setActive(idx, true));
+        tab.addEventListener("focus", () => setActive(idx, true));
+        tab.addEventListener("click", () => setActive(idx, false));
+
+        tabsContainer.appendChild(tab);
+        tabEls.push(tab);
+      });
+
+      setActive(activeIndex, false);
+    })();
   })();
 </script>
 </body>
