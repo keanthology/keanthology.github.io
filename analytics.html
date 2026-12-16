@@ -41,10 +41,9 @@
     .job-rail { grid-column: 1; grid-row: 1 / span 2; }
     .job-body { grid-column: 2; padding-left: 0.2rem; }
   }
-  .partner-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.65rem; }
-  .partner-logo-item { display: inline-flex; align-items: center; justify-content: center; height: 2.1rem; padding: 0.25rem 0.55rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); transition: transform 0.2s, border-color 0.2s; }
-  .partner-logo-item:hover { border-color: var(--green); transform: translateY(-1px); }
-  .partner-logo-item img { height: 100%; width: auto; max-width: 5.5rem; object-fit: contain; display: block; }
+  .partner-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.05rem; margin-top: 0.75rem; max-width: 56rem; }
+  .partner-logos img { height: 2.75rem; width: auto; max-width: 7.5rem; object-fit: contain; display: block; border-radius: 6px; transition: transform 0.2s; }
+  .partner-logos img:hover { transform: translateY(-2px); }
   .job ul { padding-left: 1.1rem; list-style: disc; color: var(--muted); }
   .job li { margin-bottom: 0.4rem; }
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
@@ -414,19 +413,19 @@
           <ul>
             <li>Supported, maintained, &amp; optimized 15+ production ETL pipelines in Azure Databricks processing 2M+ daily Go Rewards transactions, 9M+ loyalty members, and 10+ TB of data across retail, banking, airline, and 11+ partner ecosystems (Robinsons Retail, GoTyme Bank, Cebu Pacific Air) using PySpark, SQL, and Delta Lake.
               <div class="partner-logos" aria-label="Go Rewards partner ecosystem logos">
-                <span class="partner-logo-item" title="Cebu Pacific"><img src="analytics-pics/CEB.png" alt="Cebu Pacific logo" loading="lazy"></span>
-                <span class="partner-logo-item" title="Daiso Japan"><img src="analytics-pics/DJ.jpg" alt="Daiso Japan logo" loading="lazy"></span>
-                <span class="partner-logo-item" title="GoTyme Bank"><img src="analytics-pics/GT.jpg" alt="GoTyme Bank logo" loading="lazy"></span>
-                <span class="partner-logo-item" title="Handyman"><img src="analytics-pics/HM.jpg" alt="Handyman logo" loading="lazy"></span>
-                <span class="partner-logo-item" title="Pet Lovers Centre"><img src="analytics-pics/PLC.png" alt="Pet Lovers Centre logo" loading="lazy"></span>
-                <span class="partner-logo-item" title="Robinsons Appliances"><img src="analytics-pics/RA.jpg" alt="Robinsons Appliances logo" loading="lazy"></span>
-                <span class="partner-logo-item" title="Robinsons Department Store"><img src="analytics-pics/RDS.jpg" alt="Robinsons Department Store logo" loading="lazy"></span>
-                <span class="partner-logo-item" title="Robinsons Retail Holdings, Inc."><img src="analytics-pics/RRHI.jpg" alt="Robinsons Retail Holdings, Inc. logo" loading="lazy"></span>
-                <span class="partner-logo-item" title="Robinsons Supermarket"><img src="analytics-pics/RSC.jpg" alt="Robinsons Supermarket logo" loading="lazy"></span>
-                <span class="partner-logo-item" title="Sole Academy"><img src="analytics-pics/SA.jpg" alt="Sole Academy logo" loading="lazy"></span>
-                <span class="partner-logo-item" title="Southstar Drug"><img src="analytics-pics/SSD.jpg" alt="Southstar Drug logo" loading="lazy"></span>
-                <span class="partner-logo-item" title="Toys&quot;R&quot;Us"><img src="analytics-pics/TRU.png" alt="Toys&quot;R&quot;Us logo" loading="lazy"></span>
-                <span class="partner-logo-item" title="True Value"><img src="analytics-pics/TV.png" alt="True Value logo" loading="lazy"></span>
+                <img src="analytics-pics/CEB.png" alt="Cebu Pacific logo" title="Cebu Pacific" loading="lazy">
+                <img src="analytics-pics/DJ.jpg" alt="Daiso Japan logo" title="Daiso Japan" loading="lazy">
+                <img src="analytics-pics/GT.jpg" alt="GoTyme Bank logo" title="GoTyme Bank" loading="lazy">
+                <img src="analytics-pics/HM.jpg" alt="Handyman logo" title="Handyman" loading="lazy">
+                <img src="analytics-pics/PLC.png" alt="Pet Lovers Centre logo" title="Pet Lovers Centre" loading="lazy">
+                <img src="analytics-pics/RA.jpg" alt="Robinsons Appliances logo" title="Robinsons Appliances" loading="lazy">
+                <img src="analytics-pics/RDS.jpg" alt="Robinsons Department Store logo" title="Robinsons Department Store" loading="lazy">
+                <img src="analytics-pics/RRHI.jpg" alt="Robinsons Retail Holdings, Inc. logo" title="Robinsons Retail Holdings, Inc." loading="lazy">
+                <img src="analytics-pics/RSC.jpg" alt="Robinsons Supermarket logo" title="Robinsons Supermarket" loading="lazy">
+                <img src="analytics-pics/SA.jpg" alt="Sole Academy logo" title="Sole Academy" loading="lazy">
+                <img src="analytics-pics/SSD.jpg" alt="Southstar Drug logo" title="Southstar Drug" loading="lazy">
+                <img src="analytics-pics/TRU.png" alt="Toys&quot;R&quot;Us logo" title="Toys&quot;R&quot;Us" loading="lazy">
+                <img src="analytics-pics/TV.png" alt="True Value logo" title="True Value" loading="lazy">
               </div>
             </li>
             <li>Engineered automated workflow integrations using Azure Logic Apps to push daily and weekly reporting insights directly to stakeholders via Microsoft Teams and Outlook.</li>
