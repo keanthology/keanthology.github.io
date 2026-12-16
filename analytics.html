@@ -44,7 +44,7 @@
   .dq-stage { display: grid; grid-template-columns: minmax(270px, 370px) minmax(0, 1fr); gap: 1.75rem; align-items: center; padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
   @media (max-width: 820px) { .dq-stage { grid-template-columns: 1fr; padding: 1.15rem; } }
   .dq-chart-wrap { position: relative; display: grid; place-items: center; max-width: 330px; width: 100%; margin: 0 auto; aspect-ratio: 1 / 1; }
-  .dq-donut { width: 100%; height: 100%; overflow: visible; }
+  .dq-donut { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .dq-seg { cursor: pointer; stroke: var(--card); stroke-width: 2.5; transition: transform 0.22s ease, filter 0.22s ease, opacity 0.22s ease; transform-origin: 110px 110px; outline: none; }
   .dq-seg:hover, .dq-seg.is-active { transform: scale(1.035); filter: brightness(1.08); }
   .dq-stage.has-hover .dq-seg:not(:hover):not(.is-active) { opacity: 0.52; }
@@ -496,13 +496,13 @@
   <section id="governance">
     <div class="wrap">
       <h2>Data Governance &amp; Quality</h2>
-      <p class="dq-lead">I Treat Data Governance And Data Quality As Core Parts Of My Scope Across Every Pipeline, Dataset, And Dashboard I Build. Rather Than Treating One Criterion As Secondary, All Five Criteria Carry Equal Weight In How I Design, Validate, And Maintain Reliable Data Systems—Hover Or Select Any Slice To Inspect Each Criterion.</p>
+      <p class="dq-lead">I Treat Data Governance And Data Quality As Core Parts Of My Scope Across Every Pipeline, Dataset, And Dashboard I Build. Rather Than Treating Any Dimension As Secondary, All Six Criteria Carry Equal Weight In How I Design, Validate, And Maintain Reliable Data Systems—Hover Or Select Any Slice To Inspect Each Criterion.</p>
       <div class="dq-stage" id="dq-stage">
         <div class="dq-chart-wrap">
-          <svg class="dq-donut" id="dq-donut" viewBox="0 0 220 220" role="img" aria-label="Equal-Weight Doughnut Chart Of Five Data Quality Criteria"></svg>
+          <svg class="dq-donut" id="dq-donut" viewBox="0 0 220 220" role="img" aria-label="Equal-Weight Doughnut Chart Of Six Data Quality Criteria"></svg>
           <div class="dq-center">
-            <span class="dq-center-kicker" id="dq-center-kicker">5 Criteria</span>
-            <span class="dq-center-title" id="dq-center-title">20% Each</span>
+            <span class="dq-center-kicker" id="dq-center-kicker">6 Criteria</span>
+            <span class="dq-center-title" id="dq-center-title">16.7% Each</span>
             <span class="dq-center-sub" id="dq-center-sub">Equal Scope</span>
           </div>
         </div>
@@ -511,7 +511,7 @@
           <div class="dq-detail" id="dq-detail">
             <div class="dq-detail-top">
               <h3 id="dq-detail-title">Completeness</h3>
-              <span class="dq-share" id="dq-detail-share">01 / 05 · 20% Equal Slice</span>
+              <span class="dq-share" id="dq-detail-share">01 / 06 · 16.7% Equal Slice</span>
             </div>
             <p class="dq-desc" id="dq-detail-desc"></p>
             <div class="dq-example" id="dq-detail-example"></div>
@@ -851,6 +851,13 @@
       },
       {
         code: "05",
+        name: "Uniqueness",
+        color: "#F472B6",
+        desc: "I Ensure Entity Records, Primary Keys, And Event Logs Are Free From Unintended Duplicates Or Double-Counted Transactions.",
+        scope: "I Implement Deduplication Logic, Surrogate Key Checks, And Primary Key Constraints So Downstream Aggregations Never Inflate Metrics."
+      },
+      {
+        code: "06",
         name: "Timeliness",
         color: "#A78BFA",
         desc: "I Design Schedules And Refresh Cadences So Datasets Arrive And Update When Teams Actually Need Them For Action.",
@@ -887,14 +894,14 @@
       function renderDetail(idx) {
         const item = dqCriteria[idx];
         dTitle.textContent = item.name;
-        dShare.textContent = item.code + " / 0" + n + " · 20% Equal Slice";
+        dShare.textContent = item.code + " / 0" + n + " · 16.7% Equal Slice";
         dDesc.textContent = item.desc;
         dExample.innerHTML = "<b>How It Fits My Scope</b>" + item.scope;
         dqDetail.style.setProperty("--active-c", item.color);
 
         cKicker.textContent = item.code + " / 0" + n;
         cTitle.textContent = item.name;
-        cSub.textContent = "20% Equal Slice";
+        cSub.textContent = "16.7% Equal Slice";
 
         segEls.forEach((el, i) => el.classList.toggle("is-active", i === idx));
         pillEls.forEach((el, i) => {
@@ -933,7 +940,7 @@
         path.setAttribute("class", "dq-seg");
         path.setAttribute("tabindex", "0");
         path.setAttribute("role", "button");
-        path.setAttribute("aria-label", `${item.name} (20% Equal Weight): ${item.desc}`);
+        path.setAttribute("aria-label", `${item.name} (Equal Weight): ${item.desc}`);
 
         path.addEventListener("pointerenter", () => setFocus(i, true));
         path.addEventListener("focus", () => setFocus(i, true));
@@ -981,8 +988,8 @@
 
       dqStage.addEventListener("pointerleave", () => {
         dqStage.classList.remove("has-hover");
-        cKicker.textContent = "5 Criteria";
-        cTitle.textContent = "20% Each";
+        cKicker.textContent = "6 Criteria";
+        cTitle.textContent = "16.7% Each";
         cSub.textContent = "Equal Scope";
       });
 
