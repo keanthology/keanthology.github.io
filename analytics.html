@@ -142,6 +142,15 @@
   .job .jnote { color: var(--muted); max-width: 46rem; }
   .inl { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--green); }
   .dojo-h { margin-bottom: 0.8rem; font: 500 1.15rem var(--mono); }
+  .job-dojo { margin-top: 1.35rem; padding: 1.15rem 1.25rem; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--bg) 42%, var(--card)); }
+  .job-dojo-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 1rem; margin-bottom: 0.5rem; }
+  .job-dojo-head h4 { font: 500 0.96rem var(--mono); color: var(--fg); }
+  .job-dojo-kicker { font: 500 0.72rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); }
+  .job-dojo p { font-size: 0.9rem; line-height: 1.6; color: var(--muted); }
+  .job-dojo .tags { margin-top: 0.75rem; }
+  .job-dojo .photos { margin-top: 1rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+  .job-dojo .photo img { border-radius: 11px; border: 1px solid var(--line); transition: border-color 0.2s, transform 0.2s; }
+  .job-dojo .photo img:hover { border-color: var(--green); transform: translateY(-2px); }
   .photos, .awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.6rem; }
   .awards { margin-top: 0; }
   .photo { margin: 0; }
@@ -405,7 +414,7 @@
             <li>Extracted targeted transaction and loyalty member datasets to support Marketing campaign execution and enable rigorous data validation for stakeholder operations.</li>
             <li>Infrastructure Cost Monitoring: Monitored daily Azure VM, storage, and Databricks DBU consumption, delivering monthly expense summary reports to Finance and BI leadership.</li>
             <li>Access Control &amp; Security: Administered Databricks access controls and user permissions to maintain workspace security and protect sensitive data assets.</li>
-            <li>Knowledge Sharing &amp; Enablement: Served as the Data Engineering co-host for company-wide <a class="inl" href="#dojo">Learning sessions</a>, educating cross-functional teams on SQL query optimization and best practices.</li>
+            <li>Knowledge Sharing &amp; Enablement: Served as the Data Engineering co-host for company-wide <a class="inl" href="#job-dojo">Learning sessions</a>, educating cross-functional teams on SQL query optimization and best practices.</li>
           </ul>
           <p class="ach">Key Projects</p>
           <ul>
@@ -420,6 +429,19 @@
             <li>DAVI Best Dressed Award 2025</li>
             <li>DAVI Social Butterfly 2025</li>
           </ul>
+          <div class="job-dojo" id="job-dojo">
+            <div class="job-dojo-head">
+              <h4>SQL optimization knowledge sharing</h4>
+              <span class="job-dojo-kicker">DOJO Session</span>
+            </div>
+            <p>Co-hosted a company-wide DOJO session at Data Analytics Ventures: a knowledge-sharing session for my co-workers on SQL query optimization and analytical best practices, aimed at cross-functional business and technical teams.</p>
+            <ul class="tags"><li>SQL</li><li>Query optimization</li><li>Knowledge sharing</li></ul>
+            <div class="photos">
+              <figure class="photo"><a class="view-photo" href="analytics-pics/Dojo%201.jpg" data-file="analytics-pics/Dojo 1.jpg" data-exact="1" data-alt="Kean Garcia presenting during the SQL optimization DOJO session at Data Analytics Ventures"><img src="analytics-pics/Dojo%201.jpg" alt="Kean Garcia presenting during the SQL optimization DOJO session at Data Analytics Ventures" loading="lazy"></a></figure>
+              <figure class="photo"><a class="view-photo" href="analytics-pics/Dojo%202.jpg" data-file="analytics-pics/Dojo 2.jpg" data-exact="1" data-alt="Group photo with co-workers at the Data Analytics Ventures DOJO session"><img src="analytics-pics/Dojo%202.jpg" alt="Group photo with co-workers at the Data Analytics Ventures DOJO session" loading="lazy"></a></figure>
+              <figure class="photo"><a class="view-photo" href="analytics-pics/Dojo%203.HEIC" data-file="analytics-pics/Dojo 3.HEIC" data-exact="1" data-alt="Kean Garcia speaking during the company-wide DOJO knowledge-sharing session"><img src="analytics-pics/Dojo%203.HEIC" alt="Kean Garcia speaking during the company-wide DOJO knowledge-sharing session" loading="lazy"></a></figure>
+            </div>
+          </div>
         </div>
       </div>
       <div class="job">
@@ -543,22 +565,6 @@
           <h4>Runbooks &amp; Recovery Playbooks</h4>
           <p>I document validation rules, troubleshooting steps, and recovery procedures so pipelines remain maintainable and resilient over time.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="dojo">
-    <div class="wrap">
-      <h2>DOJO session</h2>
-      <h3 class="dojo-h">SQL optimization knowledge sharing</h3>
-      <p class="intro">Co-hosted a company-wide DOJO session at Data Analytics Ventures: a knowledge-sharing session for my co-workers on SQL query optimization and analytical best practices, aimed at cross-functional business and technical teams.</p>
-      <ul class="tags"><li>SQL</li><li>Query optimization</li><li>Knowledge sharing</li></ul>
-      <!-- To add a photo, replace a placeholder with:
-           <figure class="photo"><a class="view-photo" href="dojo-session/dojo-1.jpg" data-file="dojo-session/dojo-1.jpg" data-exact="1" data-alt="Describe the photo"><img src="dojo-session/dojo-1.jpg" alt="Describe the photo" loading="lazy"></a></figure> -->
-      <div class="photos">
-        <figure class="photo"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.2"/><path d="M8.5 7l1.2-2h4.6l1.2 2"/></svg></div></figure>
-        <figure class="photo"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.2"/><path d="M8.5 7l1.2-2h4.6l1.2 2"/></svg></div></figure>
-        <figure class="photo"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.2"/><path d="M8.5 7l1.2-2h4.6l1.2 2"/></svg></div></figure>
       </div>
     </div>
   </section>
