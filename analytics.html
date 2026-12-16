@@ -19,7 +19,11 @@
   .tags li { padding: 0.2rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; font: 400 0.72rem var(--mono); color: var(--muted); }
   .sub { margin: 2.5rem 0 1rem; font: 500 0.95rem var(--mono); color: var(--muted); letter-spacing: 0.04em; }
   .job { position: relative; display: grid; grid-template-columns: minmax(0, 14.5rem) 1.5rem minmax(0, 1fr); align-items: start; column-gap: 0.5rem; padding-bottom: 2.2rem; }
-  .job-date { grid-column: 1; justify-self: end; padding-top: 0.1rem; padding-right: 0.4rem; }
+  .job-date { grid-column: 1; justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 0.85rem; padding-top: 0.1rem; padding-right: 0.4rem; }
+  .job-side-pic { margin: 0; width: 100%; max-width: 13.5rem; padding: 0.45rem; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2); transition: border-color 0.2s, transform 0.2s; }
+  .job-side-pic:hover { border-color: var(--green); transform: translateY(-2px); }
+  .job-side-pic a { display: block; line-height: 0; border-radius: 11px; overflow: hidden; cursor: zoom-in; }
+  .job-side-pic img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; display: block; border-radius: 11px; }
   .date-banner { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.34rem 0.78rem; border: 1px solid color-mix(in srgb, var(--green) 38%, var(--line)); border-radius: 999px; background: linear-gradient(135deg, color-mix(in srgb, var(--green) 14%, var(--card)), var(--card)); font: 500 0.74rem / 1.2 var(--mono); color: var(--fg); white-space: nowrap; box-shadow: 0 0 0 1px color-mix(in srgb, var(--green) 8%, transparent), 0 6px 18px rgba(0, 0, 0, 0.14); transition: border-color 0.2s, transform 0.2s; }
   .date-banner::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); flex: none; }
   .job:hover .date-banner { border-color: var(--green); transform: translateY(-1px); }
@@ -32,7 +36,8 @@
   .job .when { margin: 0.25rem 0 0.9rem; font: 400 0.8rem var(--mono); color: var(--muted); }
   @media (max-width: 720px) {
     .job { grid-template-columns: 1.5rem minmax(0, 1fr); row-gap: 0.45rem; }
-    .job-date { grid-column: 2; justify-self: start; padding-right: 0; padding-top: 0; }
+    .job-date { grid-column: 2; justify-self: start; align-items: flex-start; padding-right: 0; padding-top: 0; }
+    .job-side-pic { max-width: 240px; }
     .job-rail { grid-column: 1; grid-row: 1 / span 2; }
     .job-body { grid-column: 2; padding-left: 0.2rem; }
   }
@@ -382,7 +387,14 @@
         </div>
       </div>
       <div class="job">
-        <div class="job-date"><span class="date-banner">July 2025 – September 2026</span></div>
+        <div class="job-date">
+          <span class="date-banner">July 2025 – September 2026</span>
+          <figure class="job-side-pic">
+            <a class="view-photo" href="analytics-pics/DAVI.jpeg" data-file="analytics-pics/DAVI.jpeg" data-exact="1" data-alt="Kean Garcia at Data Analytics Ventures, Inc. (DAVI) office">
+              <img src="analytics-pics/DAVI.jpeg" alt="Kean Garcia at Data Analytics Ventures, Inc. (DAVI) office" loading="lazy">
+            </a>
+          </figure>
+        </div>
         <div class="job-rail"><span class="job-dot" aria-hidden="true"></span></div>
         <div class="job-body">
           <h3>Junior Data Engineer</h3>
