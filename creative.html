@@ -208,6 +208,15 @@
     width: 190px;
     max-width: 100%;
   }
+  .shorts-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.1rem;
+    align-items: start;
+  }
+  .shorts-grid .video-card[data-ratio="9x16"] { width: 100%; }
+  @media (max-width: 900px) { .shorts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .shorts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .video-poster {
     position: relative;
     display: block;
@@ -227,7 +236,7 @@
     aspect-ratio: 9 / 16;
   }
   @media (max-width: 480px) {
-    .video-card[data-ratio="9x16"] { width: calc(50% - 0.55rem); }
+    .video-card[data-ratio="9x16"] { width: 100%; }
   }
   .video-poster img,
   .video-card iframe {
@@ -478,7 +487,7 @@
         </div>
         <div class="video-group">
           <h4 class="video-subhead">Food &amp; Product Shorts <span>5</span></h4>
-          <div class="video-grid">
+          <div class="video-grid shorts-grid">
           <article class="video-card" data-embed="https://www.youtube.com/embed/hb83dUY9YSY?autoplay=1" data-ratio="9x16">
             <button type="button" class="video-poster ratio-9x16" aria-label="Play Chi-Ken Ga-Raj Short #1 (Title Pending)">
               <img src="https://i.ytimg.com/vi/hb83dUY9YSY/hqdefault.jpg" alt="Chi-Ken Ga-Raj Short #1 (Title Pending) thumbnail" loading="lazy" decoding="async">
