@@ -41,8 +41,17 @@
     .job-rail { grid-column: 1; grid-row: 1 / span 2; }
     .job-body { grid-column: 2; padding-left: 0.2rem; }
   }
-  .job h3.job-title { display: flex; align-items: center; gap: 0.7rem; }
-  .job-logo { flex: none; height: 2.4rem; width: 2.4rem; object-fit: contain; border-radius: 8px; display: block; }
+  .job-head { display: flex; align-items: stretch; gap: 0.85rem; margin-bottom: 0.9rem; }
+  .job-logo-glass { position: relative; flex: none; align-self: stretch; aspect-ratio: 1 / 1; min-width: 2.6rem; border-radius: 14px; overflow: hidden;
+    background: linear-gradient(135deg, rgba(255,255,255,0.30), rgba(255,255,255,0.06));
+    border: 1px solid rgba(255,255,255,0.35);
+    -webkit-backdrop-filter: blur(10px) saturate(150%); backdrop-filter: blur(10px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -1px 0 rgba(255,255,255,0.10), inset 0 0 12px rgba(255,255,255,0.12), 0 6px 18px rgba(0,0,0,0.28); }
+  .job-logo-glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(160deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 38%); }
+  .job-logo-glass .job-logo { position: absolute; inset: 0.3rem; width: calc(100% - 0.6rem); height: calc(100% - 0.6rem); object-fit: contain; border-radius: 9px; display: block; }
+  html[data-theme="light"] .job-logo-glass { background: linear-gradient(135deg, rgba(255,255,255,0.75), rgba(255,255,255,0.35)); border-color: rgba(0,0,0,0.10); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.12); }
+  .job-head-text { min-width: 0; align-self: center; }
+  .job-head-text .when { margin-bottom: 0; }
   .partner-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.45rem; margin-top: 1rem; max-width: 64rem; }
   .partner-logos img { height: 4.5rem; width: auto; max-width: 11.5rem; object-fit: contain; display: block; border-radius: 8px; transition: transform 0.2s; }
   .partner-logos img:hover { transform: translateY(-2px); }
@@ -410,8 +419,9 @@
         </div>
         <div class="job-rail"><span class="job-dot" aria-hidden="true"></span></div>
         <div class="job-body">
-          <h3 class="job-title"><img class="job-logo" src="analytics-pics/DAVI.png" alt="Data Analytics Ventures, Inc. (DAVI) logo" loading="lazy"><span>Junior Data Engineer</span></h3>
-          <p class="when">Data Analytics Ventures, Inc. | Go Rewards · Full-time · Pasig, National Capital Region, Philippines · Hybrid</p>
+          <div class="job-head"><span class="job-logo-glass"><img class="job-logo" src="analytics-pics/DAVI.png" alt="Data Analytics Ventures, Inc. (DAVI) logo" loading="lazy"></span>
+          <div class="job-head-text"><h3>Junior Data Engineer</h3>
+          <p class="when">Data Analytics Ventures, Inc. | Go Rewards · Full-time · Pasig, National Capital Region, Philippines · Hybrid</p></div></div>
           <ul>
             <li>Supported, maintained, &amp; optimized 15+ production ETL pipelines in Azure Databricks processing 2M+ daily Go Rewards transactions, 9M+ loyalty members, and 10+ TB of data across retail, banking, airline, and 11+ partner ecosystems (Robinsons Retail, GoTyme Bank, Cebu Pacific Air) using PySpark, SQL, and Delta Lake.
               <div class="partner-logos" aria-label="Go Rewards partner ecosystem logos">
@@ -478,8 +488,9 @@
         <div class="job-date"><span class="date-banner">January 2025 – July 2025</span></div>
         <div class="job-rail"><span class="job-dot" aria-hidden="true"></span></div>
         <div class="job-body">
-          <h3 class="job-title"><img class="job-logo" src="analytics-pics/DAVI.png" alt="Data Analytics Ventures, Inc. (DAVI) logo" loading="lazy"><span>Data Engineer Trainee</span></h3>
-          <p class="when">Data Analytics Ventures, Inc. · Mandaluyong, National Capital Region, Philippines</p>
+          <div class="job-head"><span class="job-logo-glass"><img class="job-logo" src="analytics-pics/DAVI.png" alt="Data Analytics Ventures, Inc. (DAVI) logo" loading="lazy"></span>
+          <div class="job-head-text"><h3>Data Engineer Trainee</h3>
+          <p class="when">Data Analytics Ventures, Inc. · Mandaluyong, National Capital Region, Philippines</p></div></div>
           <ul>
             <li>Migrated 15+ Databricks Ingestion Jobs and Workflows from standard to Serverless Clusters, enhancing processing efficiency and optimizing compute resource costs.</li>
             <li>Co-developed and deployed new Databricks jobs and ingestion pipelines alongside senior data engineers, ensuring adherence to production standards.</li>
@@ -494,8 +505,9 @@
         <div class="job-date"><span class="date-banner">January 2024 – June 2024</span></div>
         <div class="job-rail"><span class="job-dot" aria-hidden="true"></span></div>
         <div class="job-body">
-          <h3 class="job-title"><img class="job-logo" src="analytics-pics/ipg.png" alt="IPG Mediabrands logo" loading="lazy"><span>IT Support Intern</span></h3>
-          <p class="when">IPG Mediabrands · Internship · Taguig, National Capital Region, Philippines · Hybrid</p>
+          <div class="job-head"><span class="job-logo-glass"><img class="job-logo" src="analytics-pics/ipg.png" alt="IPG Mediabrands logo" loading="lazy"></span>
+          <div class="job-head-text"><h3>IT Support Intern</h3>
+          <p class="when">IPG Mediabrands · Internship · Taguig, National Capital Region, Philippines · Hybrid</p></div></div>
           <ul>
             <li>Provided first- and second-level IT support to users both onsite and remotely.</li>
             <li>Configured and deployed company laptops for current and newly hired employees via Microsoft Autopilot.</li>
