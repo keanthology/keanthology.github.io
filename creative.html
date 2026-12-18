@@ -258,6 +258,9 @@
   .video-meta { padding: 0.85rem 1rem; }
   .video-meta h4 { margin: 0; font: 500 0.96rem / 1.35 var(--sans); color: var(--fg); }
   .video-meta p { margin: 0.28rem 0 0; font: 400 0.76rem / 1.45 var(--mono); color: var(--muted); }
+  .video-group + .video-group { margin-top: 1.6rem; }
+  .video-subhead { margin: 0 0 0.8rem; display: flex; align-items: center; gap: 0.6rem; font: 500 0.8rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .video-subhead span { padding: 0.05rem 0.5rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.7rem; letter-spacing: 0; }
   .video-more-wrap { margin-top: 1.25rem; display: flex; justify-content: center; }
   .video-more-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 1.3rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg); font: 500 0.82rem var(--mono); letter-spacing: 0.04em; cursor: pointer; transition: border-color 0.2s, transform 0.15s; }
   .video-more-btn:hover { border-color: var(--fg); transform: translateY(-1px); }
@@ -448,7 +451,9 @@
           <h3 class="work-cat-title">Videos &amp; Reels</h3>
           <span class="work-cat-count">7 pieces</span>
         </div>
-        <div class="video-grid">
+        <div class="video-group">
+          <h4 class="video-subhead">Promotional Videos <span>2</span></h4>
+          <div class="video-grid">
           <article class="video-card" data-embed="https://www.youtube.com/embed/3gxRytlM1kQ?autoplay=1" data-ratio="16x9">
             <button type="button" class="video-poster ratio-16x9" aria-label="Play UB College of Engineering – Video Presentation 2019">
               <img src="https://i.ytimg.com/vi/3gxRytlM1kQ/hqdefault.jpg" alt="UB College of Engineering – Video Presentation 2019 thumbnail" loading="lazy" decoding="async">
@@ -469,6 +474,11 @@
               <p>1st Runner Up · Canon 200D SL2 · 1:57</p>
             </div>
           </article>
+          </div>
+        </div>
+        <div class="video-group">
+          <h4 class="video-subhead">Food &amp; Product Shorts <span>5</span></h4>
+          <div class="video-grid">
           <article class="video-card" data-embed="https://www.youtube.com/embed/hb83dUY9YSY?autoplay=1" data-ratio="9x16">
             <button type="button" class="video-poster ratio-9x16" aria-label="Play Chi-Ken Ga-Raj Short #1 (Title Pending)">
               <img src="https://i.ytimg.com/vi/hb83dUY9YSY/hqdefault.jpg" alt="Chi-Ken Ga-Raj Short #1 (Title Pending) thumbnail" loading="lazy" decoding="async">
@@ -489,7 +499,7 @@
               <p>Unlisted Short · Chi-Ken Ga-Raj · Pending Title Sort (1–5)</p>
             </div>
           </article>
-          <article class="video-card video-extra" data-embed="https://www.youtube.com/embed/LJborG-Yr2Q?autoplay=1" data-ratio="9x16">
+          <article class="video-card" data-embed="https://www.youtube.com/embed/LJborG-Yr2Q?autoplay=1" data-ratio="9x16">
             <button type="button" class="video-poster ratio-9x16" aria-label="Play Chi-Ken Ga-Raj Short #3 (Title Pending)">
               <img src="https://i.ytimg.com/vi/LJborG-Yr2Q/hqdefault.jpg" alt="Chi-Ken Ga-Raj Short #3 (Title Pending) thumbnail" loading="lazy" decoding="async">
               <span class="video-play" aria-hidden="true">▶</span>
@@ -499,7 +509,7 @@
               <p>Unlisted Short · Chi-Ken Ga-Raj · Pending Title Sort (1–5)</p>
             </div>
           </article>
-          <article class="video-card video-extra" data-embed="https://www.youtube.com/embed/iCVyOSkDlnU?autoplay=1" data-ratio="9x16">
+          <article class="video-card" data-embed="https://www.youtube.com/embed/iCVyOSkDlnU?autoplay=1" data-ratio="9x16">
             <button type="button" class="video-poster ratio-9x16" aria-label="Play Chi-Ken Ga-Raj Short #4 (Title Pending)">
               <img src="https://i.ytimg.com/vi/iCVyOSkDlnU/hqdefault.jpg" alt="Chi-Ken Ga-Raj Short #4 (Title Pending) thumbnail" loading="lazy" decoding="async">
               <span class="video-play" aria-hidden="true">▶</span>
@@ -509,7 +519,7 @@
               <p>Unlisted Short · Chi-Ken Ga-Raj · Pending Title Sort (1–5)</p>
             </div>
           </article>
-          <article class="video-card video-extra" data-embed="https://www.youtube.com/embed/quz_6HgYF0E?autoplay=1" data-ratio="9x16">
+          <article class="video-card" data-embed="https://www.youtube.com/embed/quz_6HgYF0E?autoplay=1" data-ratio="9x16">
             <button type="button" class="video-poster ratio-9x16" aria-label="Play Chi-Ken Ga-Raj Short #5 (Title Pending)">
               <img src="https://i.ytimg.com/vi/quz_6HgYF0E/hqdefault.jpg" alt="Chi-Ken Ga-Raj Short #5 (Title Pending) thumbnail" loading="lazy" decoding="async">
               <span class="video-play" aria-hidden="true">▶</span>
@@ -519,6 +529,13 @@
               <p>Unlisted Short · Chi-Ken Ga-Raj · Pending Title Sort (1–5)</p>
             </div>
           </article>
+          </div>
+        </div>
+        <!-- FUTURE VIDEOS: paste new <article class="video-card" ...> blocks inside this grid.
+             They stay hidden until "View more" is clicked; the button appears automatically once this grid has cards. -->
+        <div class="video-group video-extra" id="video-extra" hidden>
+          <div class="video-grid">
+          </div>
         </div>
         <div class="video-more-wrap">
           <button type="button" class="video-more-btn" id="view-more-videos" aria-expanded="false">View more</button>
@@ -685,15 +702,13 @@
     });
 
     const viewMoreBtn = document.getElementById("view-more-videos");
-    const MAIN_VISIBLE_COUNT = 4;
+    const extraVideos = document.getElementById("video-extra");
+    const hasExtra = !!extraVideos && extraVideos.querySelector(".video-card") !== null;
 
     function syncVideoVisibility(expanded) {
-      const cards = Array.from(document.querySelectorAll(".video-card"));
-      cards.forEach((card, idx) => {
-        card.hidden = !expanded && idx >= MAIN_VISIBLE_COUNT;
-      });
+      if (extraVideos) extraVideos.hidden = !(hasExtra && expanded);
       if (viewMoreBtn) {
-        viewMoreBtn.hidden = cards.length <= MAIN_VISIBLE_COUNT;
+        viewMoreBtn.hidden = !hasExtra;
         viewMoreBtn.setAttribute("aria-expanded", String(expanded));
         viewMoreBtn.innerHTML = (expanded ? "Show less" : "View more") + ' <span class="chev" aria-hidden="true">▼</span>';
       }
@@ -703,8 +718,7 @@
 
     if (viewMoreBtn) {
       viewMoreBtn.addEventListener("click", () => {
-        const nextExpanded = viewMoreBtn.getAttribute("aria-expanded") !== "true";
-        syncVideoVisibility(nextExpanded);
+        syncVideoVisibility(viewMoreBtn.getAttribute("aria-expanded") !== "true");
       });
     }
 
