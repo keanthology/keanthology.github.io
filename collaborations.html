@@ -857,6 +857,101 @@
     }
   }
 
+  /* ===== KX streetwear upgrade: grid, brackets, tape labels, barcode, brand strip, contact bar ===== */
+  .hero-editorial-panel {
+    background-image:
+      linear-gradient(var(--street-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--street-line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    background-position: -1px -1px;
+    background-color: var(--street-surface);
+    background-blend-mode: soft-light;
+  }
+  .hero-display-title {
+    font-size: clamp(3.2rem, 6.4vw, 5.6rem) !important;
+    text-shadow: 4px 4px 0 var(--street-accent);
+  }
+  html[data-theme="light"] .hero-display-title { text-shadow: 4px 4px 0 var(--street-accent); }
+  html[data-theme="dark"] .hero-stat-box b { color: var(--street-accent); }
+
+  .creator-portrait-stage { position: relative; }
+  .kx-corner { position: absolute; width: 22px; height: 22px; border: 0 solid var(--street-accent); pointer-events: none; z-index: 3; }
+  .kx-corner.tl { top: 10px; left: 10px; border-top-width: 2px; border-left-width: 2px; }
+  .kx-corner.tr { top: 10px; right: 10px; border-top-width: 2px; border-right-width: 2px; }
+  .kx-corner.bl { bottom: 10px; left: 10px; border-bottom-width: 2px; border-left-width: 2px; }
+  .kx-corner.br { bottom: 10px; right: 10px; border-bottom-width: 2px; border-right-width: 2px; }
+  html[data-theme="light"] .kx-corner { border-color: var(--street-ink); }
+
+  .kx-tape-label {
+    position: absolute; top: 26px; right: -6px; z-index: 4;
+    background: var(--street-accent); color: var(--street-accent-ink);
+    font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.7rem;
+    letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.8rem;
+    transform: rotate(4deg); box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+  }
+  .kx-barcode {
+    position: absolute; right: 22px; bottom: 54px; z-index: 4;
+    background: rgba(12,13,15,0.78); padding: 4px 6px 2px; pointer-events: none;
+    color: #f4f4f2; font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; letter-spacing: 0.08em;
+  }
+  .kx-barcode i {
+    display: block; width: 92px; height: 20px;
+    background: repeating-linear-gradient(90deg, #f4f4f2 0 2px, transparent 2px 4px, #f4f4f2 4px 5px, transparent 5px 8px, #f4f4f2 8px 11px, transparent 11px 13px);
+  }
+
+  /* Header BOOK COLLAB button (chamfered) */
+  .kx-book-btn {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    background: var(--street-accent); color: var(--street-accent-ink);
+    font-family: 'Anton', sans-serif; font-size: 0.82rem; letter-spacing: 0.07em;
+    text-transform: uppercase; text-decoration: none; padding: 0.42rem 1.1rem;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition: transform 0.15s ease;
+  }
+  .kx-book-btn:hover { transform: translateY(-1px); }
+  .theme-switch-wrap { gap: 0.9rem !important; }
+
+  /* Card hover: lime edge + lift */
+  .street-card, .collab-slot-box { transition: transform 0.18s ease, border-color 0.18s ease; }
+  .street-card:hover, .collab-slot-box:hover { transform: translateY(-3px); border-color: var(--street-accent) !important; }
+  html[data-theme="light"] .street-card:hover, html[data-theme="light"] .collab-slot-box:hover { border-color: var(--street-ink) !important; }
+
+  /* Brand strip */
+  .kx-brand-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0; border: 1px solid var(--street-line); background: var(--street-surface);
+  }
+  .kx-brand-cell {
+    display: flex; align-items: center; justify-content: center; min-height: 84px; padding: 1rem;
+    border-right: 1px solid var(--street-line);
+    font-family: 'Anton', sans-serif; font-size: 1.35rem; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--street-muted); text-decoration: none; transition: color 0.18s ease, background-color 0.18s ease;
+  }
+  .kx-brand-cell:last-child { border-right: 0; }
+  .kx-brand-cell:hover { color: var(--street-accent-ink); background: var(--street-accent); }
+
+  /* Contact bar */
+  .kx-contact-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+    border: 2px solid var(--street-accent); background: var(--street-surface);
+    padding: 1rem 1.3rem; margin-bottom: 0.9rem;
+  }
+  html[data-theme="light"] .kx-contact-bar { border-color: var(--street-ink); }
+  .kx-contact-bar .kx-cta-text { font-family: 'Anton', sans-serif; font-size: 1.25rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--street-ink); }
+  .kx-contact-bar .kx-cta-text a { color: var(--street-accent); text-decoration: none; }
+  html[data-theme="light"] .kx-contact-bar .kx-cta-text a { color: var(--street-ink); text-decoration: underline; }
+  .kx-socials { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .kx-socials a {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
+    text-transform: uppercase; text-decoration: none; color: var(--street-ink);
+    border: 1px solid var(--street-line); padding: 0.4rem 0.7rem; transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .kx-socials a:hover { background: var(--street-accent); color: var(--street-accent-ink); border-color: var(--street-accent); }
+
+  @media (max-width: 720px) {
+    .kx-brand-cell { border-right: 0; border-bottom: 1px solid var(--street-line); }
+    .kx-tape-label { right: 4px; }
+  }
 </style>
 </head>
 <body class="street" data-bg="street">
@@ -883,6 +978,7 @@
   </nav>
 
   <div class="theme-switch-wrap">
+    <a class="kx-book-btn" href="#collab-pitch">Book Collab &#8599;</a>
     <span class="theme-switch-label" id="theme-mode-text">DARK</span>
     <button class="mode-toggle" id="theme" type="button" aria-label="Switch between dark and light theme" aria-pressed="false"></button>
   </div>
@@ -922,6 +1018,9 @@
   </div>
 
   <div class="creator-portrait-stage">
+    <span class="kx-corner tl"></span><span class="kx-corner tr"></span><span class="kx-corner bl"></span><span class="kx-corner br"></span>
+    <span class="kx-tape-label">ISSUE 01 // ON AIR</span>
+    <span class="kx-barcode" aria-hidden="true"><i></i>KX-2026-COLLABS</span>
     <span class="portrait-top-badge">CREATOR // COLLABS</span>
     <img class="creator-portrait-img" src="creator/creator portrait.png" alt="Keanthology Creator Portrait">
     <span class="portrait-bottom-tag">FASHION IS A CONVERSATION</span>
@@ -1061,6 +1160,18 @@
     </div>
   </section>
 
+  <section class="s-block" id="brands">
+    <div class="s-title"><span class="strip"><span class="cell"><b>04 // Endorsed By &amp; Featured In</b></span></span><span class="hair"></span></div>
+    <!-- Replace each BRAND NAME with a brand you have really worked with (and set href), or delete cells you don't need. -->
+    <div class="kx-brand-strip">
+      <a class="kx-brand-cell" href="#collabs-drops">Brand Name</a>
+      <a class="kx-brand-cell" href="#collabs-drops">Brand Name</a>
+      <a class="kx-brand-cell" href="#collabs-drops">Brand Name</a>
+      <a class="kx-brand-cell" href="#collabs-drops">Brand Name</a>
+      <a class="kx-brand-cell" href="#collabs-drops">Brand Name</a>
+    </div>
+  </section>
+
   <section class="s-block" id="collabs-drops">
     <div class="s-title"><span class="strip"><span class="cell"><b>Collaborations, Endorsements &amp; Drops</b></span></span><span class="hair"></span></div>
     <div class="feed-root" data-page="collaborations" data-group="collabs" data-follow="off"></div>
@@ -1069,6 +1180,15 @@
   </section>
 
   <section class="s-block s-cta" id="collab-pitch">
+    <div class="kx-contact-bar">
+      <span class="kx-cta-text">Let&rsquo;s work together &bull; <a href="mailto:you@example.com">you@example.com</a></span>
+      <span class="kx-socials">
+        <a href="https://www.instagram.com/keanthology" target="_blank" rel="noopener">IG</a>
+        <a href="https://www.tiktok.com/@keanthology" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@keanthology" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.facebook.com/keanthologyofficial" target="_blank" rel="noopener">Facebook</a>
+      </span>
+    </div>
     <a class="strip big" href="mailto:you@example.com">
       <span class="cell box"><svg class="ico cross" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-cross"/></svg></span>
       <span class="cell grow"><b>Work with me</b><small>you@example.com</small></span>
