@@ -248,7 +248,6 @@
   }
   .video-card[data-ratio="16x9"] iframe { width: 100%; aspect-ratio: 16 / 9; }
   .video-card[data-ratio="9x16"] iframe { width: 100%; height: auto; aspect-ratio: 9 / 16; }
-  .video-card[data-ig] iframe { aspect-ratio: 9 / 17; border: 0; background: #000; }
   .video-play {
     position: absolute;
     inset: 50% auto auto 50%;
@@ -268,6 +267,13 @@
   .video-meta { padding: 0.85rem 1rem; }
   .video-meta h4 { margin: 0; font: 500 0.96rem / 1.35 var(--sans); color: var(--fg); }
   .video-meta p { margin: 0.28rem 0 0; font: 400 0.76rem / 1.45 var(--mono); color: var(--muted); }
+  .ig-modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(0,0,0,0.78); backdrop-filter: blur(4px); }
+  .ig-modal[hidden] { display: none; }
+  .ig-modal-box { position: relative; width: min(100%, 420px); height: min(92vh, 780px); border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+  .ig-modal-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .ig-modal-close { position: absolute; top: 0.5rem; right: 0.5rem; z-index: 2; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: rgba(0,0,0,0.65); color: #fff; font-size: 0.9rem; cursor: pointer; }
+  .ig-modal-close:hover { background: rgba(0,0,0,0.85); }
+  .ig-poster.has-thumb .ig-tag { display: none; }
   .ig-poster { text-decoration: none; background: linear-gradient(160deg, #1b2440 0%, #3a1f4d 55%, #5a2a3c 100%); }
   .ig-poster .video-play { position: absolute; top: 50%; left: 50%; }
   .ig-year { position: absolute; top: 0.7rem; left: 0.7rem; padding: 0.1rem 0.55rem; border-radius: 999px; background: rgba(0,0,0,0.45); color: #fff; font: 500 0.72rem var(--mono); }
@@ -867,23 +873,55 @@
       });
     }
 
-    // Instagram reels: add data-ig="REEL_CODE" to a card (the part after /reel/ in the reel URL)
-    // to play it inside the page. Without it, the card simply opens Instagram in a new tab.
+    // Optional cover images for Instagram cards: add data-thumb="images/reel-1.jpg" to a card.
+    document.querySelectorAll(".video-card[data-ig][data-thumb]").forEach((card) => {
+      const poster = card.querySelector(".ig-poster");
+      const src = (card.dataset.thumb || "").trim();
+      if (!poster || !src) return;
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = (card.querySelector("h4")?.textContent || "Reel") + " cover";
+      img.loading = "lazy";
+      img.decoding = "async";
+      poster.prepend(img);
+      poster.classList.add("has-thumb");
+    });
+
+    // Instagram reels: cards with data-ig="REEL_CODE" open in a pop-up player on this page.
+    // Instagram's embed needs at least ~330px of width, so it can't fit inside a small card.
+    const igModal = document.createElement("div");
+    igModal.className = "ig-modal";
+    igModal.hidden = true;
+    igModal.innerHTML = '<div class="ig-modal-box" role="dialog" aria-modal="true" aria-label="Instagram reel player"><button type="button" class="ig-modal-close" aria-label="Close player">✕</button><iframe title="Instagram reel" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe></div>';
+    document.body.appendChild(igModal);
+    const igFrame = igModal.querySelector("iframe");
+    let igOpener = null;
+
+    function closeIgModal() {
+      igModal.hidden = true;
+      igFrame.removeAttribute("src");
+      document.body.style.overflow = "";
+      if (igOpener) igOpener.focus();
+    }
+    igModal.addEventListener("click", (e) => {
+      if (e.target === igModal || e.target.closest(".ig-modal-close")) closeIgModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !igModal.hidden) closeIgModal();
+    });
+
     document.querySelectorAll(".video-card[data-ig]").forEach((card) => {
       const link = card.querySelector(".ig-poster");
       const code = (card.dataset.ig || "").trim();
       if (!link || !code) return;
       link.addEventListener("click", (e) => {
         e.preventDefault();
-        const iframe = document.createElement("iframe");
-        iframe.src = "https://www.instagram.com/reel/" + encodeURIComponent(code) + "/embed/";
-        iframe.title = link.getAttribute("aria-label") || "Instagram reel";
-        iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-        iframe.allowFullscreen = true;
-        iframe.scrolling = "no";
-        iframe.loading = "lazy";
-        link.replaceWith(iframe);
-      }, { once: true });
+        igOpener = link;
+        igFrame.src = "https://www.instagram.com/reel/" + encodeURIComponent(code) + "/embed/";
+        igModal.hidden = false;
+        document.body.style.overflow = "hidden";
+        igModal.querySelector(".ig-modal-close").focus();
+      });
     });
 
     document.querySelectorAll(".video-card").forEach((card) => {
