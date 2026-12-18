@@ -878,6 +878,35 @@
       poster.classList.add("has-thumb");
     });
 
+    // Sync YouTube card titles with the real video titles (YouTube oEmbed).
+    // If a lookup fails (offline, private video), the title written in the HTML stays.
+    document.querySelectorAll('.video-card[data-embed*="youtube.com/embed/"]').forEach((card) => {
+      const m = (card.dataset.embed || "").match(/embed\/([\w-]{11})/);
+      if (!m) return;
+      const id = m[1];
+      const cacheKey = "yt-title:" + id;
+      const apply = (title) => {
+        if (!title) return;
+        const h = card.querySelector(".video-meta h4");
+        if (h) h.textContent = title;
+        const btn = card.querySelector(".video-poster");
+        if (btn) btn.setAttribute("aria-label", "Play " + title);
+        const img = card.querySelector(".video-poster img");
+        if (img) img.alt = title + " thumbnail";
+      };
+      let cached = null;
+      try { cached = sessionStorage.getItem(cacheKey); } catch (_) {}
+      if (cached) { apply(cached); return; }
+      fetch("https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + id))
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (!d || !d.title) return;
+          apply(d.title);
+          try { sessionStorage.setItem(cacheKey, d.title); } catch (_) {}
+        })
+        .catch(() => {});
+    });
+
     // Instagram reels: cards with data-ig="REEL_CODE" open in a pop-up player on this page.
     // Instagram's embed needs at least ~330px of width, so it can't fit inside a small card.
     const igModal = document.createElement("div");
