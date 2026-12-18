@@ -187,6 +187,76 @@
     margin: 0 !important;
   }
 
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+    align-items: start;
+  }
+  @media (max-width: 720px) {
+    .video-grid { grid-template-columns: 1fr; }
+  }
+  .video-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    overflow: hidden;
+  }
+  .video-poster {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: #0a0a0a;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .ratio-16x9 { aspect-ratio: 16 / 9; }
+  .ratio-9x16 { aspect-ratio: 9 / 16; max-height: 440px; }
+  .video-poster img,
+  .video-card iframe {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border: 0;
+  }
+  .video-card iframe {
+    aspect-ratio: 16 / 9;
+  }
+  .video-play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: rgba(10, 10, 10, 0.78);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 1rem;
+    transition: transform 0.15s ease;
+  }
+  .video-poster:hover .video-play {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+  .video-meta {
+    padding: 0.85rem 1rem;
+  }
+  .video-meta h4 {
+    margin: 0;
+    font: 500 0.96rem / 1.35 var(--sans);
+    color: var(--fg);
+  }
+  .video-meta p {
+    margin: 0.28rem 0 0;
+    font: 400 0.76rem / 1.45 var(--mono);
+    color: var(--muted);
+  }
+
   #creative-hero { padding-top: 5.5rem; padding-bottom: 2.2rem; }
   .about-top {
     display: grid;
@@ -352,7 +422,6 @@
     background: #ffffff;
     color: #6E473B;
   }
-  /* Modern soft mesh gradient in warm cream, apricot gold & soft latte */
   html[data-theme="light"] body::before {
     content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
     background:
@@ -441,12 +510,14 @@
   /* Headings, Dividers & Timeline */
   html[data-theme="light"] h2,
   html[data-theme="light"] h3,
-  html[data-theme="light"] .tl-body h4 {
+  html[data-theme="light"] .tl-body h4,
+  html[data-theme="light"] .video-meta h4 {
     color: #6E473B;
   }
   html[data-theme="light"] .colh,
   html[data-theme="light"] .tl-body .role,
   html[data-theme="light"] .work-cat-count,
+  html[data-theme="light"] .video-meta p,
   html[data-theme="light"] footer {
     color: #987B70;
   }
@@ -491,7 +562,8 @@
     border-color: #F2A544;
   }
   html[data-theme="light"] .pill,
-  html[data-theme="light"] .tool {
+  html[data-theme="light"] .tool,
+  html[data-theme="light"] .video-card {
     background: #F8F3F0;
     border-color: #E2D5CE;
     color: #6E473B;
@@ -721,7 +793,8 @@
     <div class="wrap wide">
       <h2>Selected work</h2>
       <div class="filter-bar" role="group" aria-label="Filter works by category">
-        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Works <span class="cnt">(66)</span></button>
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Works <span class="cnt">(68)</span></button>
+        <button type="button" class="filter-btn" data-filter="video-work" aria-pressed="false">Videos &amp; Reels <span class="cnt">(2)</span></button>
         <button type="button" class="filter-btn" data-filter="social-media" aria-pressed="false">Social Media Graphics <span class="cnt">(28)</span></button>
         <button type="button" class="filter-btn" data-filter="event-branding" aria-pressed="false">Event Branding &amp; Posters <span class="cnt">(12)</span></button>
         <button type="button" class="filter-btn" data-filter="institutional-print" aria-pressed="false">Academic &amp; Institutional Print <span class="cnt">(9)</span></button>
@@ -729,6 +802,35 @@
         <button type="button" class="filter-btn" data-filter="editorial-covers" aria-pressed="false">Editorial &amp; Book Covers <span class="cnt">(4)</span></button>
         <button type="button" class="filter-btn" data-filter="greeting-cards" aria-pressed="false">Seasonal &amp; Greeting Cards <span class="cnt">(3)</span></button>
         <button type="button" class="filter-btn" data-filter="apparel-mockups" aria-pressed="false">Apparel &amp; Merch Mockups <span class="cnt">(1)</span></button>
+      </div>
+      <div class="work-cat" data-category="video-work">
+        <div class="work-cat-head">
+          <h3 class="work-cat-title">Videos &amp; Reels</h3>
+          <span class="work-cat-count">2 pieces</span>
+        </div>
+        <div class="video-grid">
+          <article class="video-card" data-embed="https://www.youtube.com/embed/3gxRytlM1kQ?autoplay=1">
+            <button type="button" class="video-poster ratio-16x9" aria-label="Play University of Batangas College of Engineering - Video Presentation 2019">
+              <img src="https://i.ytimg.com/vi/3gxRytlM1kQ/hqdefault.jpg" alt="University of Batangas College of Engineering - Video Presentation 2019 thumbnail" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true">▶</span>
+            </button>
+            <div class="video-meta">
+              <h4>UB College of Engineering – Video Presentation 2019</h4>
+              <p>Champion · Canon 200D SL2 · 4:41</p>
+            </div>
+          </article>
+
+          <article class="video-card" data-embed="https://www.youtube.com/embed/4RcnvWVHWAc?autoplay=1">
+            <button type="button" class="video-poster ratio-16x9" aria-label="Play University of Batangas - College of Engineering Video Presentation 2019 (Short Version)">
+              <img src="https://i.ytimg.com/vi/4RcnvWVHWAc/hqdefault.jpg" alt="University of Batangas - College of Engineering Video Presentation 2019 (Short Version) thumbnail" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true">▶</span>
+            </button>
+            <div class="video-meta">
+              <h4>UB College of Engineering – Video Presentation 2019 (Short Version)</h4>
+              <p>1st Runner Up · Canon 200D SL2 · 1:57</p>
+            </div>
+          </article>
+        </div>
       </div>
       <div class="work-cat" data-category="social-media">
         <div class="work-cat-head">
@@ -902,6 +1004,21 @@
           sec.hidden = target !== "all" && sec.dataset.category !== target;
         });
       });
+    });
+
+    document.querySelectorAll(".video-card").forEach((card) => {
+      const btn = card.querySelector(".video-poster");
+      const embedUrl = card.dataset.embed;
+      if (!btn || !embedUrl) return;
+
+      btn.addEventListener("click", () => {
+        const iframe = document.createElement("iframe");
+        iframe.src = embedUrl;
+        iframe.title = btn.getAttribute("aria-label") || "Video player";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        btn.replaceWith(iframe);
+      }, { once: true });
     });
   })();
 </script>
