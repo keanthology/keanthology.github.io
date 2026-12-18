@@ -348,6 +348,12 @@
   }
   .intro-h { line-height: 1.05; letter-spacing: -0.04em; text-wrap: balance; }
   .intro-h .greeting-line { display: block; font-size: clamp(1.35rem, 3.2vw, 2.35rem); line-height: 1.22; letter-spacing: -0.025em; color: var(--muted); margin-bottom: 0.35rem; }
+  .intro-h .swap { display: inline-block; transition: opacity 0.45s ease, filter 0.45s ease; will-change: opacity, filter; }
+  .intro-h .swap.is-out { opacity: 0; filter: blur(14px); }
+  @media (prefers-reduced-motion: reduce) {
+    .intro-h .swap { transition: opacity 0.2s ease; }
+    .intro-h .swap.is-out { filter: none; }
+  }
   .intro-h .name-line { display: block; font-size: clamp(2.4rem, 6.4vw, 4.5rem); line-height: 1.02; letter-spacing: -0.04em; color: var(--fg); }
   .intro { max-width: 52rem; font-size: 1.05rem; line-height: 1.75; color: var(--muted); }
   .intro + .intro { margin-top: 1rem; }
@@ -386,7 +392,7 @@
           <img src="creative/Official%20Creative%20Portrait%20Transparent%20BG.png" alt="Official 2026 creative portrait of Kean Garcia" loading="eager">
         </figure>
         <div class="about-head">
-          <h2 class="intro-h"><span class="greeting-line">Hi! Hola! Alo! Bonjour! Nǐ hǎo! Kumusta?</span><span class="name-line">I’m Kean!</span></h2>
+          <h2 class="intro-h"><span class="greeting-line"><span class="swap" id="greet-text">Hi!</span></span><span class="name-line"><span class="swap" id="name-text">I’m Kean</span></span></h2>
           <p class="badge intro-badge"><span class="dot"></span>Creative Designer &amp; Multimedia Specialist</p>
         </div>
       </div>
@@ -876,6 +882,37 @@
       poster.prepend(img);
       poster.classList.add("has-thumb");
     });
+
+    // Hero greeting: rotates every 3s with a blur-fade. "Soy Kean" stays put from Hola to Alo.
+    (function () {
+      const greetEl = document.getElementById("greet-text");
+      const nameEl = document.getElementById("name-text");
+      if (!greetEl || !nameEl) return;
+      const steps = [
+        { g: "Hi!", n: "I’m Kean" },
+        { g: "Nǐ hǎo! 你好!", n: "我是 Kean" },
+        { g: "Hola!", n: "Soy Kean" },
+        { g: "Alo!", n: "Soy Kean" },
+        { g: "Bonjour!", n: "Je suis Kean" }
+      ];
+      const FADE_MS = 450;
+      let i = 0;
+
+      function swap(el, text) {
+        if (el.textContent === text) return;
+        el.classList.add("is-out");
+        setTimeout(() => {
+          el.textContent = text;
+          el.classList.remove("is-out");
+        }, FADE_MS);
+      }
+
+      setInterval(() => {
+        i = (i + 1) % steps.length;
+        swap(greetEl, steps[i].g);
+        swap(nameEl, steps[i].n);
+      }, 3000);
+    })();
 
     // Sync YouTube card titles with the real video titles (YouTube oEmbed).
     // If a lookup fails (offline, private video), the title written in the HTML stays.
