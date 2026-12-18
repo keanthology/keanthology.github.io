@@ -267,6 +267,12 @@
   .video-meta { padding: 0.85rem 1rem; }
   .video-meta h4 { margin: 0; font: 500 0.96rem / 1.35 var(--sans); color: var(--fg); }
   .video-meta p { margin: 0.28rem 0 0; font: 400 0.76rem / 1.45 var(--mono); color: var(--muted); }
+  .ig-poster { text-decoration: none; background: linear-gradient(160deg, #1b2440 0%, #3a1f4d 55%, #5a2a3c 100%); }
+  .ig-poster .video-play { position: absolute; top: 50%; left: 50%; }
+  .ig-year { position: absolute; top: 0.7rem; left: 0.7rem; padding: 0.1rem 0.55rem; border-radius: 999px; background: rgba(0,0,0,0.45); color: #fff; font: 500 0.72rem var(--mono); }
+  .ig-tag { position: absolute; bottom: 0.7rem; left: 0; right: 0; text-align: center; color: rgba(255,255,255,0.75); font: 500 0.7rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+  .video-extra .video-group:first-child { margin-top: 1.6rem; }
+  .video-extra .video-group + .video-group { margin-top: 1.6rem; }
   .video-group + .video-group { margin-top: 1.6rem; }
   .video-subhead { margin: 0 0 0.8rem; display: flex; align-items: center; gap: 0.6rem; font: 500 0.8rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .video-subhead span { padding: 0.05rem 0.5rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.7rem; letter-spacing: 0; }
@@ -540,10 +546,139 @@
           </article>
           </div>
         </div>
-        <!-- FUTURE VIDEOS: paste new <article class="video-card" ...> blocks inside this grid.
-             They stay hidden until "View more" is clicked; the button appears automatically once this grid has cards. -->
-        <div class="video-group video-extra" id="video-extra" hidden>
-          <div class="video-grid">
+        <!-- FUTURE VIDEOS: add new <article class="video-card"> blocks to the matching group below (newest first).
+             Everything in this area stays hidden until "View more" is clicked. -->
+        <div class="video-extra" id="video-extra" hidden>
+          <div class="video-group">
+            <h4 class="video-subhead">Vlogs <span>1</span></h4>
+            <div class="video-grid shorts-grid">
+            <article class="video-card" data-ratio="9x16" data-year="2026">
+              <a class="video-poster ratio-9x16 ig-poster" href="https://www.instagram.com/share/FpJ2-5jqM" target="_blank" rel="noopener" aria-label="Watch Vlog (2026) on Instagram">
+                <span class="ig-year">2026</span>
+                <span class="video-play" aria-hidden="true">▶</span>
+                <span class="ig-tag">Instagram</span>
+              </a>
+              <div class="video-meta">
+                <h4>Vlog (Title Pending)</h4>
+                <p>2026 · Vlog · Instagram</p>
+              </div>
+            </article>
+            </div>
+          </div>
+          <div class="video-group">
+            <h4 class="video-subhead">Vertical Reels <span>10</span></h4>
+            <div class="video-grid shorts-grid">
+            <article class="video-card" data-ratio="9x16" data-year="2025">
+              <a class="video-poster ratio-9x16 ig-poster" href="https://www.instagram.com/share/QSPyf34WK" target="_blank" rel="noopener" aria-label="Watch Reel (2025) on Instagram">
+                <span class="ig-year">2025</span>
+                <span class="video-play" aria-hidden="true">▶</span>
+                <span class="ig-tag">Instagram</span>
+              </a>
+              <div class="video-meta">
+                <h4>Reel (Title Pending)</h4>
+                <p>2025 · Vertical Reel · Instagram</p>
+              </div>
+            </article>
+            <article class="video-card" data-ratio="9x16" data-year="2025">
+              <a class="video-poster ratio-9x16 ig-poster" href="https://www.instagram.com/share/FhbsswkyO" target="_blank" rel="noopener" aria-label="Watch Reel (2025) on Instagram">
+                <span class="ig-year">2025</span>
+                <span class="video-play" aria-hidden="true">▶</span>
+                <span class="ig-tag">Instagram</span>
+              </a>
+              <div class="video-meta">
+                <h4>Reel (Title Pending)</h4>
+                <p>2025 · Vertical Reel · Instagram</p>
+              </div>
+            </article>
+            <article class="video-card" data-ratio="9x16" data-year="2025">
+              <a class="video-poster ratio-9x16 ig-poster" href="https://www.instagram.com/share/GLY_wpAum" target="_blank" rel="noopener" aria-label="Watch Reel (2025) on Instagram">
+                <span class="ig-year">2025</span>
+                <span class="video-play" aria-hidden="true">▶</span>
+                <span class="ig-tag">Instagram</span>
+              </a>
+              <div class="video-meta">
+                <h4>Reel (Title Pending)</h4>
+                <p>2025 · Vertical Reel · Instagram</p>
+              </div>
+            </article>
+            <article class="video-card" data-ratio="9x16" data-year="2024">
+              <a class="video-poster ratio-9x16 ig-poster" href="https://www.instagram.com/share/EFtA0kLzF" target="_blank" rel="noopener" aria-label="Watch Reel (2024) on Instagram">
+                <span class="ig-year">2024</span>
+                <span class="video-play" aria-hidden="true">▶</span>
+                <span class="ig-tag">Instagram</span>
+              </a>
+              <div class="video-meta">
+                <h4>Reel (Title Pending)</h4>
+                <p>2024 · Vertical Reel · Instagram</p>
+              </div>
+            </article>
+            <article class="video-card" data-ratio="9x16" data-year="2024">
+              <a class="video-poster ratio-9x16 ig-poster" href="https://www.instagram.com/share/IsPqbN3tl" target="_blank" rel="noopener" aria-label="Watch Reel (2024) on Instagram">
+                <span class="ig-year">2024</span>
+                <span class="video-play" aria-hidden="true">▶</span>
+                <span class="ig-tag">Instagram</span>
+              </a>
+              <div class="video-meta">
+                <h4>Reel (Title Pending)</h4>
+                <p>2024 · Vertical Reel · Instagram</p>
+              </div>
+            </article>
+            <article class="video-card" data-ratio="9x16" data-year="2024">
+              <a class="video-poster ratio-9x16 ig-poster" href="https://www.instagram.com/share/FNO_mSyrK" target="_blank" rel="noopener" aria-label="Watch Reel (2024) on Instagram">
+                <span class="ig-year">2024</span>
+                <span class="video-play" aria-hidden="true">▶</span>
+                <span class="ig-tag">Instagram</span>
+              </a>
+              <div class="video-meta">
+                <h4>Reel (Title Pending)</h4>
+                <p>2024 · Vertical Reel · Instagram</p>
+              </div>
+            </article>
+            <article class="video-card" data-ratio="9x16" data-year="2024">
+              <a class="video-poster ratio-9x16 ig-poster" href="https://www.instagram.com/share/DWahgt1f9" target="_blank" rel="noopener" aria-label="Watch Reel (2024) on Instagram">
+                <span class="ig-year">2024</span>
+                <span class="video-play" aria-hidden="true">▶</span>
+                <span class="ig-tag">Instagram</span>
+              </a>
+              <div class="video-meta">
+                <h4>Reel (Title Pending)</h4>
+                <p>2024 · Vertical Reel · Instagram</p>
+              </div>
+            </article>
+            <article class="video-card" data-ratio="9x16" data-year="2024">
+              <a class="video-poster ratio-9x16 ig-poster" href="https://www.instagram.com/share/GPrXnzQHW" target="_blank" rel="noopener" aria-label="Watch Reel (2024) on Instagram">
+                <span class="ig-year">2024</span>
+                <span class="video-play" aria-hidden="true">▶</span>
+                <span class="ig-tag">Instagram</span>
+              </a>
+              <div class="video-meta">
+                <h4>Reel (Title Pending)</h4>
+                <p>2024 · Vertical Reel · Instagram</p>
+              </div>
+            </article>
+            <article class="video-card" data-ratio="9x16" data-year="2024">
+              <a class="video-poster ratio-9x16 ig-poster" href="https://www.instagram.com/share/F6ovSCVd-" target="_blank" rel="noopener" aria-label="Watch Reel (2024) on Instagram">
+                <span class="ig-year">2024</span>
+                <span class="video-play" aria-hidden="true">▶</span>
+                <span class="ig-tag">Instagram</span>
+              </a>
+              <div class="video-meta">
+                <h4>Reel (Title Pending)</h4>
+                <p>2024 · Vertical Reel · Instagram</p>
+              </div>
+            </article>
+            <article class="video-card" data-ratio="9x16" data-year="2022">
+              <a class="video-poster ratio-9x16 ig-poster" href="https://www.instagram.com/share/D5O40cybj" target="_blank" rel="noopener" aria-label="Watch Reel (2022) on Instagram">
+                <span class="ig-year">2022</span>
+                <span class="video-play" aria-hidden="true">▶</span>
+                <span class="ig-tag">Instagram</span>
+              </a>
+              <div class="video-meta">
+                <h4>Reel (Title Pending)</h4>
+                <p>2022 · Vertical Reel · Instagram</p>
+              </div>
+            </article>
+            </div>
           </div>
         </div>
         <div class="video-more-wrap">
