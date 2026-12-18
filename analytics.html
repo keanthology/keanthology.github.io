@@ -42,11 +42,35 @@
   }
   .job-head { display: flex; align-items: stretch; gap: 0.85rem; margin-bottom: 0.9rem; }
   .job-logo-glass { position: relative; flex: none; align-self: stretch; aspect-ratio: 1 / 1; min-width: 2.6rem; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.28); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 2px 8px rgba(0,0,0,0.22); }
+  .job-logo-glass.logo-davi { background: #fff; }
+  .job-logo-glass.logo-ipg { background: #0b0b0b; }
   .job-logo-glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(150deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 40%), linear-gradient(0deg, rgba(255,255,255,0.08), rgba(255,255,255,0)); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12), inset 0 0 8px rgba(255,255,255,0.18); }
-  .job-logo-glass .job-logo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+  .job-logo-glass .job-logo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; display: block; }
   html[data-theme="light"] .job-logo-glass { border-color: rgba(0,0,0,0.10); box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 2px 8px rgba(0,0,0,0.12); }
   .job-head-text { min-width: 0; align-self: center; }
   .job-head-text .when { margin-bottom: 0; }
+  .pipeline-hub { position: relative; margin-top: 1.1rem; max-width: 64rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.2rem; }
+  .pipeline-hub .ph-wires { display: none; }
+  .pipeline-hub .ph-core { position: relative; flex: none; }
+  .pipeline-hub .ph-core img { height: 4.5rem; width: 4.5rem; object-fit: contain; display: block; border-radius: 14px; background: #fff; }
+  .pipeline-hub .ph-ring { display: none; }
+  .pipeline-hub .ph-node { height: 4.5rem; width: 4.5rem; object-fit: contain; background: #fff; border-radius: 12px; display: block; }
+  .pipeline-hub.is-live { display: block; width: 100%; margin-inline: auto; }
+  .is-live .ph-wires { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 0; pointer-events: none; }
+  .is-live .ph-core { position: absolute; z-index: 3; border-radius: 22px; box-shadow: 0 0 0 1px rgba(255,255,255,0.35), 0 0 30px color-mix(in srgb, var(--green) 50%, transparent), 0 8px 22px rgba(0,0,0,0.35); }
+  .is-live .ph-core img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+  .is-live .ph-ring { display: block; position: absolute; inset: -2px; border-radius: 24px; border: 1.5px solid var(--green); opacity: 0; animation: phRing 3.4s ease-out infinite; }
+  .is-live .ph-ring.r2 { animation-delay: 1.7s; }
+  .is-live .ph-node { position: absolute; z-index: 2; border: 1px solid rgba(255,255,255,0.28); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 2px 10px rgba(0,0,0,0.35); transition: transform 0.22s, box-shadow 0.22s; cursor: default; }
+  .is-live .ph-node:hover { transform: scale(1.14); box-shadow: 0 0 0 1px var(--green), 0 0 20px color-mix(in srgb, var(--green) 65%, transparent); z-index: 4; }
+  .ph-orbit { fill: none; stroke: var(--green); stroke-opacity: 0.14; stroke-width: 1; stroke-dasharray: 2 7; }
+  .ph-wire { fill: none; stroke: var(--green); stroke-opacity: 0.26; stroke-width: 1.2; transition: stroke-opacity 0.2s, stroke-width 0.2s; }
+  .ph-wire.hot { stroke-opacity: 0.95; stroke-width: 2.2; }
+  .ph-flow { fill: none; stroke: var(--green); stroke-opacity: 0.75; stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 3 15; animation: phFlow 1.5s linear infinite; }
+  .ph-pulse { fill: var(--green); filter: drop-shadow(0 0 5px var(--green)); }
+  @keyframes phFlow { to { stroke-dashoffset: -36; } }
+  @keyframes phRing { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.75); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .ph-flow, .is-live .ph-ring { animation: none; } .ph-flow { stroke-dasharray: none; stroke-opacity: 0.3; } }
   .partner-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.45rem; margin-top: 1rem; max-width: 64rem; }
   .partner-logos img { height: 4.5rem; width: auto; max-width: 11.5rem; object-fit: contain; display: block; border-radius: 8px; transition: transform 0.2s; }
   .partner-logos img:hover { transform: translateY(-2px); }
@@ -414,26 +438,27 @@
         </div>
         <div class="job-rail"><span class="job-dot" aria-hidden="true"></span></div>
         <div class="job-body">
-          <div class="job-head"><span class="job-logo-glass"><img class="job-logo" src="analytics-pics/DAVI.png" alt="Data Analytics Ventures, Inc. (DAVI) logo" loading="lazy"></span>
+          <div class="job-head"><span class="job-logo-glass logo-davi"><img class="job-logo" src="analytics-pics/DAVI.png" alt="Data Analytics Ventures, Inc. (DAVI) logo" loading="lazy"></span>
           <div class="job-head-text"><h3>Junior Data Engineer</h3>
           <p class="when">Data Analytics Ventures, Inc. | Go Rewards · Full-time · Pasig, National Capital Region, Philippines · Hybrid</p></div></div>
           <ul>
             <li>Supported, maintained, &amp; optimized 15+ production ETL pipelines in Azure Databricks processing 2M+ daily Go Rewards transactions, 9M+ loyalty members, and 10+ TB of data across retail, banking, airline, and 11+ partner ecosystems (Robinsons Retail, GoTyme Bank, Cebu Pacific Air) using PySpark, SQL, and Delta Lake.
-              <div class="partner-logos" aria-label="Go Rewards partner ecosystem logos">
-                <img src="analytics-pics/GR.png" alt="Go Rewards logo" title="Go Rewards" loading="lazy">
-                <img src="analytics-pics/CEB.png" alt="Cebu Pacific logo" title="Cebu Pacific" loading="lazy">
-                <img src="analytics-pics/DJ.jpg" alt="Daiso Japan logo" title="Daiso Japan" loading="lazy">
-                <img src="analytics-pics/GT.jpg" alt="GoTyme Bank logo" title="GoTyme Bank" loading="lazy">
-                <img src="analytics-pics/HM.jpg" alt="Handyman logo" title="Handyman" loading="lazy">
-                <img src="analytics-pics/PLC.png" alt="Pet Lovers Centre logo" title="Pet Lovers Centre" loading="lazy">
-                <img src="analytics-pics/RA.jpg" alt="Robinsons Appliances logo" title="Robinsons Appliances" loading="lazy">
-                <img src="analytics-pics/RDS.jpg" alt="Robinsons Department Store logo" title="Robinsons Department Store" loading="lazy">
-                <img src="analytics-pics/RRHI.jpg" alt="Robinsons Retail Holdings, Inc. logo" title="Robinsons Retail Holdings, Inc." loading="lazy">
-                <img src="analytics-pics/RSC.jpg" alt="Robinsons Supermarket logo" title="Robinsons Supermarket" loading="lazy">
-                <img src="analytics-pics/SFI.jpg" alt="Sole Academy logo" title="Sole Academy" loading="lazy">
-                <img src="analytics-pics/SSD.jpg" alt="Southstar Drug logo" title="Southstar Drug" loading="lazy">
-                <img src="analytics-pics/TRU.png" alt="Toys&quot;R&quot;Us logo" title="Toys&quot;R&quot;Us" loading="lazy">
-                <img src="analytics-pics/TV.png" alt="True Value logo" title="True Value" loading="lazy">
+              <div class="pipeline-hub" id="gr-hub" aria-label="Go Rewards at the center, connected to its partner business units">
+                <svg class="ph-wires" aria-hidden="true"></svg>
+                <div class="ph-core"><span class="ph-ring"></span><span class="ph-ring r2"></span><img src="analytics-pics/GR.png" alt="Go Rewards logo" title="Go Rewards" loading="lazy"></div>
+                <img class="ph-node" src="analytics-pics/CEB.png" alt="Cebu Pacific logo" title="Cebu Pacific" loading="lazy">
+                <img class="ph-node" src="analytics-pics/DJ.jpg" alt="Daiso Japan logo" title="Daiso Japan" loading="lazy">
+                <img class="ph-node" src="analytics-pics/GT.jpg" alt="GoTyme Bank logo" title="GoTyme Bank" loading="lazy">
+                <img class="ph-node" src="analytics-pics/HM.jpg" alt="Handyman logo" title="Handyman" loading="lazy">
+                <img class="ph-node" src="analytics-pics/PLC.png" alt="Pet Lovers Centre logo" title="Pet Lovers Centre" loading="lazy">
+                <img class="ph-node" src="analytics-pics/RA.jpg" alt="Robinsons Appliances logo" title="Robinsons Appliances" loading="lazy">
+                <img class="ph-node" src="analytics-pics/RDS.jpg" alt="Robinsons Department Store logo" title="Robinsons Department Store" loading="lazy">
+                <img class="ph-node" src="analytics-pics/RRHI.jpg" alt="Robinsons Retail Holdings, Inc. logo" title="Robinsons Retail Holdings, Inc." loading="lazy">
+                <img class="ph-node" src="analytics-pics/RSC.jpg" alt="Robinsons Supermarket logo" title="Robinsons Supermarket" loading="lazy">
+                <img class="ph-node" src="analytics-pics/SFI.jpg" alt="Sole Academy logo" title="Sole Academy" loading="lazy">
+                <img class="ph-node" src="analytics-pics/SSD.jpg" alt="Southstar Drug logo" title="Southstar Drug" loading="lazy">
+                <img class="ph-node" src="analytics-pics/TRU.png" alt="Toys&quot;R&quot;Us logo" title="Toys&quot;R&quot;Us" loading="lazy">
+                <img class="ph-node" src="analytics-pics/TV.png" alt="True Value logo" title="True Value" loading="lazy">
               </div>
             </li>
             <li>Engineered automated workflow integrations using Azure Logic Apps to push daily and weekly reporting insights directly to stakeholders via Microsoft Teams and Outlook.</li>
@@ -483,7 +508,7 @@
         <div class="job-date"><span class="date-banner">January 2025 – July 2025</span></div>
         <div class="job-rail"><span class="job-dot" aria-hidden="true"></span></div>
         <div class="job-body">
-          <div class="job-head"><span class="job-logo-glass"><img class="job-logo" src="analytics-pics/DAVI.png" alt="Data Analytics Ventures, Inc. (DAVI) logo" loading="lazy"></span>
+          <div class="job-head"><span class="job-logo-glass logo-davi"><img class="job-logo" src="analytics-pics/DAVI.png" alt="Data Analytics Ventures, Inc. (DAVI) logo" loading="lazy"></span>
           <div class="job-head-text"><h3>Data Engineer Trainee</h3>
           <p class="when">Data Analytics Ventures, Inc. · Mandaluyong, National Capital Region, Philippines</p></div></div>
           <ul>
@@ -500,7 +525,7 @@
         <div class="job-date"><span class="date-banner">January 2024 – June 2024</span></div>
         <div class="job-rail"><span class="job-dot" aria-hidden="true"></span></div>
         <div class="job-body">
-          <div class="job-head"><span class="job-logo-glass"><img class="job-logo" src="analytics-pics/ipg.png" alt="IPG Mediabrands logo" loading="lazy"></span>
+          <div class="job-head"><span class="job-logo-glass logo-ipg"><img class="job-logo" src="analytics-pics/ipg.png" alt="IPG Mediabrands logo" loading="lazy"></span>
           <div class="job-head-text"><h3>IT Support Intern</h3>
           <p class="when">IPG Mediabrands · Internship · Taguig, National Capital Region, Philippines · Hybrid</p></div></div>
           <ul>
@@ -1047,6 +1072,61 @@
       renderDetail(activeIdx);
     }
   })();
+</script>
+<script>
+(function () {
+  var hub = document.getElementById("gr-hub");
+  if (!hub) return;
+  var core = hub.querySelector(".ph-core"), svg = hub.querySelector(".ph-wires");
+  var nodes = [].slice.call(hub.querySelectorAll(".ph-node"));
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lastW = 0;
+  function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function layout() {
+    var W = hub.clientWidth;
+    if (!W || W === lastW) return;
+    lastW = W;
+    hub.classList.add("is-live");
+    W = hub.clientWidth || W;
+    var small = W < 520, mid = W < 820;
+    var H = small ? 460 : mid ? 400 : 420;
+    var hubS = small ? 72 : 96, S = small ? 46 : mid ? 58 : 68;
+    var cx = W / 2, cy = H / 2, rx = W / 2 - S / 2 - 6, ry = H / 2 - S / 2 - 6, N = nodes.length;
+    hub.style.height = H + "px";
+    core.style.cssText = "width:" + hubS + "px;height:" + hubS + "px;left:" + (cx - hubS / 2) + "px;top:" + (cy - hubS / 2) + "px";
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.innerHTML = "";
+    svg.appendChild(el("ellipse", { "class": "ph-orbit", cx: cx, cy: cy, rx: rx, ry: ry }));
+    nodes.forEach(function (n, i) {
+      var t = -Math.PI / 2 + Math.PI / N + i * 2 * Math.PI / N;
+      var nx = cx + rx * Math.cos(t), ny = cy + ry * Math.sin(t);
+      n.style.width = n.style.height = S + "px";
+      n.style.left = (nx - S / 2) + "px";
+      n.style.top = (ny - S / 2) + "px";
+      var vx = cx - nx, vy = cy - ny, len = Math.sqrt(vx * vx + vy * vy) || 1;
+      var off = len * 0.13 * (i % 2 ? 1 : -1);
+      var qx = (nx + cx) / 2 - vy / len * off, qy = (ny + cy) / 2 + vx / len * off;
+      var d = "M" + nx.toFixed(1) + " " + ny.toFixed(1) + " Q" + qx.toFixed(1) + " " + qy.toFixed(1) + " " + cx.toFixed(1) + " " + cy.toFixed(1);
+      var wire = el("path", { "class": "ph-wire", d: d });
+      svg.appendChild(wire);
+      svg.appendChild(el("path", { "class": "ph-flow", d: d, style: "animation-delay:" + (-(i * 0.37)).toFixed(2) + "s" }));
+      if (!reduce) {
+        var c = el("circle", { "class": "ph-pulse", r: 3, cx: nx.toFixed(1), cy: ny.toFixed(1) });
+        var dur = (2.6 + (i % 5) * 0.35).toFixed(2);
+        var am = el("animateMotion", { dur: dur + "s", repeatCount: "indefinite", begin: (i * 0.29).toFixed(2) + "s", path: d, keyPoints: "0;1", keyTimes: "0;1", calcMode: "linear" });
+        c.appendChild(am);
+        svg.appendChild(c);
+      }
+      n.onmouseenter = function () { wire.classList.add("hot"); };
+      n.onmouseleave = function () { wire.classList.remove("hot"); };
+    });
+  }
+  layout();
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(hub);
+  window.addEventListener("resize", layout);
+  window.addEventListener("load", layout);
+})();
 </script>
 </body>
 </html>
