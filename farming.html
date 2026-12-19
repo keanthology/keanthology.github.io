@@ -104,11 +104,11 @@ section{padding:5rem 0}
 footer{background:var(--deep);color:#E3D9B5;padding:1.8rem 0;font-size:.95rem}
 footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 footer a{color:#fff}
-/* honeycomb backgrounds */
-body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%23E8A91B' stroke-opacity='.3' stroke-width='2'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 0v34'/%3E%3Cpath d='M28 0v34L0 50v34l28 16 28-16V50L28 34'/%3E%3C/g%3E%3C/svg%3E");background-size:84px 150px}
-.products{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%23E8A91B' stroke-opacity='.35' stroke-width='2'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 0v34'/%3E%3Cpath d='M28 0v34L0 50v34l28 16 28-16V50L28 34'/%3E%3C/g%3E%3C/svg%3E");background-size:84px 150px}
-.strip,.process,footer{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%23F0B429' stroke-opacity='.14' stroke-width='2'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 0v34'/%3E%3Cpath d='M28 0v34L0 50v34l28 16 28-16V50L28 34'/%3E%3C/g%3E%3C/svg%3E");background-size:84px 150px}
-.contact{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%2312301A' stroke-opacity='.13' stroke-width='2'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 0v34'/%3E%3Cpath d='M28 0v34L0 50v34l28 16 28-16V50L28 34'/%3E%3C/g%3E%3C/svg%3E");background-size:84px 150px}
+/* honeycomb that appears around the mouse */
+.hexglow{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;transition:opacity .35s;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%23D99A12' stroke-opacity='.7' stroke-width='2'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 0v34'/%3E%3Cpath d='M28 0v34L0 50v34l28 16 28-16V50L28 34'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle 280px at var(--mx,50%) var(--my,50%),rgba(240,180,41,.14),transparent 70%);
+background-size:84px 150px,auto;-webkit-mask-image:radial-gradient(circle 240px at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.6) 45%,transparent 100%);mask-image:radial-gradient(circle 240px at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.6) 45%,transparent 100%)}
+.hexglow.on{opacity:1}
 @media(max-width:860px){
  .split,.cards,.steps{grid-template-columns:1fr}
  .strip .wrap{grid-template-columns:1fr 1fr}
@@ -123,6 +123,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 </style>
 </head>
 <body>
+<div class="hexglow" id="hexglow" aria-hidden="true"></div>
 <header class="hero ph">
   <div class="wrap" style="width:100%">
     <nav aria-label="Main">
@@ -213,6 +214,26 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
   if("IntersectionObserver" in window){
     new IntersectionObserver(function(e,o){if(e[0].isIntersecting){go();o.disconnect()}},{threshold:.6}).observe(strip);
   }else go();
+})();
+</script>
+<script>
+(function(){
+  var el=document.getElementById("hexglow");
+  if(!el)return;
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var tx=0,ty=0,x=0,y=0,raf=0;
+  function set(){el.style.setProperty("--mx",x+"px");el.style.setProperty("--my",y+"px")}
+  function loop(){
+    x+=(tx-x)*.18;y+=(ty-y)*.18;set();
+    raf=(Math.abs(tx-x)+Math.abs(ty-y)>.5)?requestAnimationFrame(loop):0;
+  }
+  addEventListener("pointermove",function(e){
+    tx=e.clientX;ty=e.clientY;
+    if(!el.classList.contains("on")){x=tx;y=ty;el.classList.add("on")}
+    if(reduce){x=tx;y=ty;set()}else if(!raf)raf=requestAnimationFrame(loop);
+  },{passive:true});
+  document.addEventListener("pointerleave",function(){el.classList.remove("on")});
+  addEventListener("blur",function(){el.classList.remove("on")});
 })();
 </script>
 </body>
