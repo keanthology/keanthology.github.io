@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kean’s Meliponary · Stingless bee farm</title>
-<meta name="description" content="A small stingless bee farm in Batangas, Philippines. Pot honey, propolis and colonies.">
+<title>Kean’s Meliponary · One colony, growing</title>
+<meta name="description" content="A small stingless bee farm in Batangas, Philippines. Follow one colony and its first split, planned for summer 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -77,10 +77,23 @@ section{padding:5rem 0}
 .step h3{margin:.8rem 0 .4rem}
 .step p{margin:0;color:#E3D9B5;font-size:.97rem}
 /* gallery */
-.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:.9rem}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:230px;gap:.9rem}
 .gal .ph{border-radius:20px}
 .gal .ph:nth-child(1){grid-column:span 2;grid-row:span 2}
-.gal .ph:nth-child(4){grid-column:span 2}
+
+/* colony + journal */
+.facts{background:#fff;border:1px solid var(--line);border-radius:24px;padding:1.4rem 1.6rem;margin-top:1.6rem;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.facts b{display:block;font-size:1.5rem;font-weight:800;color:var(--green);line-height:1.1}
+.facts span{font-size:.9rem;color:var(--muted)}
+.log{list-style:none;margin:0;padding:0;max-width:46rem}
+.log li{display:grid;grid-template-columns:9rem 1fr;gap:1.2rem;padding:1.4rem 0;border-top:1px solid var(--line)}
+.log time{font-weight:700;color:var(--green)}
+.log h3{margin-bottom:.3rem}
+.log p{margin:0;color:var(--muted)}
+.log .next time{color:#B97A0A}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--lime);color:var(--deep);padding:.15rem .6rem;border-radius:999px;margin-left:.5rem;vertical-align:middle}
+.soon{opacity:.95}
+.soon .ph{filter:saturate(.85)}
 /* contact */
 .contact{background:var(--lime);border-radius:36px;padding:3.5rem 2rem;text-align:center;margin-bottom:3rem}
 .contact h2{color:var(--deep)}
@@ -93,6 +106,7 @@ footer a{color:#fff}
  .strip .wrap{grid-template-columns:1fr 1fr}
  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
  .gal .ph:nth-child(1){grid-column:span 2}
+ .log li{grid-template-columns:1fr;gap:.2rem}
  nav .links a:not(.btn){display:none}
  section{padding:3.5rem 0}
  .hero .btn+.btn{margin:.6rem 0 0}
@@ -105,78 +119,87 @@ footer a{color:#fff}
   <div class="wrap" style="width:100%">
     <nav aria-label="Main">
       <a class="brand" href="#top"><i></i>Kean’s Meliponary</a>
-      <span class="links"><a href="#about">About</a><a href="#products">Products</a><a href="#care">Process</a><a href="#gallery">Gallery</a><a class="btn" href="#contact">Contact us</a></span>
+      <span class="links"><a href="#colony">The colony</a><a href="#journal">Journal</a><a href="#care">Care</a><a href="#soon">Coming soon</a><a class="btn" href="#contact">Join the waitlist</a></span>
     </nav>
   </div>
   <div class="wrap body" id="top">
     <span class="eyebrow">Stingless bee farm · Batangas, Philippines</span>
-    <h1>Small bees. Slow, golden honey.</h1>
-    <p>We keep colonies of native stingless bees and harvest tangy pot honey and propolis in small, careful batches.</p>
-    <a class="btn" href="#products">See what we harvest</a><a class="btn line" href="#contact">Ask about a colony</a>
+    <h1>One colony. A meliponary in the making.</h1>
+    <p>Follow a single stingless bee colony as it grows toward its first split, planned for summer 2027.</p>
+    <a class="btn" href="#journal">Read the journal</a><a class="btn line" href="#contact">Join the waitlist</a>
   </div>
 </header>
 
 <div class="strip"><div class="wrap">
-  <div><b>Native bees</b><span>Gentle, stingless, local</span></div>
-  <div><b>Pot honey</b><span>Sweet, tangy, fruity</span></div>
-  <div><b>Propolis</b><span>Raw resin and extracts</span></div>
-  <div><b>Small batches</b><span>Harvested lightly</span></div>
+  <div><b>1 colony</b><span>Where it all starts</span></div>
+  <div><b>Summer 2027</b><span>First planned split</span></div>
+  <div><b>Native bees</b><span>Gentle and stingless</span></div>
+  <div><b>Small scale</b><span>Slow and careful</span></div>
 </div></div>
 
-<section id="about"><div class="wrap split">
-  <div class="pic ph" role="img" aria-label="Stingless bee hives at the farm"></div>
+<section id="colony"><div class="wrap split">
+  <div class="pic ph" role="img" aria-label="The stingless bee colony and its box"></div>
   <div>
-    <span class="eyebrow">About the farm</span>
-    <h2>A backyard-scale meliponary</h2>
-    <p>Stingless bees (meliponines) are tiny, gentle bees native to the tropics. Their stinger is too reduced to use, so colonies can be kept close to home and handled calmly. They store honey and pollen in round pots made of wax and plant resin.</p>
-    <ul class="ticks">
-      <li>Colonies housed in small wooden boxes or logs</li>
-      <li>Bees pollinate nearby crops and trees as they forage</li>
-      <li>Honey is taken only from colonies with a surplus</li>
-    </ul>
+    <span class="eyebrow">Meet the colony</span>
+    <h2>Small bees, big patience</h2>
+    <p>Stingless bees (meliponines) are tiny, gentle bees native to the tropics. Their stinger is too reduced to use, so a colony can be kept close to home and handled calmly. They store honey and pollen in round pots made of wax and plant resin.</p>
+    <div class="facts">
+      <div><b>1</b><span>Active colony</span></div>
+      <div><b>Summer 2027</b><span>Next planned split</span></div>
+      <div><b>Batangas</b><span>Philippines</span></div>
+      <div><b>Growing</b><span>Building strength first</span></div>
+    </div>
   </div>
 </div></section>
 
-<section class="products" id="products"><div class="wrap">
+<section class="products" id="journal"><div class="wrap">
   <div class="head">
-    <div><span class="eyebrow">What we harvest</span><h2>From the colonies</h2></div>
-    <p>Everything is produced in small amounts, so availability changes with the season.</p>
+    <div><span class="eyebrow">Colony journal</span><h2>The story so far</h2></div>
+    <p>Short notes and photos as the colony grows. New entries are added through the season.</p>
   </div>
-  <div class="cards">
-    <article class="card"><div class="ph" style="--img:url(images/honey.jpg)" role="img" aria-label="Jar of pot honey"></div><div class="t"><h3>Pot honey</h3><p>Runny, sweet and sour, with a fruity edge. Harvested lightly so each colony keeps enough to thrive.</p><a href="mailto:you@example.com?subject=Pot%20honey">Inquire →</a></div></article>
-    <article class="card"><div class="ph" style="--img:url(images/propolis.jpg)" role="img" aria-label="Raw propolis"></div><div class="t"><h3>Propolis</h3><p>The resin the bees gather from trees to seal their nest, available raw or as extract.</p><a href="mailto:you@example.com?subject=Propolis">Inquire →</a></div></article>
-    <article class="card"><div class="ph" style="--img:url(images/colony.jpg)" role="img" aria-label="Stingless bee colony box"></div><div class="t"><h3>New colonies</h3><p>Strong colonies are split into new boxes, so the meliponary grows without taking bees from the wild.</p><a href="mailto:you@example.com?subject=Colonies">Inquire →</a></div></article>
-  </div>
+  <ol class="log">
+    <li><time>December 2026</time><div><h3>Starting the journal</h3><p>One healthy colony, one box, and a plan: let it build strength so it can be split safely.</p></div></li>
+    <li class="next"><time>Summer 2027</time><div><h3>First split <span class="tag">Planned</span></h3><p>If the colony is strong enough, it will be divided into a second box, doubling the meliponary.</p></div></li>
+  </ol>
 </div></section>
 
 <section class="process" id="care"><div class="wrap">
-  <span class="eyebrow">How we keep the bees</span>
+  <span class="eyebrow">How I keep the bees</span>
   <h2>Careful, simple, steady</h2>
   <div class="steps">
-    <div class="step"><b>01</b><h3>Placement</h3><p>Boxes sit in partial shade, off the ground, with ants kept out.</p></div>
+    <div class="step"><b>01</b><h3>Placement</h3><p>The box sits in partial shade, off the ground, with ants kept out.</p></div>
     <div class="step"><b>02</b><h3>Inspection</h3><p>Short, regular checks for strength, pests and stored food.</p></div>
-    <div class="step"><b>03</b><h3>Harvest</h3><p>Only part of the surplus is collected, never the whole pot.</p></div>
-    <div class="step"><b>04</b><h3>Records</h3><p>Each box has a log of origin, splits and harvest dates.</p></div>
+    <div class="step"><b>03</b><h3>Patience</h3><p>No harvesting until the colony is strong enough to spare it.</p></div>
+    <div class="step"><b>04</b><h3>Records</h3><p>Notes and photos of every change, ready for the split.</p></div>
   </div>
 </div></section>
 
-<section id="gallery"><div class="wrap">
-  <div class="head"><div><span class="eyebrow">Gallery</span><h2>Life at the meliponary</h2></div></div>
+<section id="soon"><div class="wrap">
+  <div class="head">
+    <div><span class="eyebrow">Coming soon</span><h2>What the meliponary will offer</h2></div>
+    <p>Nothing is for sale yet. These come after the first split and harvest.</p>
+  </div>
+  <div class="cards soon">
+    <article class="card"><div class="ph" style="--img:url(images/honey.jpg)" role="img" aria-label="Pot honey"></div><div class="t"><h3>Pot honey <span class="tag">After harvest</span></h3><p>Runny, sweet and sour, with a fruity edge, harvested lightly in small batches.</p></div></article>
+    <article class="card"><div class="ph" style="--img:url(images/propolis.jpg)" role="img" aria-label="Propolis"></div><div class="t"><h3>Propolis <span class="tag">After harvest</span></h3><p>Resin the bees gather from trees to seal their nest, as raw propolis or extract.</p></div></article>
+    <article class="card"><div class="ph" style="--img:url(images/colony.jpg)" role="img" aria-label="New colony box"></div><div class="t"><h3>New colonies <span class="tag">After splits</span></h3><p>Colonies raised from splits, so the meliponary grows without taking bees from the wild.</p></div></article>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Gallery</span><h2>From the box</h2></div></div>
   <div class="gal">
-    <div class="ph" style="--img:url(images/gallery-1.jpg)" role="img" aria-label="Farm photo 1"></div>
-    <div class="ph" style="--img:url(images/gallery-2.jpg)" role="img" aria-label="Farm photo 2"></div>
-    <div class="ph" style="--img:url(images/gallery-3.jpg)" role="img" aria-label="Farm photo 3"></div>
-    <div class="ph" style="--img:url(images/gallery-4.jpg)" role="img" aria-label="Farm photo 4"></div>
-    <div class="ph" style="--img:url(images/gallery-5.jpg)" role="img" aria-label="Farm photo 5"></div>
-    <div class="ph" style="--img:url(images/gallery-6.jpg)" role="img" aria-label="Farm photo 6"></div>
+    <div class="ph" style="--img:url(images/gallery-1.jpg)" role="img" aria-label="Colony photo 1"></div>
+    <div class="ph" style="--img:url(images/gallery-2.jpg)" role="img" aria-label="Colony photo 2"></div>
+    <div class="ph" style="--img:url(images/gallery-3.jpg)" role="img" aria-label="Colony photo 3"></div>
   </div>
 </div></section>
 
 <div class="wrap">
   <section class="contact" id="contact" style="padding:3.5rem 2rem">
-    <h2>Let’s talk bees</h2>
-    <p>Interested in honey, propolis, a colony, or want to see how a meliponary works? Send a message and I’ll reply with what’s available.</p>
-    <a class="btn dark" href="mailto:you@example.com?subject=Stingless%20bee%20farm">Send a message</a>
+    <h2>Join the waitlist</h2>
+    <p>Want honey, propolis or a colony when they’re ready? Send a message and I’ll let you know when the first split happens.</p>
+    <a class="btn dark" href="mailto:you@example.com?subject=Meliponary%20waitlist">Join the waitlist</a>
   </section>
 </div>
 
