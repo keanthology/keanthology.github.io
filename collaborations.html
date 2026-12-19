@@ -961,21 +961,11 @@
   body.street section.editorial-hero-split > * { margin-top: 0 !important; }
   body.street .hero-editorial-panel, body.street .creator-portrait-stage { transform: none; top: 0 !important; }
 
-  /* Endorsement reel embeds */
-  .kx-embed-head { display:flex; justify-content:space-between; align-items:baseline; margin:1.6rem 0 0.8rem; }
-  .kx-embed-head b { font-family:'Anton',sans-serif; font-size:1.25rem; letter-spacing:0.05em; text-transform:uppercase; color:var(--street-ink); }
-  .kx-embed-head span { font-family:'JetBrains Mono',monospace; font-size:0.7rem; letter-spacing:0.1em; color:var(--street-muted); }
-  .kx-embed-grid { margin-bottom:1.4rem; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1rem; }
-  .kx-embed { display:flex; flex-direction:column; border:1px solid var(--street-line); background:var(--street-surface); transition:transform .18s ease,border-color .18s ease; }
-  .kx-embed:hover { transform:translateY(-3px); border-color:var(--street-accent); }
-  html[data-theme="light"] .kx-embed:hover { border-color:var(--street-ink); }
-  .kx-embed-tag { display:flex; align-items:center; gap:0.6rem; padding:0.55rem 0.8rem; border-bottom:1px solid var(--street-line); font-family:'JetBrains Mono',monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--street-muted); }
-  .kx-embed-tag b { background:var(--street-accent); color:var(--street-accent-ink); padding:0.1rem 0.4rem; }
-  .kx-embed-tag span { flex:1; }
-  .kx-embed-tag a { color:var(--street-ink); text-decoration:none; font-weight:800; }
-  .kx-embed-tag a:hover { color:var(--street-accent); }
-  html[data-theme="light"] .kx-embed-tag a:hover { text-decoration:underline; }
-  .kx-embed iframe { width:100%; height:640px; border:0; background:#000; display:block; }
+  /* One feed, five posts per row */
+  body.street #collabs-drops .posts { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+  @media (max-width: 1100px) { body.street #collabs-drops .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px)  { body.street #collabs-drops .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px)  { body.street #collabs-drops .posts { grid-template-columns: 1fr; } }
 
   @media (max-width: 720px) {
     .kx-brand-cell { border-right: 0; border-bottom: 1px solid var(--street-line); }
@@ -1203,35 +1193,8 @@
 
   <section class="s-block" id="collabs-drops">
     <div class="s-title"><span class="strip"><span class="cell"><b>Collabs &amp; Features</b></span></span><span class="hair"></span></div>
-    <div class="kx-embed-grid" id="endorsement-reels">
-      <article class="kx-embed kx-ig">
-        <div class="kx-embed-tag"><b>01</b><span>Instagram // Endorsement</span><a href="https://www.instagram.com/reel/DgzrnBxSmk8/" target="_blank" rel="noopener">Open &#8599;</a></div>
-        <iframe src="https://www.instagram.com/reel/DgzrnBxSmk8/embed/" loading="lazy" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" title="Instagram endorsement 1"></iframe>
-      </article>
-      <article class="kx-embed kx-fb">
-        <div class="kx-embed-tag"><b>02</b><span>Facebook // Endorsement</span><a href="https://www.facebook.com/reel/1737809801286396" target="_blank" rel="noopener">Open &#8599;</a></div>
-        <iframe src="https://www.facebook.com/plugins/video.php?height=560&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1737809801286396%2F&show_text=false&width=315&t=0" loading="lazy" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" title="Facebook endorsement 2"></iframe>
-      </article>
-      <article class="kx-embed kx-tt">
-        <div class="kx-embed-tag"><b>03</b><span>TikTok // Endorsement</span><a href="https://www.tiktok.com/@keanthology/video/7718016882481171720" target="_blank" rel="noopener">Open &#8599;</a></div>
-        <iframe src="https://www.tiktok.com/embed/v2/7718016882481171720" loading="lazy" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" title="TikTok endorsement 3"></iframe>
-      </article>
-      <article class="kx-embed kx-ig">
-        <div class="kx-embed-tag"><b>04</b><span>Instagram // Endorsement</span><a href="https://www.instagram.com/reel/DhAVwizR0Dc/" target="_blank" rel="noopener">Open &#8599;</a></div>
-        <iframe src="https://www.instagram.com/reel/DhAVwizR0Dc/embed/" loading="lazy" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" title="Instagram endorsement 4"></iframe>
-      </article>
-      <article class="kx-embed kx-fb">
-        <div class="kx-embed-tag"><b>05</b><span>Facebook // Endorsement</span><a href="https://www.facebook.com/reel/1469933205251676" target="_blank" rel="noopener">Open &#8599;</a></div>
-        <iframe src="https://www.facebook.com/plugins/video.php?height=560&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1469933205251676%2F&show_text=false&width=315&t=0" loading="lazy" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" title="Facebook endorsement 5"></iframe>
-      </article>
-      <article class="kx-embed kx-tt">
-        <div class="kx-embed-tag"><b>06</b><span>TikTok // Endorsement</span><a href="https://www.tiktok.com/@keanthology/video/7719794054459821319" target="_blank" rel="noopener">Open &#8599;</a></div>
-        <iframe src="https://www.tiktok.com/embed/v2/7719794054459821319" loading="lazy" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" title="TikTok endorsement 6"></iframe>
-      </article>
-    </div>
-    <div class="feed-root" data-page="collaborations" data-group="collabs" data-follow="off"></div>
-    <!-- Your posts come from posts.js. To show a post only here, add pages: ["collaborations"] to it -->
-    <div id="feed" data-page="collaborations"></div>
+    <!-- One feed for the whole section. Posts come from posts.js (pages: ["collaborations"] shows a post only here). -->
+    <div class="feed-root" data-page="collaborations" data-group="*" data-follow="off" data-page-size="15"></div>
 
   </section>
 

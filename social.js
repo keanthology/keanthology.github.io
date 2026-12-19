@@ -26,10 +26,10 @@
     youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg>',
     tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a3.4 3.4 0 1 1-3.4-3.4"/><path d="M14 3c.4 2.4 1.9 4 4.2 4.2"/></svg>',
   };
-  const PAGE = 9;
+  const PAGE = +root.dataset.pageSize || 9;
   const page = root.dataset.page, group = root.dataset.group || "";
   const posts = data.posts
-    .filter((p) => NAMES[p.platform] && (!p.pages || !page || p.pages.includes(page)) && (p.group || "") === group)
+    .filter((p) => NAMES[p.platform] && (!p.pages || !page || p.pages.includes(page)) && (group === "*" || (p.group || "") === group))
     .sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const platforms = [...new Set(posts.map((p) => p.platform))];
   let filter = "all", shown = PAGE;
@@ -41,6 +41,7 @@
     : null;
 
   function embedUrl(p) {
+    if (p.noembed) return "";
     const u = p.embed || p.url || "";
     let m;
     if (p.platform === "instagram" && (m = u.match(/instagram\.com\/(reel|p|tv)\/([\w-]+)/))) return `https://www.instagram.com/${m[1]}/${m[2]}/embed/`;

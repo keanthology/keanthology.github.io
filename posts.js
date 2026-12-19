@@ -22,6 +22,14 @@ Join me on LocalPay! Download here: https://localpay.onelink.me/nEkT?af_xp=refer
     { platform: "tiktok", url: "https://www.tiktok.com/@keanthology/video/7716125218900593927", image: "", caption: "Add your caption here.", date: "2026-12-06" },
     // Facebook plays here only with the full reel address (facebook.com/reel/...). Open your share link in a browser, copy the address bar, and paste it as embed: "..."
     { platform: "facebook", url: "https://www.facebook.com/share/r/19rXynCWAH/", image: "", caption: "Add your caption here.", date: "" },
+    // Endorsement reels (Collabs & Features, Collaborations page only)
+    { platform: "instagram", url: "https://www.instagram.com/reel/DgzrnBxSmk8/", image: "", caption: "", date: "2026-12-11", pages: ["collaborations"], group: "collabs" },
+    // This Facebook reel refuses to play inside other sites, so it shows a "Watch on Facebook" tile instead (noembed)
+    { platform: "facebook", url: "https://www.facebook.com/reel/1737809801286396", image: "", caption: "", date: "2026-12-11", pages: ["collaborations"], group: "collabs", noembed: true },
+    { platform: "tiktok", url: "https://www.tiktok.com/@keanthology/video/7718016882481171720", image: "", caption: "", date: "2026-12-11", pages: ["collaborations"], group: "collabs" },
+    { platform: "instagram", url: "https://www.instagram.com/reel/DhAVwizR0Dc/", image: "", caption: "", date: "2026-12-16", pages: ["collaborations"], group: "collabs" },
+    { platform: "facebook", url: "https://www.facebook.com/reel/1469933205251676", image: "", caption: "", date: "2026-12-16", pages: ["collaborations"], group: "collabs" },
+    { platform: "tiktok", url: "https://www.tiktok.com/@keanthology/video/7719794054459821319", image: "", caption: "", date: "2026-12-16", pages: ["collaborations"], group: "collabs" },
     // Collaborations & Endorsements (shown only on the Creator page)
     { platform: "instagram", url: "https://www.instagram.com/p/DaHEGr3k3Y2/", image: "", caption: "Add your caption here.", date: "2026-06-28", pages: ["collaborations"], group: "collabs" },
 	{ platform: "instagram", url: "https://www.instagram.com/p/DN79nAFktQf/", image: "", caption: "Add your caption here.", date: "2025-08-29", pages: ["collaborations"], group: "collabs" },
