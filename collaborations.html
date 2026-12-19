@@ -961,6 +961,8 @@
   body.street section.editorial-hero-split > * { margin-top: 0 !important; }
   body.street .hero-editorial-panel, body.street .creator-portrait-stage { transform: none; top: 0 !important; }
 
+  /* Smaller, readable captions (long ones are trimmed to 4 lines) */
+  body.street #collabs-drops .pcap { font: 500 0.8rem/1.4 var(--serif); text-transform: none; letter-spacing: 0; white-space: pre-line; -webkit-line-clamp: 4; }
   /* One feed, five posts per row */
   body.street #collabs-drops .posts { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
   @media (max-width: 1100px) { body.street #collabs-drops .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

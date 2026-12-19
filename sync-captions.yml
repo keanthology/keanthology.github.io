@@ -1,0 +1,28 @@
+name: Sync captions
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # every 6 hours
+  workflow_dispatch:          # "Run workflow" button in the Actions tab
+  push:
+    paths: ["posts.js"]       # also when you add a post
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/sync-captions.mjs
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      - name: Commit captions.json if it changed
+        run: |
+          git config user.name "caption-sync"
+          git config user.email "caption-sync@users.noreply.github.com"
+          git add captions.json
+          git diff --cached --quiet || (git commit -m "Sync captions" && git push)

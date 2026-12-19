@@ -3,6 +3,21 @@
    Posts with an image show it with a play button that loads the player on click. */
 (() => {
   const data = window.SOCIAL;
+  let captions = {};
+  const keyOf = (u = "") => {
+    let m;
+    if ((m = u.match(/instagram\.com\/(?:reel|p|tv)\/([\w-]+)/))) return "ig:" + m[1];
+    if ((m = u.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/))) return "tt:" + m[1];
+    if ((m = u.match(/facebook\.com\/(?:reel\/|watch\/?\?v=|[^/]+\/videos\/)(\d+)/))) return "fb:" + m[1];
+    return "";
+  };
+  // Synced caption (captions.json) wins; otherwise the caption typed in posts.js; the old placeholder never shows
+  const capOf = (p) => {
+    const auto = captions[keyOf(p.url)] || captions[keyOf(p.embed)];
+    if (auto) return auto;
+    const c = p.caption || "";
+    return /^add your caption here\.?$/i.test(c.trim()) ? "" : c;
+  };
   const igFrames = [];
   window.addEventListener("message", (e) => {
     try {
@@ -117,7 +132,7 @@
     const meta = el("div", "pmeta");
     meta.appendChild(el("span", "", fmt(p.date)));
     if (real) { const a = el("a", "pgo", "View post →"); a.href = p.url; a.target = "_blank"; a.rel = "noopener noreferrer"; meta.appendChild(a); }
-    body.append(el("p", "pcap", p.caption || ""), meta);
+    body.append(el("p", "pcap", capOf(p)), meta);
     c.append(fig, body);
     return c;
   }
@@ -130,5 +145,9 @@
   }
   render();
   };
-  document.querySelectorAll("#feed, .feed-root").forEach(mount);
+  const start = () => document.querySelectorAll("#feed, .feed-root").forEach(mount);
+  fetch("captions.json", { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({}))
+    .then((c) => { captions = c || {}; start(); });
 })();
