@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kean’s Meliponary · Stingless bee farm</title>
+<meta name="claude:search" content="Modern portfolio page for a small stingless bee farm (meliponary) in the Philippines. Visitors read about the colonies, the honey and propolis they produce, how the bees are kept, and how to get in touch. Light green palette, rounded card layout and a floating nav, with a cluster of honey pots as the hero illustration. Also known as a meliponiculture or kiwot farm site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F9ED; --card:#FFFFFF; --mint:#DDF0D2; --ink:#16241A; --muted:#51685A;
+  --green:#2E7D32; --green-ink:#FFFFFF; --honey:#E8A81C; --honey2:#B97A0A; --line:#D3E6C8;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0F1A13;--card:#17251C;--mint:#1F3626;--ink:#E6F3E0;--muted:#9DB8A5;--green:#7BD07F;--green-ink:#0F1A13;--honey:#F0B83A;--honey2:#C98E1C;--line:#24382B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0F1A13;--card:#17251C;--mint:#1F3626;--ink:#E6F3E0;--muted:#9DB8A5;--green:#7BD07F;--green-ink:#0F1A13;--honey:#F0B83A;--honey2:#C98E1C;--line:#24382B;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 5rem);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1.05rem;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+nav.bar{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:20;margin:.75rem auto 0;max-width:1080px;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem .7rem .6rem 1.3rem;background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;font-weight:700}
+nav.bar .links{display:flex;gap:.3rem;align-items:center}
+nav.bar a{text-decoration:none;padding:.45rem .9rem;border-radius:999px;font-weight:500;font-size:.95rem}
+nav.bar .links a:hover{background:var(--mint)}
+nav.bar a.cta{background:var(--green);color:var(--green-ink);font-weight:700}
+.brand{display:flex;align-items:center;gap:.5rem}
+.dot{width:.9rem;height:.9rem;border-radius:50%;background:var(--honey)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;padding:4rem 0 3.5rem}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.025em}
+h1{font-size:clamp(2.6rem,6.6vw,4.9rem);font-weight:800}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;margin-bottom:1.5rem}
+h3{font-size:1.25rem;font-weight:700;margin-bottom:.5rem}
+.lede{font-size:1.15rem;color:var(--muted);max-width:33rem;margin:1.3rem 0 2rem}
+.btn{display:inline-block;font-weight:700;background:var(--green);color:var(--green-ink);padding:.9rem 1.6rem;border-radius:999px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1.5px solid var(--green);color:var(--ink);margin-left:.5rem}
+.art{background:var(--mint);border-radius:32px;padding:1.2rem}
+.art svg{width:100%;height:auto;display:block}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin-bottom:4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.7rem}
+.card p{margin:0;color:var(--muted)}
+.big{grid-column:span 4;background:var(--green);color:var(--green-ink);border:0}
+.big p{color:inherit;opacity:.92;max-width:36rem}
+.big h2{margin-bottom:1rem}
+.tall{grid-column:span 2;background:var(--mint);border:0}
+.third{grid-column:span 2}
+.badge{display:inline-block;width:2.6rem;height:2.6rem;border-radius:14px;margin-bottom:1rem;background:var(--honey)}
+.badge.b2{background:var(--honey2)}
+.badge.b3{background:var(--green)}
+.care{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:4rem}
+.care .card{display:flex;gap:1rem;align-items:flex-start}
+.care .card::before{content:"";flex:none;width:.7rem;height:.7rem;border-radius:50%;background:var(--honey);margin-top:.55rem}
+.sec-title{margin-top:1rem}
+.contact{background:var(--green);color:var(--green-ink);border-radius:36px;padding:3.2rem 2rem;text-align:center;margin-bottom:2rem}
+.contact h2{margin-bottom:1rem}
+.contact p{max-width:34rem;margin:0 auto 1.8rem;opacity:.92}
+.contact .btn{background:var(--card);color:var(--ink)}
+footer{padding:1rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:2.5rem}
+  .big,.tall,.third{grid-column:span 6}
+  .care{grid-template-columns:1fr}
+  nav.bar .links a:not(.cta){display:none}
+  .btn.ghost{margin:.6rem 0 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Main">
+  <span class="brand"><span class="dot"></span>Kean’s Meliponary</span>
+  <span class="links"><a href="#bees">The bees</a><a href="#harvest">Harvest</a><a href="#care">Care</a><a class="cta" href="#contact">Contact</a></span>
+</nav>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Small bees, slow honey.</h1>
+      <p class="lede">A stingless bee farm in Batangas, Philippines. We keep colonies of native stingless bees and harvest tangy pot honey and propolis in small batches.</p>
+      <a class="btn" href="#contact">Ask about the harvest</a><a class="btn ghost" href="#bees">Meet the bees</a>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 400 360" role="img" aria-label="A cluster of honey pots, the way stingless bees store honey">
+        <g stroke="var(--honey2)" stroke-width="4">
+          <circle cx="200" cy="150" r="78" fill="var(--honey)"/>
+          <circle cx="105" cy="215" r="58" fill="var(--honey2)"/>
+          <circle cx="300" cy="225" r="64" fill="var(--honey)"/>
+          <circle cx="205" cy="268" r="50" fill="var(--honey2)"/>
+          <circle cx="120" cy="108" r="36" fill="var(--honey)"/>
+          <circle cx="305" cy="110" r="32" fill="var(--honey2)"/>
+          <circle cx="52" cy="140" r="22" fill="var(--honey)"/>
+          <circle cx="352" cy="170" r="20" fill="var(--honey)"/>
+        </g>
+        <g fill="#fff" opacity=".4">
+          <ellipse cx="180" cy="122" rx="26" ry="14"/>
+          <ellipse cx="90" cy="195" rx="18" ry="10"/>
+          <ellipse cx="282" cy="200" rx="20" ry="10"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <section id="bees" aria-labelledby="bees-h">
+    <div class="bento">
+      <div class="card big">
+        <h2 id="bees-h">The bees</h2>
+        <p>Stingless bees (meliponines) are tiny, gentle bees native to the tropics. Their stinger is too reduced to use, so a colony can be kept close to home and handled calmly. They store honey and pollen in separate round pots made of wax mixed with plant resin.</p>
+      </div>
+      <div class="card tall"><h3>Native and local</h3><p>Suited to Philippine weather and flowering plants.</p></div>
+      <div class="card third"><h3>Low footprint</h3><p>Colonies live in small wooden boxes or logs and fit a backyard.</p></div>
+      <div class="card third"><h3>Pollinators first</h3><p>The bees pollinate nearby crops and trees as they forage.</p></div>
+      <div class="card third"><h3>Small batches</h3><p>Honey is kept and sealed in small amounts, never mass produced.</p></div>
+    </div>
+  </section>
+
+  <section id="harvest" aria-labelledby="harvest-h">
+    <h2 id="harvest-h">What the colonies give</h2>
+    <div class="bento">
+      <div class="card third"><span class="badge"></span><h3>Pot honey</h3><p>Runny, sweet and sour, with a fruity edge. Harvested lightly so each colony keeps enough to thrive.</p></div>
+      <div class="card third"><span class="badge b2"></span><h3>Propolis</h3><p>The resin the bees collect from trees to seal their nest, gathered raw and processed into extracts.</p></div>
+      <div class="card third"><span class="badge b3"></span><h3>New colonies</h3><p>Strong colonies can be split into new boxes, so the meliponary grows without taking bees from the wild.</p></div>
+    </div>
+  </section>
+
+  <section id="care" aria-labelledby="care-h">
+    <h2 id="care-h">How the colonies are kept</h2>
+    <div class="care">
+      <div class="card"><div><h3>Placement</h3><p>Boxes sit in partial shade, off the ground, with ants kept out of reach.</p></div></div>
+      <div class="card"><div><h3>Inspection</h3><p>Short, regular checks for colony strength, pests and stored food.</p></div></div>
+      <div class="card"><div><h3>Harvest</h3><p>Honey is collected only from colonies with surplus, and only part of it.</p></div></div>
+      <div class="card"><div><h3>Records</h3><p>Each box has a log: origin, splits, harvest dates and notes.</p></div></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Get in touch</h2>
+    <p>Interested in honey, propolis, a colony, or just want to see how a meliponary works? Send a message and I’ll reply with what’s available.</p>
+    <a class="btn" href="mailto:you@example.com?subject=Stingless%20bee%20farm">Send a message</a>
+  </section>
+</main>
+
+<footer>© 2026 Kean’s Meliponary · Part of my wider work at <a href="https://keanthology.github.io">keanthology.github.io</a></footer>
+</body>
+</html>
