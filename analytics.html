@@ -71,6 +71,20 @@
   @keyframes phFlow { to { stroke-dashoffset: -36; } }
   @keyframes phRing { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.75); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .ph-flow, .is-live .ph-ring { animation: none; } .ph-flow { stroke-dasharray: none; stroke-opacity: 0.3; } }
+  .wf { position: relative; margin-top: 1.1rem; max-width: 46rem; display: grid; grid-template-columns: auto auto auto; justify-content: space-between; align-items: center; column-gap: 2rem; }
+  .wf-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 0; pointer-events: none; }
+  .wf-branches { display: flex; flex-direction: column; gap: 1.3rem; }
+  .wf-node { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+  .wf-node img { width: 72px; height: 72px; object-fit: contain; background: #fff; border-radius: 14px; border: 1px solid rgba(255,255,255,0.28); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 2px 10px rgba(0,0,0,0.35); display: block; transition: transform 0.22s, box-shadow 0.22s; }
+  .wf-node img:hover { transform: scale(1.08); box-shadow: 0 0 0 1px var(--green), 0 0 20px color-mix(in srgb, var(--green) 60%, transparent); }
+  .wf-node span { font-family: "JetBrains Mono", monospace; font-size: 0.68rem; letter-spacing: 0.02em; opacity: 0.65; white-space: nowrap; }
+  #wf-hub { box-shadow: 0 0 0 1px rgba(255,255,255,0.35), 0 0 26px color-mix(in srgb, var(--green) 50%, transparent), 0 6px 18px rgba(0,0,0,0.35); }
+  .wf-wire { fill: none; stroke: var(--green); stroke-opacity: 0.3; stroke-width: 1.4; }
+  .wf-flow { fill: none; stroke: var(--green); stroke-opacity: 0.8; stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 3 13; animation: phFlow 1.4s linear infinite; }
+  .wf-arrow { fill: var(--green); fill-opacity: 0.85; }
+  .wf-pulse { fill: var(--green); filter: drop-shadow(0 0 5px var(--green)); }
+  @media (max-width: 560px) { .wf { grid-template-columns: 1fr; justify-items: center; row-gap: 2.4rem; } .wf-branches { flex-direction: row; gap: 0.9rem; } .wf-node img { width: 60px; height: 60px; } }
+  @media (prefers-reduced-motion: reduce) { .wf-flow { animation: none; stroke-dasharray: none; stroke-opacity: 0.3; } }
   .partner-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.45rem; margin-top: 1rem; max-width: 64rem; }
   .partner-logos img { height: 4.5rem; width: auto; max-width: 11.5rem; object-fit: contain; display: block; border-radius: 8px; transition: transform 0.2s; }
   .partner-logos img:hover { transform: translateY(-2px); }
@@ -461,7 +475,17 @@
                 <img class="ph-node" src="analytics-pics/TV.png" alt="True Value logo" title="True Value" loading="lazy">
               </div>
             </li>
-            <li>Engineered automated workflow integrations using Azure Logic Apps to push daily and weekly reporting insights directly to stakeholders via Microsoft Teams and Outlook.</li>
+            <li>Engineered automated workflow integrations using Azure Logic Apps to push daily and weekly reporting insights directly to stakeholders via Microsoft Teams and Outlook.
+              <div class="wf" id="wf-flow" role="img" aria-label="Workflow: Databricks triggers Azure Logic Apps, which delivers reports to Microsoft Teams, SharePoint and Outlook">
+                <svg class="wf-wires" aria-hidden="true"></svg>
+                <div class="wf-node"><img id="wf-src" src="analytics-pics/Databricks%20Logo.png" alt="Databricks logo" loading="lazy"><span>Databricks</span></div>
+                <div class="wf-node"><img id="wf-hub" src="analytics-pics/Logic%20Apps%20Logo.jpg" alt="Azure Logic Apps logo" loading="lazy"><span>Logic Apps</span></div>
+                <div class="wf-branches">
+                  <div class="wf-node"><img class="wf-t" src="analytics-pics/Teams%20Logo.jpg" alt="Microsoft Teams logo" loading="lazy"><span>Teams</span></div>
+                  <div class="wf-node"><img class="wf-t" src="analytics-pics/Sharepoint%20Logo.jpg" alt="SharePoint logo" loading="lazy"><span>SharePoint</span></div>
+                  <div class="wf-node"><img class="wf-t" src="analytics-pics/Outlook%20Logo.jpg" alt="Outlook logo" loading="lazy"><span>Outlook</span></div>
+                </div>
+              </div></li>
             <li>Extracted targeted transaction and loyalty member datasets to support Marketing campaign execution and enable rigorous data validation for stakeholder operations.</li>
             <li>Infrastructure Cost Monitoring: Monitored daily Azure VM, storage, and Databricks DBU consumption, delivering monthly expense summary reports to Finance and BI leadership.</li>
             <li>Access Control &amp; Security: Administered Databricks access controls and user permissions to maintain workspace security and protect sensitive data assets.</li>
@@ -1112,9 +1136,10 @@
       svg.appendChild(wire);
       svg.appendChild(el("path", { "class": "ph-flow", d: d, style: "animation-delay:" + (-(i * 0.37)).toFixed(2) + "s" }));
       if (!reduce) {
-        var c = el("circle", { "class": "ph-pulse", r: 3, cx: nx.toFixed(1), cy: ny.toFixed(1) });
+        var c = el("circle", { "class": "ph-pulse", r: 3, visibility: "hidden" });
         var dur = (2.6 + (i % 5) * 0.35).toFixed(2);
         var am = el("animateMotion", { dur: dur + "s", repeatCount: "indefinite", begin: (i * 0.29).toFixed(2) + "s", path: d, keyPoints: "0;1", keyTimes: "0;1", calcMode: "linear" });
+        c.appendChild(el("set", { attributeName: "visibility", to: "visible", begin: (i * 0.29).toFixed(2) + "s" }));
         c.appendChild(am);
         svg.appendChild(c);
       }
@@ -1126,6 +1151,51 @@
   if (window.ResizeObserver) new ResizeObserver(layout).observe(hub);
   window.addEventListener("resize", layout);
   window.addEventListener("load", layout);
+})();
+</script>
+<script>
+(function () {
+  var box = document.getElementById("wf-flow");
+  if (!box) return;
+  var svg = box.querySelector(".wf-wires"), NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var src = document.getElementById("wf-src"), hub = document.getElementById("wf-hub");
+  var targets = [].slice.call(box.querySelectorAll(".wf-t"));
+  function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function rect(i) { var r = i.getBoundingClientRect(), b = box.getBoundingClientRect(); return { l: r.left - b.left, r: r.right - b.left, t: r.top - b.top, b: r.bottom - b.top, cx: (r.left + r.right) / 2 - b.left, cy: (r.top + r.bottom) / 2 - b.top }; }
+  function draw() {
+    var b = box.getBoundingClientRect();
+    if (!b.width) return;
+    svg.setAttribute("viewBox", "0 0 " + b.width + " " + b.height);
+    svg.innerHTML = '<defs><marker id="wf-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="wf-arrow" d="M0 0L10 5L0 10z"/></marker></defs>';
+    var stacked = rect(hub).t > rect(src).b - 4;
+    var pairs = [[src, hub]].concat(targets.map(function (t) { return [hub, t]; }));
+    pairs.forEach(function (p, i) {
+      var a = rect(p[0]), c = rect(p[1]), d;
+      if (!stacked) {
+        var dx = (c.l - a.r) * 0.5;
+        d = "M" + a.r + " " + a.cy + " C" + (a.r + dx) + " " + a.cy + " " + (c.l - dx) + " " + c.cy + " " + (c.l - 3) + " " + c.cy;
+        d = "M" + (a.r + 3) + " " + a.cy + d.slice(d.indexOf(" C"));
+      } else {
+        var ab = rect(p[0].parentNode).b, dy = (c.t - ab) * 0.5;
+        d = "M" + a.cx + " " + (ab + 3) + " C" + a.cx + " " + (ab + dy) + " " + c.cx + " " + (c.t - dy) + " " + c.cx + " " + (c.t - 3);
+      }
+      svg.appendChild(el("path", { "class": "wf-wire", d: d, "marker-end": "url(#wf-ah)" }));
+      svg.appendChild(el("path", { "class": "wf-flow", d: d, style: "animation-delay:" + (-(i * 0.3)).toFixed(2) + "s" }));
+      if (!reduce) {
+        var c0 = el("circle", { "class": "wf-pulse", r: 3, visibility: "hidden" });
+        var bg = (i === 0 ? 0 : 1.1 + i * 0.25) + "s";
+        c0.appendChild(el("set", { attributeName: "visibility", to: "visible", begin: bg }));
+        c0.appendChild(el("animateMotion", { dur: (i === 0 ? 2.2 : 2.8) + "s", repeatCount: "indefinite", begin: (i === 0 ? 0 : 1.1 + i * 0.25) + "s", path: d, calcMode: "linear", keyPoints: "0;1", keyTimes: "0;1" }));
+        svg.appendChild(c0);
+      }
+    });
+  }
+  draw();
+  if (window.ResizeObserver) new ResizeObserver(draw).observe(box);
+  window.addEventListener("resize", draw);
+  window.addEventListener("load", draw);
+  [].slice.call(box.querySelectorAll("img")).forEach(function (i) { i.addEventListener("load", draw); });
 })();
 </script>
 </body>
