@@ -963,6 +963,11 @@
 
   /* Smaller, readable captions (long ones are trimmed to 4 lines) */
   body.street #collabs-drops .pcap { font: 500 0.8rem/1.4 var(--serif); text-transform: none; letter-spacing: 0; white-space: pre-line; -webkit-line-clamp: 4; }
+  /* Hero title is now the logo image (cropped to its artwork) */
+  body.street h1.hero-display-title.has-logo { text-shadow: none; font-size: 1rem !important; line-height: 0 !important; margin: 0.7rem 0 1.1rem !important; }
+  .hero-logo-wrap { display: block; width: min(100%, 560px); aspect-ratio: 5.16 / 1; overflow: hidden; background: #fff; box-shadow: 6px 6px 0 var(--street-accent); }
+  .hero-logo-wrap img { display: block; width: 122%; max-width: none; margin-left: -11%; margin-top: -6.46%; }
+
   /* One feed, five posts per row */
   body.street #collabs-drops .posts { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
   @media (max-width: 1100px) { body.street #collabs-drops .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -1011,7 +1016,7 @@
   <div class="hero-editorial-panel">
     <div>
       <span class="hero-kicker">&#9733; CURRENT ISSUES &amp; RELEASES</span>
-      <h1 class="hero-display-title">KEANTHOLOGY</h1>
+      <h1 class="hero-display-title has-logo"><span class="hero-logo-wrap"><img src="Kean%20Garcia%202026%20W.png" alt="Kean Garcia"></span></h1>
       <p class="hero-subrole">CONTENT CREATOR // STYLING &amp; EDITORIAL // BRAND PARTNER</p>
       <p class="hero-copy">Editorial direction, high-retention short-form content, and lookbook styling for modern streetwear, lifestyle, and creator collaborations.</p>
       <div class="hero-pill-row" style="margin-top: 0.85rem;">
