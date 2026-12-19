@@ -1,4 +1,4 @@
-/* Immersive homepage: title at the center of a galaxy, five worlds in orbit around it */
+/* Immersive homepage: title at the center of a galaxy, six worlds in orbit around it */
 (() => {
   const cv = document.getElementById("sky");
   if (!cv) return;
@@ -34,8 +34,9 @@
     { n: "Analytics Portfolio", href: "analytics.html", hex: "#22d3ee", v: 0.00026, ang: 3.6, r: 12, c1: "#a5f3fc", c2: "#0e7490", gl: "34,211,238" },
     { n: "Get in touch", href: "contact.html", hex: "#94a3b8", v: -0.00021, ang: 5.0, r: 10, c1: "#f1f5f9", c2: "#475569", gl: "148,163,184" },
     { n: "Creative Portfolio", href: "creative.html", hex: "#f97316", v: 0.00017, ang: 1.2, r: 13, c1: "#fed7aa", c2: "#c2410c", gl: "249,115,22" },
+    { n: "Farming Portfolio", href: "farming.html", hex: "#84cc16", v: -0.00014, ang: 3.0, r: 11, c1: "#d9f99d", c2: "#4d7c0f", gl: "132,204,22" },
   ];
-  const tilts = [-0.05, 0.07, -0.04, 0.05, -0.03];
+  const tilts = [-0.05, 0.07, -0.04, 0.05, -0.03, 0.06];
   planets.forEach((p, i) => { p.phi = tilts[i]; p.m = 1; });
 
   const gal = Array.from({ length: 1500 }, (_, i) => {
@@ -75,10 +76,10 @@
     CX = W / 2; CY = avail / 2;
     S = Math.min(1.3, Math.max(0.8, Math.min(W, H) / 700));
     if (H > W) {
-      const fa = [0.33, 0.36, 0.39, 0.43, 0.47];
+      const fa = [0.30, 0.33, 0.36, 0.39, 0.42, 0.46];
       planets.forEach((p, i) => { p.a = W * fa[i]; p.b = Math.min(p.a * 0.85, (avail / 2) * 0.92); place(p); });
     } else {
-      const fa = [0.235, 0.28, 0.325, 0.37, 0.415], fb = [0.21, 0.255, 0.3, 0.345, 0.385];
+      const fa = [0.22, 0.26, 0.30, 0.34, 0.38, 0.42], fb = [0.20, 0.235, 0.27, 0.305, 0.34, 0.375];
       planets.forEach((p, i) => { p.a = W * fa[i]; p.b = avail * 1.08 * fb[i]; place(p); });
     }
     const n = Math.min(380, Math.round((W * H) / 4200));
