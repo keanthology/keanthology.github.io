@@ -104,11 +104,17 @@ section{padding:5rem 0}
 footer{background:var(--deep);color:#E3D9B5;padding:1.8rem 0;font-size:.95rem}
 footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 footer a{color:#fff}
-/* honeycomb that appears around the mouse */
-.hexglow{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;transition:opacity .35s;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%23D99A12' stroke-opacity='.7' stroke-width='2'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 0v34'/%3E%3Cpath d='M28 0v34L0 50v34l28 16 28-16V50L28 34'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle 280px at var(--mx,50%) var(--my,50%),rgba(240,180,41,.14),transparent 70%);
-background-size:84px 150px,auto;-webkit-mask-image:radial-gradient(circle 240px at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.6) 45%,transparent 100%);mask-image:radial-gradient(circle 240px at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.6) 45%,transparent 100%)}
-.hexglow.on{opacity:1}
+/* honeycomb that appears around the mouse, tinted per section for contrast */
+[data-hx]{position:relative}
+[data-hx]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s;
+background-image:var(--hex),radial-gradient(circle 230px at var(--mx,0px) var(--my,0px),var(--glow),transparent 70%);
+background-size:52px 93px,auto;background-position:var(--bx,0px) var(--by,0px),0 0;
+-webkit-mask-image:radial-gradient(circle 200px at var(--mx,0px) var(--my,0px),#000 0%,rgba(0,0,0,.6) 45%,transparent 100%);mask-image:radial-gradient(circle 200px at var(--mx,0px) var(--my,0px),#000 0%,rgba(0,0,0,.6) 45%,transparent 100%)}
+[data-hx].on::after{opacity:1}
+[data-hx="light"]{--hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%23A56A00' stroke-opacity='.8' stroke-width='2'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 0v34'/%3E%3Cpath d='M28 0v34L0 50v34l28 16 28-16V50L28 34'/%3E%3C/g%3E%3C/svg%3E");--glow:rgba(217,154,18,.10)}
+[data-hx="dark"]{--hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%23FFD25A' stroke-opacity='.85' stroke-width='2'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 0v34'/%3E%3Cpath d='M28 0v34L0 50v34l28 16 28-16V50L28 34'/%3E%3C/g%3E%3C/svg%3E");--glow:rgba(255,210,90,.12)}
+[data-hx="hero"]{--hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%23FFF3C4' stroke-opacity='.9' stroke-width='2'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 0v34'/%3E%3Cpath d='M28 0v34L0 50v34l28 16 28-16V50L28 34'/%3E%3C/g%3E%3C/svg%3E");--glow:rgba(255,236,170,.14)}
+[data-hx="gold"]{--hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%2312301A' stroke-opacity='.75' stroke-width='2'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 0v34'/%3E%3Cpath d='M28 0v34L0 50v34l28 16 28-16V50L28 34'/%3E%3C/g%3E%3C/svg%3E");--glow:rgba(18,48,26,.08)}
 @media(max-width:860px){
  .split,.cards,.steps{grid-template-columns:1fr}
  .strip .wrap{grid-template-columns:1fr 1fr}
@@ -123,8 +129,7 @@ background-size:84px 150px,auto;-webkit-mask-image:radial-gradient(circle 240px 
 </style>
 </head>
 <body>
-<div class="hexglow" id="hexglow" aria-hidden="true"></div>
-<header class="hero ph">
+<header class="hero ph" data-hx="hero">
   <div class="wrap" style="width:100%">
     <nav aria-label="Main">
       <a class="brand" href="#top"><i></i>Kean · Farmer</a>
@@ -139,14 +144,14 @@ background-size:84px 150px,auto;-webkit-mask-image:radial-gradient(circle 240px 
   </div>
 </header>
 
-<div class="strip" id="metrics"><div class="wrap">
+<div class="strip" id="metrics" data-hx="dark"><div class="wrap">
   <div><b class="num" data-to="1">1</b><span><i class="live"></i>Active colony</span></div>
   <div><b class="num" data-to="0">0</b><span>Stings so far</span></div>
   <div><b class="num" data-to="2027">2027</b><span>First planned split</span></div>
   <div><b class="num">Batangas</b><span>Philippines</span></div>
 </div></div>
 
-<section id="about"><div class="wrap split">
+<section id="about" data-hx="light"><div class="wrap split">
   <div class="pic ph" role="img" aria-label="Kean’s stingless bee colony"></div>
   <div>
     <span class="eyebrow">About this side of me</span>
@@ -156,7 +161,7 @@ background-size:84px 150px,auto;-webkit-mask-image:radial-gradient(circle 240px 
   </div>
 </div></section>
 
-<section class="products" id="why"><div class="wrap">
+<section class="products" id="why" data-hx="light"><div class="wrap">
   <div class="head"><div><span class="eyebrow">Why bees</span><h2>The slow side of my life</h2></div></div>
   <div class="cards">
     <article class="card"><div class="t"><h3>Calm work</h3><p>A quiet break from screens: sit by the box, watch the entrance, and let the day slow down.</p></div></article>
@@ -165,7 +170,7 @@ background-size:84px 150px,auto;-webkit-mask-image:radial-gradient(circle 240px 
   </div>
 </div></section>
 
-<section id="journal"><div class="wrap">
+<section id="journal" data-hx="light"><div class="wrap">
   <div class="head"><div><span class="eyebrow">Colony journal</span><h2>The story so far</h2></div></div>
   <ol class="log">
     <li><time>December 2026</time><div><h3>Starting the journal</h3><p>One healthy colony, one box, and a plan to let it build strength first.</p></div></li>
@@ -173,7 +178,7 @@ background-size:84px 150px,auto;-webkit-mask-image:radial-gradient(circle 240px 
   </ol>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
+<section style="padding-top:0" data-hx="light"><div class="wrap">
   <div class="head"><div><span class="eyebrow">Gallery</span><h2>From the box</h2></div></div>
   <div class="gal">
     <div class="ph" style="--img:url(images/gallery-1.jpg)" role="img" aria-label="Colony photo 1"></div>
@@ -183,14 +188,14 @@ background-size:84px 150px,auto;-webkit-mask-image:radial-gradient(circle 240px 
 </div></section>
 
 <div class="wrap">
-  <section class="contact" style="padding:3.5rem 2rem">
+  <section class="contact" style="padding:3.5rem 2rem" data-hx="gold">
     <h2>Back to the Multiverse</h2>
     <p>Farming is one world of many. Explore the rest of what I do.</p>
     <a class="btn dark" href="index.html">Return home</a>
   </section>
 </div>
 
-<footer><div class="wrap"><span>© 2026 Kean</span><span>Part of <a href="index.html">the Keanthology Multiverse</a></span></div></footer>
+<footer data-hx="dark"><div class="wrap"><span>© 2026 Kean</span><span>Part of <a href="index.html">the Keanthology Multiverse</a></span></div></footer>
 <script>
 (function(){
   var strip=document.getElementById("metrics");
@@ -218,22 +223,36 @@ background-size:84px 150px,auto;-webkit-mask-image:radial-gradient(circle 240px 
 </script>
 <script>
 (function(){
-  var el=document.getElementById("hexglow");
-  if(!el)return;
+  var secs=[].slice.call(document.querySelectorAll("[data-hx]"));
+  if(!secs.length)return;
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var tx=0,ty=0,x=0,y=0,raf=0;
-  function set(){el.style.setProperty("--mx",x+"px");el.style.setProperty("--my",y+"px")}
+  var tx=0,ty=0,x=0,y=0,raf=0,active=false;
+  function paint(){
+    var sx=window.scrollX,sy=window.scrollY;
+    secs.forEach(function(s){
+      var r=s.getBoundingClientRect();
+      var near=active&&y>r.top-220&&y<r.bottom+220&&x>r.left-220&&x<r.right+220;
+      if(near){
+        s.style.setProperty("--mx",(x-r.left)+"px");
+        s.style.setProperty("--my",(y-r.top)+"px");
+        s.style.setProperty("--bx",-(r.left+sx)+"px");
+        s.style.setProperty("--by",-(r.top+sy)+"px");
+        s.classList.add("on");
+      }else s.classList.remove("on");
+    });
+  }
   function loop(){
-    x+=(tx-x)*.18;y+=(ty-y)*.18;set();
+    x+=(tx-x)*.2;y+=(ty-y)*.2;paint();
     raf=(Math.abs(tx-x)+Math.abs(ty-y)>.5)?requestAnimationFrame(loop):0;
   }
   addEventListener("pointermove",function(e){
     tx=e.clientX;ty=e.clientY;
-    if(!el.classList.contains("on")){x=tx;y=ty;el.classList.add("on")}
-    if(reduce){x=tx;y=ty;set()}else if(!raf)raf=requestAnimationFrame(loop);
+    if(!active){x=tx;y=ty;active=true}
+    if(reduce){x=tx;y=ty;paint()}else if(!raf)raf=requestAnimationFrame(loop);
   },{passive:true});
-  document.addEventListener("pointerleave",function(){el.classList.remove("on")});
-  addEventListener("blur",function(){el.classList.remove("on")});
+  addEventListener("scroll",function(){if(active)paint()},{passive:true});
+  document.addEventListener("pointerleave",function(){active=false;paint()});
+  addEventListener("blur",function(){active=false;paint()});
 })();
 </script>
 </body>
