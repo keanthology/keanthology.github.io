@@ -965,7 +965,7 @@
   .kx-embed-head { display:flex; justify-content:space-between; align-items:baseline; margin:1.6rem 0 0.8rem; }
   .kx-embed-head b { font-family:'Anton',sans-serif; font-size:1.25rem; letter-spacing:0.05em; text-transform:uppercase; color:var(--street-ink); }
   .kx-embed-head span { font-family:'JetBrains Mono',monospace; font-size:0.7rem; letter-spacing:0.1em; color:var(--street-muted); }
-  .kx-embed-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1rem; }
+  .kx-embed-grid { margin-bottom:1.4rem; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1rem; }
   .kx-embed { display:flex; flex-direction:column; border:1px solid var(--street-line); background:var(--street-surface); transition:transform .18s ease,border-color .18s ease; }
   .kx-embed:hover { transform:translateY(-3px); border-color:var(--street-accent); }
   html[data-theme="light"] .kx-embed:hover { border-color:var(--street-ink); }
@@ -1002,7 +1002,7 @@
   <nav class="collab-nav" aria-label="Collabs page sections">
     <a class="collab-link" href="#top">Overview</a>
     <a class="collab-link" href="#street-lookbook">Lookbook</a>
-    <a class="collab-link" href="#collabs-drops">Drops &amp; Collabs</a>
+    <a class="collab-link" href="#collabs-drops">Collabs &amp; Features</a>
     <a class="collab-link" href="#collab-pitch">Work With Me</a>
   </nav>
 
@@ -1033,7 +1033,7 @@
       <div class="hero-stat-box"><b>MADE</b><small>TOGETHER</small></div>
       <div class="hero-stat-box"><b>9:16</b><small>REELS &amp; UGC</small></div>
       <div class="hero-stat-box"><b>4:5</b><small>LOOKBOOK GRID</small></div>
-      <div class="hero-stat-box"><b>LIVE</b><small>COLLAB DROPS</small></div>
+      <div class="hero-stat-box"><b>LIVE</b><small>COLLABS &amp; FEATURES</small></div>
     </div>
 
     <div class="hero-action-row">
@@ -1041,7 +1041,7 @@
       <a class="btn-outline-cta" href="#collab-pitch">WORK WITH ME</a>
       <div class="dual-arrow-box" aria-label="Quick section jump">
         <a class="dual-arrow-dark" href="#top" title="Back to Top">&#8598;</a>
-        <a class="dual-arrow-volt" href="#collabs-drops" title="Jump to Drops">&#8600;</a>
+        <a class="dual-arrow-volt" href="#collabs-drops" title="Jump to Collabs &amp; Features">&#8600;</a>
       </div>
     </div>
   </div>
@@ -1078,14 +1078,14 @@
         <div>
           <div class="street-card-top">
             <span>ISSUE 01 // CAPSULE</span>
-            <span class="street-tag-volt">NOW DROPPING</span>
+            <span class="street-tag-volt">NEW</span>
           </div>
           <h3>Heavyweight Street Uniform</h3>
           <p>Clean structured silhouettes, stark contrast typography, and editorial framing built for fashion &amp; lifestyle launches.</p>
         </div>
         <div class="street-barcode">
           <span>||| || ||| | |||| |||</span>
-          <a class="street-card-link" href="#collabs-drops">VIEW DROP &#8599;</a>
+          <a class="street-card-link" href="#collabs-drops">VIEW COLLAB &#8599;</a>
         </div>
       </article>
 
@@ -1126,7 +1126,7 @@
             <span class="street-tag-volt">ARCHIVE</span>
           </div>
           <h3>Collaborative Pieces</h3>
-          <p>Curated lookbook frames and partner drops highlighting pieces created with fellow creatives and labels.</p>
+          <p>Curated lookbook frames and partner collabs highlighting pieces created with fellow creatives and labels.</p>
         </div>
         <div class="street-barcode">
           <span>||| |||| | || ||||</span>
@@ -1146,7 +1146,7 @@
         <div class="collab-slot-box">
           <span class="street-tag-volt" style="width: fit-content;">CAMPAIGN LEAD</span>
           <div>
-            <b>Apparel &amp; Drops</b>
+            <b>Apparel &amp; Collabs</b>
             <small>Lookbook styling, launch visuals, and community storytelling.</small>
           </div>
         </div>
@@ -1182,7 +1182,7 @@
           <span class="street-tag-volt">VIEW &#8599;</span>
         </a>
         <a class="press-row" href="#collabs-drops" style="text-decoration: none; color: inherit;">
-          <span>03 // COLLABS &amp; DROPS FEED</span>
+          <span>03 // COLLABS &amp; FEATURES FEED</span>
           <span class="street-tag-volt">FEED &#8599;</span>
         </a>
       </div>
@@ -1202,11 +1202,7 @@
   </section>
 
   <section class="s-block" id="collabs-drops">
-    <div class="s-title"><span class="strip"><span class="cell"><b>Collaborations, Endorsements &amp; Drops</b></span></span><span class="hair"></span></div>
-    <div class="feed-root" data-page="collaborations" data-group="collabs" data-follow="off"></div>
-    <!-- Your posts come from posts.js. To show a post only here, add pages: ["collaborations"] to it -->
-    <div id="feed" data-page="collaborations"></div>
-    <div class="kx-embed-head"><b>Endorsement reels</b><span>IG // FB // TikTok</span></div>
+    <div class="s-title"><span class="strip"><span class="cell"><b>Collabs &amp; Features</b></span></span><span class="hair"></span></div>
     <div class="kx-embed-grid" id="endorsement-reels">
       <article class="kx-embed kx-ig">
         <div class="kx-embed-tag"><b>01</b><span>Instagram // Endorsement</span><a href="https://www.instagram.com/reel/DgzrnBxSmk8/" target="_blank" rel="noopener">Open &#8599;</a></div>
@@ -1233,6 +1229,10 @@
         <iframe src="https://www.tiktok.com/embed/v2/7719794054459821319" loading="lazy" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" title="TikTok endorsement 6"></iframe>
       </article>
     </div>
+    <div class="feed-root" data-page="collaborations" data-group="collabs" data-follow="off"></div>
+    <!-- Your posts come from posts.js. To show a post only here, add pages: ["collaborations"] to it -->
+    <div id="feed" data-page="collaborations"></div>
+
   </section>
 
   <section class="s-block s-cta" id="collab-pitch">
