@@ -48,6 +48,9 @@ nav .links .btn{padding:.6rem 1.2rem;color:var(--deep)}
 .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding-top:1.6rem;padding-bottom:1.6rem}
 .strip b{display:block;color:var(--lime);font-size:1.05rem}
 .strip span{font-size:.92rem;color:#E3D9B5}
+.strip .num{font-size:2.3rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.strip .live{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--lime);margin-right:.45rem;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
 section{padding:5rem 0}
 /* about */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
@@ -130,11 +133,11 @@ footer a{color:#fff}
   </div>
 </header>
 
-<div class="strip"><div class="wrap">
-  <div><b>Stingless bees</b><span>My current farm</span></div>
-  <div><b>1 colony</b><span>And growing</span></div>
-  <div><b>Batangas</b><span>Philippines</span></div>
-  <div><b>Summer 2027</b><span>First planned split</span></div>
+<div class="strip" id="metrics"><div class="wrap">
+  <div><b class="num" data-to="1">1</b><span><i class="live"></i>Active colony</span></div>
+  <div><b class="num" data-to="0">0</b><span>Stings so far</span></div>
+  <div><b class="num" data-to="2027">2027</b><span>First planned split</span></div>
+  <div><b class="num">Batangas</b><span>Philippines</span></div>
 </div></div>
 
 <section id="about"><div class="wrap split">
@@ -182,5 +185,30 @@ footer a{color:#fff}
 </div>
 
 <footer><div class="wrap"><span>© 2026 Kean</span><span>Part of <a href="index.html">the Keanthology Multiverse</a></span></div></footer>
+<script>
+(function(){
+  var strip=document.getElementById("metrics");
+  if(!strip||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var nums=strip.querySelectorAll("[data-to]");
+  function run(el){
+    var to=el.dataset.to,len=to.length,t0=performance.now(),dur=1600;
+    (function tick(now){
+      var p=Math.min((now-t0)/dur,1),out="";
+      for(var i=0;i<len;i++){
+        var lock=(i+1)/len*0.75;
+        out+=p>=lock||p===1?to[i]:Math.floor(Math.random()*10);
+      }
+      el.textContent=out;
+      if(p<1)requestAnimationFrame(tick);else el.textContent=to;
+    })(t0);
+  }
+  var started=false;
+  function go(){if(started)return;started=true;nums.forEach(run)}
+  nums.forEach(function(el){el.textContent=el.dataset.to.replace(/\d/g,"0")});
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(e,o){if(e[0].isIntersecting){go();o.disconnect()}},{threshold:.6}).observe(strip);
+  }else go();
+})();
+</script>
 </body>
 </html>
