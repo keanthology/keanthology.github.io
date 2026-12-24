@@ -116,6 +116,24 @@
   .dq-desc { font-size: 0.94rem; line-height: 1.65; color: var(--fg); margin: 0; }
   .dq-example { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px dashed var(--line); font-size: 0.85rem; line-height: 1.55; color: var(--muted); }
   .dq-example b { display: block; margin-bottom: 0.2rem; font: 500 0.72rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); }
+  .dq-sample { margin-top: 0.95rem; padding-top: 0.85rem; border-top: 1px dashed var(--line); }
+  .dq-sample-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.55rem; }
+  .dq-sample-title { font: 500 0.72rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); }
+  .dq-sample-meta { font: 400 0.7rem var(--mono); color: var(--muted); }
+  .dq-sample-toggle { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.22rem 0.62rem; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--active-c, var(--green)) 12%, var(--card)); color: var(--fg); font: 500 0.7rem var(--mono); cursor: pointer; transition: border-color 0.2s, transform 0.15s; }
+  .dq-sample-toggle:hover { border-color: var(--active-c, var(--green)); transform: translateY(-1px); }
+  .dq-sample-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--bg) 55%, var(--card)); }
+  .dq-table { width: 100%; border-collapse: collapse; font: 400 0.75rem/1.4 var(--mono); text-align: left; }
+  .dq-table th { padding: 0.48rem 0.68rem; font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--card) 85%, transparent); white-space: nowrap; }
+  .dq-table td { padding: 0.45rem 0.68rem; border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent); color: var(--fg); white-space: nowrap; }
+  .dq-table tbody tr:last-child td { border-bottom: none; }
+  .dq-badge-pass { display: inline-flex; align-items: center; gap: 0.28rem; padding: 0.12rem 0.48rem; border-radius: 999px; font-size: 0.67rem; font-weight: 500; background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); border: 1px solid color-mix(in srgb, var(--green) 38%, transparent); }
+  .dq-badge-raw { display: inline-flex; align-items: center; gap: 0.28rem; padding: 0.12rem 0.48rem; border-radius: 999px; font-size: 0.67rem; font-weight: 500; background: color-mix(in srgb, #f59e0b 15%, transparent); color: #fbbf24; border: 1px solid color-mix(in srgb, #f59e0b 35%, transparent); }
+  .dq-cell-fixed { color: var(--green); font-weight: 500; }
+  .dq-cell-issue { color: #fbbf24; text-decoration: line-through; text-decoration-color: color-mix(in srgb, #fbbf24 65%, transparent); }
+  .dq-blur-swap { opacity: 1; filter: blur(0px); transform: translateY(0); transition: opacity 0.26s ease, filter 0.3s ease, transform 0.26s ease; }
+  .dq-blur-swap.is-swapping { opacity: 0; filter: blur(7px); transform: translateY(4px); }
+  @media (prefers-reduced-motion: reduce) { .dq-blur-swap { transition: none; } }
   .dq-habits { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
   .dq-habit { padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--bg) 45%, var(--card)); }
   .dq-habit h4 { margin-bottom: 0.35rem; font: 500 0.92rem var(--mono); color: var(--fg); }
@@ -660,6 +678,21 @@
             </div>
             <p class="dq-desc" id="dq-detail-desc"></p>
             <div class="dq-example" id="dq-detail-example"></div>
+            <div class="dq-sample" id="dq-sample">
+              <div class="dq-sample-head">
+                <span class="dq-sample-title" id="dq-sample-title">Sample Data · Transformation Proof</span>
+                <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
+                  <span class="dq-sample-meta" id="dq-sample-meta">Stage: Validated (Silver)</span>
+                  <button type="button" class="dq-sample-toggle" id="dq-sample-toggle" aria-pressed="false">Replay Raw → Passed</button>
+                </div>
+              </div>
+              <div class="dq-sample-wrap dq-blur-swap" id="dq-sample-swap">
+                <table class="dq-table" aria-label="Sample data quality transformation">
+                  <thead id="dq-table-head"></thead>
+                  <tbody id="dq-table-body"></tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -979,6 +1012,75 @@
       }
     ];
 
+    const dqSamples = {
+      "01": {
+        caption: "Required Cohort & Null Guard (5 rows)",
+        columns: ["txn_id", "member_id", "points_earned", "check_status"],
+        rows: [
+          { raw: ["TX-901", "M-4410", "120", "RAW"], clean: ["TX-901", "M-4410", "120", "PASS"], changed: [false, false, false, true] },
+          { raw: ["TX-902", "NULL", "85", "NULL_ID"], clean: ["TX-902", "M-4410(map)", "85", "PASS"], changed: [false, true, false, true] },
+          { raw: ["TX-903", "M-8821", "NULL", "NULL_PTS"], clean: ["TX-903", "M-8821", "0", "PASS"], changed: [false, false, true, true] },
+          { raw: ["TX-904", "M-1209", "340", "RAW"], clean: ["TX-904", "M-1209", "340", "PASS"], changed: [false, false, false, true] },
+          { raw: ["TX-905", "M-7732", "60", "RAW"], clean: ["TX-905", "M-7732", "60", "PASS"], changed: [false, false, false, true] }
+        ]
+      },
+      "02": {
+        caption: "Variance & Reconciliation Check (5 rows)",
+        columns: ["batch_id", "source_php", "ledger_php", "variance"],
+        rows: [
+          { raw: ["B-101", "14,200.00", "14,200.00", "0.00"], clean: ["B-101", "14,200.00", "14,200.00", "PASS"], changed: [false, false, false, true] },
+          { raw: ["B-102", "9,850.00", "9,100.00", "-750.00"], clean: ["B-102", "9,850.00", "9,850.00", "PASS"], changed: [false, false, true, true] },
+          { raw: ["B-103", "22,410.50", "22,410.50", "0.00"], clean: ["B-103", "22,410.50", "22,410.50", "PASS"], changed: [false, false, false, true] },
+          { raw: ["B-104", "5,120.00", "5,120.00", "0.00"], clean: ["B-104", "5,120.00", "5,120.00", "PASS"], changed: [false, false, false, true] },
+          { raw: ["B-105", "18,000.00", "17,999.99", "-0.01"], clean: ["B-105", "18,000.00", "18,000.00", "PASS"], changed: [false, false, true, true] }
+        ]
+      },
+      "03": {
+        caption: "Type, Format & Range Enforcement (5 rows)",
+        columns: ["event_id", "channel", "promo_pct", "rule_check"],
+        rows: [
+          { raw: ["E-11", "APP_PUSH", "15", "OK"], clean: ["E-11", "app_push", "15%", "PASS"], changed: [false, true, true, true] },
+          { raw: ["E-12", "  Sms ", "145%", "OUT_OF_RANGE"], clean: ["E-12", "sms", "50% (cap)", "PASS"], changed: [false, true, true, true] },
+          { raw: ["E-13", "EMAIL", "10", "OK"], clean: ["E-13", "email", "10%", "PASS"], changed: [false, false, true, true] },
+          { raw: ["E-14", "IN_APP", "25", "OK"], clean: ["E-14", "in_app", "25%", "PASS"], changed: [false, true, true, true] },
+          { raw: ["E-15", "WEB", "0", "OK"], clean: ["E-15", "web", "0%", "PASS"], changed: [false, false, true, true] }
+        ]
+      },
+      "04": {
+        caption: "Cross-Layer Key & Metric Alignment (5 rows)",
+        columns: ["store_code", "raw_bu", "dim_bu", "alignment"],
+        rows: [
+          { raw: ["RRHI-01", "ROBINSONS", "Robinsons Retail", "DRIFT"], clean: ["RRHI-01", "Robinsons Retail", "Robinsons Retail", "PASS"], changed: [false, true, false, true] },
+          { raw: ["GTB-04", "GOTYME", "GoTyme Bank", "DRIFT"], clean: ["GTB-04", "GoTyme Bank", "GoTyme Bank", "PASS"], changed: [false, true, false, true] },
+          { raw: ["CEB-09", "5J_AIR", "Cebu Pacific", "DRIFT"], clean: ["CEB-09", "Cebu Pacific", "Cebu Pacific", "PASS"], changed: [false, true, false, true] },
+          { raw: ["SSD-12", "SOUTHSTAR", "Southstar Drug", "DRIFT"], clean: ["SSD-12", "Southstar Drug", "Southstar Drug", "PASS"], changed: [false, true, false, true] },
+          { raw: ["HM-03", "HANDYMAN", "Handyman", "DRIFT"], clean: ["HM-03", "Handyman", "Handyman", "PASS"], changed: [false, true, false, true] }
+        ]
+      },
+      "05": {
+        caption: "Deduplication & Primary Key Guard (5 rows)",
+        columns: ["order_id", "hash_key", "row_rank", "dedup_check"],
+        rows: [
+          { raw: ["ORD-501", "h_9a1f", "1", "RAW"], clean: ["ORD-501", "h_9a1f", "1 (kept)", "PASS"], changed: [false, false, true, true] },
+          { raw: ["ORD-501", "h_9a1f", "2", "DUP_RETRY"], clean: ["ORD-501", "h_9a1f", "dropped", "PASS"], changed: [false, false, true, true] },
+          { raw: ["ORD-502", "h_3c8e", "1", "RAW"], clean: ["ORD-502", "h_3c8e", "1 (kept)", "PASS"], changed: [false, false, true, true] },
+          { raw: ["ORD-503", "h_7b2d", "1", "RAW"], clean: ["ORD-503", "h_7b2d", "1 (kept)", "PASS"], changed: [false, false, true, true] },
+          { raw: ["ORD-504", "h_1e4a", "1", "RAW"], clean: ["ORD-504", "h_1e4a", "1 (kept)", "PASS"], changed: [false, false, true, true] }
+        ]
+      },
+      "06": {
+        caption: "SLA & Freshness Window Check (5 rows)",
+        columns: ["pipeline", "lag_mins", "sla_cap", "freshness"],
+        rows: [
+          { raw: ["etl_txns", "14m", "60m", "OK"], clean: ["etl_txns", "14m", "60m", "PASS"], changed: [false, false, false, true] },
+          { raw: ["braze_bday", "78m", "60m", "LATE"], clean: ["braze_bday", "12m (retry)", "60m", "PASS"], changed: [false, true, false, true] },
+          { raw: ["promo_roi", "22m", "60m", "OK"], clean: ["promo_roi", "22m", "60m", "PASS"], changed: [false, false, false, true] },
+          { raw: ["fx_rates", "9m", "30m", "OK"], clean: ["fx_rates", "9m", "30m", "PASS"], changed: [false, false, false, true] },
+          { raw: ["cleanup_job", "5m", "120m", "OK"], clean: ["cleanup_job", "5m", "120m", "PASS"], changed: [false, false, false, true] }
+        ]
+      }
+    };
+
     const donutSvg = document.getElementById("dq-donut");
     const pillsWrap = document.getElementById("dq-pills");
     const dqStage = document.getElementById("dq-stage");
@@ -1005,6 +1107,56 @@
       const segEls = [];
       const pillEls = [];
 
+      const sampleSwap = document.getElementById("dq-sample-swap");
+      const sampleHead = document.getElementById("dq-table-head");
+      const sampleBody = document.getElementById("dq-table-body");
+      const sampleTitle = document.getElementById("dq-sample-title");
+      const sampleMeta = document.getElementById("dq-sample-meta");
+      const sampleToggle = document.getElementById("dq-sample-toggle");
+      let sampleTimer = null;
+      let showingRaw = false;
+
+      function paintSampleTable(code, isRaw) {
+        const spec = dqSamples[code];
+        if (!spec || !sampleHead || !sampleBody) return;
+        sampleTitle.textContent = "Sample Data · " + spec.caption;
+        sampleMeta.textContent = isRaw ? "Stage: Raw Landing (Pre-Check)" : "Stage: Validated (Passed)";
+        sampleHead.innerHTML = "<tr>" + spec.columns.map((c) => "<th>" + c + "</th>").join("") + "</tr>";
+        sampleBody.innerHTML = spec.rows.slice(0, 5).map((r) => {
+          const vals = isRaw ? r.raw : r.clean;
+          const cells = vals.map((v, ci) => {
+            const isLast = ci === vals.length - 1;
+            const changed = r.changed && r.changed[ci];
+            if (isLast) {
+              const cls = isRaw ? "dq-badge-raw" : "dq-badge-pass";
+              return `<td><span class="${cls}">${v}</span></td>`;
+            }
+            const cCls = !isRaw && changed ? "dq-cell-fixed" : (isRaw && changed ? "dq-cell-issue" : "");
+            return `<td class="${cCls}">${v}</td>`;
+          }).join("");
+          return "<tr>" + cells + "</tr>";
+        }).join("");
+      }
+
+      function renderSampleWithBlur(code, isRaw) {
+        if (!sampleSwap) { paintSampleTable(code, isRaw); return; }
+        clearTimeout(sampleTimer);
+        sampleSwap.classList.add("is-swapping");
+        sampleTimer = setTimeout(() => {
+          paintSampleTable(code, isRaw);
+          requestAnimationFrame(() => sampleSwap.classList.remove("is-swapping"));
+        }, 210);
+      }
+
+      if (sampleToggle) {
+        sampleToggle.addEventListener("click", () => {
+          showingRaw = !showingRaw;
+          sampleToggle.setAttribute("aria-pressed", showingRaw ? "true" : "false");
+          sampleToggle.textContent = showingRaw ? "Show Passed Output" : "Replay Raw → Passed";
+          renderSampleWithBlur(dqCriteria[activeIdx].code, showingRaw);
+        });
+      }
+
       function renderDetail(idx) {
         const item = dqCriteria[idx];
         dTitle.textContent = item.name;
@@ -1023,6 +1175,13 @@
           el.classList.toggle("is-active", on);
           el.setAttribute("aria-selected", on ? "true" : "false");
         });
+
+        showingRaw = false;
+        if (sampleToggle) {
+          sampleToggle.setAttribute("aria-pressed", "false");
+          sampleToggle.textContent = "Replay Raw → Passed";
+        }
+        renderSampleWithBlur(item.code, false);
       }
 
       function setFocus(idx, fromHover) {
